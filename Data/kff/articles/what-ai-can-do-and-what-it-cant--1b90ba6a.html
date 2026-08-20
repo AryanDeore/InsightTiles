@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js">
+	<head>
+		<meta charset="UTF-8" /><script type="text/javascript">(window.NREUM||(NREUM={})).init={ajax:{deny_list:["bam.nr-data.net"]},feature_flags:["soft_nav"]};(window.NREUM||(NREUM={})).loader_config={licenseKey:"1fa8b5b91a",applicationID:"211788170",browserID:"211943346"};;/*! For license information please see nr-loader-rum-1.320.1.min.js.LICENSE.txt */
+(()=>{var e={8122(e,t,r){"use strict";r.d(t,{a:()=>i});var n=r(944);function i(e,t){try{if(!e||"object"!=typeof e)return(0,n.R)(3);if(!t||"object"!=typeof t)return(0,n.R)(4);const r=Object.create(Object.getPrototypeOf(t),Object.getOwnPropertyDescriptors(t)),s=0===Object.keys(r).length?e:r;for(let a in s)if(void 0!==e[a])try{if(null===e[a]){r[a]=null;continue}Array.isArray(e[a])&&Array.isArray(t[a])?r[a]=Array.from(new Set([...e[a],...t[a]])):e[a]instanceof Map||e[a]instanceof Set||e[a]instanceof Date||e[a]instanceof RegExp?r[a]=e[a]:"object"==typeof e[a]&&null!==t[a]&&"object"==typeof t[a]?r[a]=i(e[a],t[a]):r[a]=e[a]}catch(e){r[a]||(0,n.R)(1,e)}return r}catch(e){(0,n.R)(2,e)}}},2555(e,t,r){"use strict";r.d(t,{f:()=>a});var n=r(384),i=r(8122);const s={beacon:n.NT.beacon,errorBeacon:n.NT.errorBeacon,licenseKey:void 0,applicationID:void 0,sa:void 0,queueTime:void 0,applicationTime:void 0,ttGuid:void 0,user:void 0,account:void 0,product:void 0,extra:void 0,jsAttributes:{},userAttributes:void 0,atts:void 0,transactionName:void 0,tNamePlain:void 0};function a(e){try{return!!e.licenseKey&&!!e.errorBeacon&&!!e.applicationID}catch(e){return!1}}r.d(t,["D",0,e=>(0,i.a)(e,s)])},7699(e,t,r){"use strict";var n=r(860);const i={[n.K7.logging]:!0,[n.K7.genericEvents]:!0,[n.K7.jserrors]:!0,[n.K7.ajax]:!0};r.d(t,["It",0,1e6,"KC",0,i,"qh",0,"SESSION_ERROR"])},9324(e,t,r){"use strict";r.d(t,["xv",0,"1.320.1"])},981(e,t,r){"use strict";r.d(t,["R",0,{AJAX:"AjaxRequest",PA:"PageAction",UA:"UserAction",BP:"BrowserPerformance",WS:"WebSocket",SPV:"SecurityPolicyViolation",JSE:"JavaScriptError",LOG:"Log",PVE:"PageView",PVT:"PageViewTiming",SR:"SessionReplay",ST:"SessionTrace",BI:"BrowserInteraction"}])},6154(e,t,r){"use strict";var n=r(1863);const i="undefined"!=typeof window&&!!window.document,s="undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self.navigator instanceof WorkerNavigator||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis.navigator instanceof WorkerNavigator),a=i?window:"undefined"!=typeof WorkerGlobalScope&&("undefined"!=typeof self&&self instanceof WorkerGlobalScope&&self||"undefined"!=typeof globalThis&&globalThis instanceof WorkerGlobalScope&&globalThis),o=Boolean("hidden"===a?.document?.visibilityState),c=""+a?.location,u=/iPad|iPhone|iPod/.test(a.navigator?.userAgent),d=u&&"undefined"==typeof SharedWorker,l=((()=>{const e=a.navigator?.userAgent?.match(/Firefox[/\s](\d+\.\d+)/);Array.isArray(e)&&e.length>=2&&e[1]})(),Date.now()-(0,n.t)());r.d(t,["OF",0,u,"RI",0,i,"WN",0,l,"bv",0,s,"gm",0,a,"m",0,c,"mw",0,o,"sb",0,d,"zk",0,()=>{const e=a?.performance?.getEntriesByType?.("navigation")?.[0];if(e&&e.responseStart>0&&e.responseStart<a.performance.now())return e}])},3241(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(6154);function i(e={}){try{n.gm.dispatchEvent(new CustomEvent("newrelic",{detail:e}))}catch(e){}}},1687(e,t,r){"use strict";r.d(t,{Ak:()=>o,Ze:()=>u,x3:()=>c});var n=r(3241),i=r(3606),s=r(860),a=r(2646);function o(e,t){if(!e)return;const r={staged:!1,priority:s.P3[t]||0};e.runtime.drainRegistry.get(t)||e.runtime.drainRegistry.set(t,r)}function c(e,t){if(!e)return;const r=e.runtime.drainRegistry;r&&(r.get(t)&&r.delete(t),l(e,t,!1),r.size&&d(e))}function u(e,t="feature",r=!1){if(e){if(!e.runtime.drainRegistry.get(t)||r)return l(e,t);e.runtime.drainRegistry.get(t).staged=!0,d(e)}}function d(e){if(!e)return;const t=Array.from(e.runtime.drainRegistry);t.every(([e,t])=>t.staged)&&(t.sort((e,t)=>e[1].priority-t[1].priority),t.forEach(([t])=>{e.runtime.drainRegistry.delete(t),l(e,t)}))}function l(e,t,r=!0){if(!e)return;const s=e.ee,o=i.i.handlers;if(s&&!s.aborted&&s.backlog&&o){if((0,n.W)({type:"lifecycle",name:"drain",feature:t}),r){const e=s.backlog[t],r=o[t];if(r){for(let t=0;e&&t<e.length;++t)f(e[t],r);Object.entries(r).forEach(([e,t])=>{Object.values(t||{}).forEach(t=>{t[0]?.on&&t[0].context()instanceof a.y&&!t[0].listeners(e).includes(t[1])&&t[0].on(e,t[1])})})}}s.isolatedBacklog||delete o[t],s.backlog[t]=null,s.emit("drain-"+t,[])}}function f(e,t){var r=e[1];Object.values(t[r]||{}).forEach(t=>{var r=e[0];if(t[0]===r){var n=t[1],i=e[3],s=e[2];n.apply(i,s)}})}},7836(e,t,r){"use strict";var n=r(384),i=r(8990),s=r(2646),a=r(5607);const o="nr@context:".concat(a.W),c=function e(t,r){var n={},a={},d={},l=!1;try{l=16===r.length&&u.initializedAgents?.[r]?.runtime.isolatedBacklog}catch(e){}var f={on:p,addEventListener:p,removeEventListener:function(e,t){var r=n[e];if(!r)return;for(var i=0;i<r.length;i++)r[i]===t&&r.splice(i,1)},emit:function(e,r,n,i,s){!1!==s&&(s=!0);if(c.aborted&&!i)return;t&&s&&t.emit(e,r,n);var o=g(n);m(e).forEach(e=>{e.apply(o,r)});var u=v()[a[e]];u&&u.push([f,e,r,o]);return o},get:h,listeners:m,context:g,buffer:function(e,t){const r=v();if(t=t||"feature",f.aborted)return;Object.entries(e||{}).forEach(([e,n])=>{a[n]=t,t in r||(r[t]=[])})},abort:function(){f._aborted=!0,Object.keys(f.backlog).forEach(e=>{delete f.backlog[e]})},isBuffering:function(e){return!!v()[a[e]]},debugId:r,backlog:l?{}:t&&"object"==typeof t.backlog?t.backlog:{},isolatedBacklog:l};return Object.defineProperty(f,"aborted",{get:()=>{let e=f._aborted||!1;return e||(t&&(e=t.aborted),e)}}),f;function g(e){return e&&e instanceof s.y?e:e?(0,i.I)(e,o,()=>new s.y(o)):new s.y(o)}function p(e,t){n[e]=m(e).concat(t)}function m(e){return n[e]||[]}function h(t){return d[t]=d[t]||e(f,t)}function v(){return f.backlog}}(void 0,"globalEE"),u=(0,n.Zm)();u.ee||(u.ee=c),r.d(t,["P",0,o,"ee",0,c])},2646(e,t,r){"use strict";r.d(t,{y:()=>n});class n{constructor(e){this.contextId=e}}},9908(e,t,r){"use strict";r.d(t,{d:()=>n,p:()=>i});var n=r(7836).ee.get("handle");function i(e,t,r,i,s){s?(s.buffer([e],i),s.emit(e,t,r)):(n.buffer([e],i),n.emit(e,t,r))}},3606(e,t,r){"use strict";r.d(t,{i:()=>s});var n=r(9908);s.on=a;var i=s.handlers={};function s(e,t,r,s){a(s||n.d,i,e,t,r)}function a(e,t,r,i,s){s||(s="feature"),e||(e=n.d);var a=t[s]=t[s]||{};(a[r]=a[r]||[]).push([e,i])}},3878(e,t,r){"use strict";function n(e,t){return{capture:e,passive:!1,signal:t}}function i(e,t,r=!1,i){window.addEventListener(e,t,n(r,i))}function s(e,t,r=!1,i){document.addEventListener(e,t,n(r,i))}r.d(t,{DD:()=>s,jT:()=>n,sp:()=>i})},5607(e,t,r){"use strict";const n=(0,r(9566).bz)();r.d(t,["W",0,n])},9566(e,t,r){"use strict";r.d(t,{LA:()=>a,bz:()=>s});var n=r(6154);function i(e,t){return e?15&e[t]:16*Math.random()|0}function s(){const e=n.gm?.crypto||n.gm?.msCrypto;let t,r=0;return e&&e.getRandomValues&&(t=e.getRandomValues(new Uint8Array(30))),"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".split("").map(e=>"x"===e?i(t,r++).toString(16):"y"===e?(3&i()|8).toString(16):e).join("")}function a(e){const t=n.gm?.crypto||n.gm?.msCrypto;let r,s=0;t&&t.getRandomValues&&(r=t.getRandomValues(new Uint8Array(e)));const a=[];for(var o=0;o<e;o++)a.push(i(r,s++).toString(16));return a.join("")}},2614(e,t,r){"use strict";r.d(t,["BB",0,18e5,"Wt",0,"NRBA_SESSION::","iL",0,{SAME_TAB:"same-tab",CROSS_TAB:"cross-tab"},"tS",0,{STARTED:"session-started",PAUSE:"session-pause",RESET:"session-reset",RESUME:"session-resume",UPDATE:"session-update"},"wk",0,144e5])},1863(e,t,r){"use strict";function n(){return Math.floor(performance.now())}r.d(t,{t:()=>n})},944(e,t,r){"use strict";r.d(t,{R:()=>i});var n=r(3241);function i(e,t){"function"==typeof console.debug&&(console.debug("New Relic Warning: https://github.com/newrelic/newrelic-browser-agent/blob/main/docs/warning-codes.md#".concat(e),t),(0,n.W)({drained:null,type:"data",name:"warn",feature:"warn",data:{code:e,secondary:t}}))}},8990(e,t,r){"use strict";r.d(t,{I:()=>i});var n=Object.prototype.hasOwnProperty;function i(e,t,r){if(n.call(e,t))return e[t];var i=r();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:i,writable:!0,enumerable:!1}),i}catch(e){}return e[t]=i,i}},6389(e,t,r){"use strict";function n(e,t=500,r={}){const n=r?.leading||!1;let i;return(...r)=>{n&&void 0===i&&(e.apply(this,r),i=setTimeout(()=>{i=clearTimeout(i)},t)),n||(clearTimeout(i),i=setTimeout(()=>{e.apply(this,r)},t))}}function i(e){let t=!1;return(...r)=>{t||(t=!0,e.apply(this,r))}}r.d(t,{J:()=>i,s:()=>n})},1910(e,t,r){"use strict";r.d(t,{i:()=>s});var n=r(944);const i=new Map;function s(...e){return e.every(e=>{if(i.has(e))return i.get(e);const t="function"==typeof e?e.toString():"",r=t.includes("[native code]"),s=t.includes("nrWrapper");return r||s||(0,n.R)(64,e?.name||t),i.set(e,r),r})}},5289(e,t,r){"use strict";r.d(t,{GG:()=>a,Qr:()=>c,sB:()=>o});var n=r(3878),i=r(6389);function s(){return"undefined"==typeof document||"complete"===document.readyState}function a(e,t){if(s())return e();const r=(0,i.J)(e),a=setInterval(()=>{s()&&(clearInterval(a),r())},500);(0,n.sp)("load",r,t)}function o(e){if(s())return e();(0,n.DD)("DOMContentLoaded",e)}function c(e){if(s())return e();(0,n.sp)("popstate",e)}},384(e,t,r){"use strict";r.d(t,{Zm:()=>c,bQ:()=>d,dV:()=>u,pV:()=>l});var n=r(6154),i=r(1863),s=r(944),a=r(1910);const o={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net"};function c(){return n.gm.NREUM||(n.gm.NREUM={}),void 0===n.gm.newrelic&&(n.gm.newrelic=n.gm.NREUM),n.gm.NREUM}function u(){let e=c();return e.o||(e.o={ST:n.gm.setTimeout,SI:n.gm.setImmediate||n.gm.setInterval,CT:n.gm.clearTimeout,XHR:n.gm.XMLHttpRequest,REQ:n.gm.Request,EV:n.gm.Event,PR:n.gm.Promise,MO:n.gm.MutationObserver,FETCH:n.gm.fetch,WS:n.gm.WebSocket},(0,a.i)(...Object.values(e.o))),e}function d(e,t){let r=c();r.initializedAgents??={},t.initializedAt={ms:(0,i.t)(),date:new Date},r.initializedAgents[e]=t,2===Object.keys(r.initializedAgents).length&&(0,s.R)(69)}function l(){return function(){let e=c();const t=e.info||{};e.info={beacon:o.beacon,errorBeacon:o.errorBeacon,...t}}(),function(){let e=c();const t=e.init||{};e.init={...t}}(),u(),function(){let e=c();const t=e.loader_config||{};e.loader_config={...t}}(),c()}r.d(t,["NT",0,o])},2843(e,t,r){"use strict";r.d(t,{G:()=>s,u:()=>i});var n=r(3878);function i(e,t=!1,r,i){(0,n.DD)("visibilitychange",function(){if(t)return void("hidden"===document.visibilityState&&e());e(document.visibilityState)},r,i)}function s(e,t,r){(0,n.sp)("pagehide",e,t,r)}},9300(e,t,r){"use strict";r(860).K7.ajax;r.d(t,["mo",0,{NONE:"none",FAILURES:"failures",ALL:"all"}])},3969(e,t,r){"use strict";const n=r(860).K7.metrics;r.d(t,["TZ",0,n,"XG",0,"storeEventMetrics","xV",0,"storeSupportabilityMetrics"])},6630(e,t,r){"use strict";const n=r(860).K7.pageViewEvent;r.d(t,["T",0,n])},782(e,t,r){"use strict";const n=r(860).K7.pageViewTiming;r.d(t,["T",0,n])},4234(e,t,r){"use strict";r.d(t,{W:()=>i});var n=r(1687);class i{constructor(e,t){this.agentRef=e,this.ee=e?.ee,this.featureName=t,this.blocked=!1}deregisterDrain(){(0,n.x3)(this.agentRef,this.featureName)}}},7767(e,t,r){"use strict";var n=r(6154);r.d(t,["V",0,e=>n.RI&&!0===e?.privacy.cookies_enabled])},8362(e,t,r){"use strict";r.d(t,{d:()=>s});var n=r(9566),i=r(1741);class s extends i.W{agentIdentifier=(0,n.LA)(16)}},1741(e,t,r){"use strict";r.d(t,{W:()=>s});var n=r(944),i=r(4261);class s{#e(e,...t){if(this[e]!==s.prototype[e])return this[e](...t);(0,n.R)(35,e)}addPageAction(e,t){return this.#e(i.hG,e,t)}register(e){return this.#e(i.eY,e)}recordCustomEvent(e,t){return this.#e(i.fF,e,t)}setPageViewName(e,t){return this.#e(i.Fw,e,t)}setCustomAttribute(e,t,r){return this.#e(i.cD,e,t,r)}noticeError(e,t){return this.#e(i.o5,e,t)}setUserId(e,t=!1){return this.#e(i.Dl,e,t)}setApplicationVersion(e){return this.#e(i.nb,e)}setErrorHandler(e){return this.#e(i.bt,e)}addRelease(e,t){return this.#e(i.k6,e,t)}log(e,t){return this.#e("log",e,t)}start(){return this.#e("start")}finished(e){return this.#e(i.BL,e)}recordReplay(){return this.#e(i.CH)}pauseReplay(){return this.#e(i.Tb)}addToTrace(e){return this.#e(i.U2,e)}setCurrentRouteName(e){return this.#e(i.PA,e)}interaction(e){return this.#e(i.dT,e)}wrapLogger(e,t,r){return this.#e(i.Wb,e,t,r)}measure(e,t){return this.#e(i.V1,e,t)}consent(e){return this.#e(i.Pv,e)}}},4261(e,t,r){"use strict";r.d(t,["BL",0,"finished","CH",0,"recordReplay","Dl",0,"setUserId","Fw",0,"setPageViewName","PA",0,"setCurrentRouteName","Pv",0,"consent","Tb",0,"pauseReplay","U2",0,"addToTrace","V1",0,"measure","Wb",0,"wrapLogger","bt",0,"setErrorHandler","cD",0,"setCustomAttribute","dT",0,"interaction","eY",0,"register","fF",0,"recordCustomEvent","hG",0,"addPageAction","k6",0,"addRelease","nb",0,"setApplicationVersion","o5",0,"noticeError"])},1738(e,t,r){"use strict";r.d(t,{U:()=>l,Y:()=>d});var n=r(3241),i=r(9908),s=r(1863),a=r(944),o=r(3969),c=r(8362),u=r(860);function d(e,t,r,s){const d=s||r;!d||d[e]&&d[e]!==c.d.prototype[e]||(d[e]=function(){(0,i.p)(o.xV,["API/"+e+"/called"],void 0,u.K7.metrics,r.ee),(0,n.W)({drained:!!r.runtime?.activatedFeatures,type:"data",name:"api",feature:"api-"+e,data:{}});try{return t.apply(this,arguments)}catch(e){(0,a.R)(23,e)}})}function l(e,t,r,n,a){const o=e.info;null===r?delete o.jsAttributes[t]:o.jsAttributes[t]=r,(a||null===r)&&(0,i.p)("api-"+n,[(0,s.t)(),t,r],void 0,"session",e.ee)}},8374(e,t,r){r.nc=(()=>{try{return document?.currentScript?.nonce}catch(e){}return""})()},860(e,t,r){"use strict";const n="events",i="jserrors",s="browser/blobs",a="browser/logs",o={ajax:"ajax",genericEvents:"generic_events",jserrors:i,logging:"logging",metrics:"metrics",pageAction:"page_action",pageViewEvent:"page_view_event",pageViewTiming:"page_view_timing",sessionReplay:"session_replay",sessionTrace:"session_trace",softNav:"soft_navigations"},c={[o.pageViewEvent]:1,[o.pageViewTiming]:2,[o.metrics]:3,[o.jserrors]:4,[o.softNav]:5,[o.ajax]:6,[o.sessionTrace]:7,[o.sessionReplay]:8,[o.logging]:9,[o.genericEvents]:10},u={[o.pageViewEvent]:"rum",[o.pageViewTiming]:n,[o.ajax]:n,[o.softNav]:n,[o.metrics]:i,[o.jserrors]:i,[o.sessionTrace]:s,[o.sessionReplay]:s,[o.logging]:a,[o.genericEvents]:"ins"};r.d(t,["$J",0,u,"K7",0,o,"P3",0,c,"XX",0,i,"Yy",0,a,"df",0,s])}};const t={};function r(n){const i=t[n];if(void 0!==i)return i.exports;const s=t[n]={exports:{}};return e[n](s,s.exports,r),s.exports}r.m=e,r.d=(e,t)=>{if(Array.isArray(t))for(var n=0;n<t.length;){var i=t[n++],s=t[n++];r.o(e,i)?0===s&&n++:0===s?Object.defineProperty(e,i,{enumerable:!0,value:t[n++]}):Object.defineProperty(e,i,{enumerable:!0,get:s})}else for(var i in t)r.o(t,i)&&!r.o(e,i)&&Object.defineProperty(e,i,{enumerable:!0,get:t[i]})},r.f={},r.e=e=>Promise.all(Object.keys(r.f).reduce((t,n)=>(r.f[n](e,t),t),[])),r.u=e=>"nr-rum-1.320.1.min.js",r.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),(()=>{const e={},t="NRBA-1.320.1.PROD:";r.l=(n,i,s,a)=>{if(e[n])return void e[n].push(i);let o,c;if(void 0!==s){const e=document.getElementsByTagName("script");for(var u=0;u<e.length;u++){const r=e[u];if(r.getAttribute("src")==n||r.getAttribute("data-webpack")==t+s){o=r;break}}}if(!o){c=!0;var d={296:"sha512-tVt1vBEIdH0cbF0+FX2YAtMEq3dHpAui3eZmJce4ncISLbsfSol5l/6zmO5AGwZq7lhKosE9/EY+uwxfn03iYw=="};o=document.createElement("script"),o.charset="utf-8",r.nc&&o.setAttribute("nonce",r.nc),o.setAttribute("data-webpack",t+s),o.src=n,0!==o.src.indexOf(window.location.origin+"/")&&(o.crossOrigin="anonymous"),d[a]&&(o.integrity=d[a])}e[n]=[i];const l=(t,r)=>{o.onerror=o.onload=null,clearTimeout(f);const i=e[n];if(delete e[n],o.parentNode?.removeChild(o),i?.forEach(e=>e(r)),t)return t(r)},f=setTimeout(l.bind(null,void 0,{type:"timeout",target:o}),12e4);o.onerror=l.bind(null,o.onerror),o.onload=l.bind(null,o.onload),c&&document.head.appendChild(o)}})(),r.r=e=>{Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},r.p="https://js-agent.newrelic.com/",(()=>{const e={374:0,840:0};r.f.j=(t,n)=>{let i=r.o(e,t)?e[t]:void 0;if(0!==i)if(i)n.push(i[2]);else{const s=new Promise((r,n)=>i=e[t]=[r,n]);n.push(i[2]=s);const a=r.p+r.u(t),o=new Error,c=n=>{if(r.o(e,t)&&(i=e[t],0!==i&&(e[t]=void 0),i)){const e=n&&("load"===n.type?"missing":n.type),r=n&&n.target&&n.target.src;o.message="Loading chunk "+t+" failed: ("+e+": "+r+")",o.name="ChunkLoadError",o.type=e,o.request=r,i[1](o)}};r.l(a,c,"chunk-"+t,t)}};const t=(t,n)=>{let[i,s,a]=n;var o,c,u=0;if(i.some(t=>0!==e[t])){for(o in s)r.o(s,o)&&(r.m[o]=s[o]);if(a)a(r)}for(t&&t(n);u<i.length;u++)c=i[u],r.o(e,c)&&e[c]&&e[c][0](),e[c]=0},n=self["webpackChunk:NRBA-1.320.1.PROD"]=self["webpackChunk:NRBA-1.320.1.PROD"]||[];n.forEach(t.bind(null,0)),n.push=t.bind(null,n.push.bind(n))})(),(()=>{"use strict";r(8374);var e=r(8362),t=r(860);const n=Object.values(t.K7);var i=r(384),s=r(1741);var a=r(2555),o=r(981);t.K7.genericEvents,o.R.PA,o.R.UA,o.R.BP;const c={RESOURCES:"experimental.resources",REGISTER:"register"};var u=r(9300);const d=e=>{if(!e||"string"!=typeof e)return!1;try{document.createDocumentFragment().querySelector(e)}catch{return!1}return!0};var l=r(2614),f=r(944),g=r(8122);const p="[data-nr-mask]",m=e=>(0,g.a)(e,(()=>{const e={feature_flags:[],experimental:{register:!1,resources:!1,iframe_bridge:!1,iframe_domains:[]},mask_selector:"*",block_selector:"[data-nr-block]",mask_input_options:{color:!1,date:!1,"datetime-local":!1,email:!1,month:!1,number:!1,range:!1,search:!1,tel:!1,text:!1,time:!1,url:!1,week:!1,textarea:!1,select:!1,password:!0}};return{ajax:{deny_list:void 0,block_internal:!0,enabled:!0,autoStart:!0,capture_payloads:u.mo.NONE},api:{register:{get enabled(){return e.feature_flags.includes(c.REGISTER)||e.experimental.register},set enabled(t){e.experimental.register=t},duplicate_data_to_container:!1,get allow_iframe_bridge(){return e.feature_flags.includes(c.IFRAME_BRIDGE)||e.experimental.iframe_bridge},set allow_iframe_bridge(t){e.experimental.iframe_bridge=t},get iframe_domains(){return e.experimental.iframe_domains},set iframe_domains(t){Array.isArray(t)?e.experimental.iframe_domains=t:(0,f.R)(1,t)}}},browser_consent_mode:{enabled:!1},distributed_tracing:{enabled:void 0,exclude_newrelic_header:void 0,cors_use_newrelic_header:void 0,cors_use_tracecontext_headers:void 0,allowed_origins:void 0},get feature_flags(){return e.feature_flags},set feature_flags(t){e.feature_flags=t},generic_events:{enabled:!0,autoStart:!0},harvest:{interval:30},jserrors:{enabled:!0,autoStart:!0},logging:{enabled:!0,autoStart:!0},metrics:{enabled:!0,autoStart:!0},obfuscate:void 0,page_action:{enabled:!0},page_view_event:{enabled:!0,autoStart:!0},page_view_timing:{enabled:!0,autoStart:!0},performance:{capture_marks:!1,capture_measures:!1,capture_detail:!0,resources:{get enabled(){return e.feature_flags.includes(c.RESOURCES)||e.experimental.resources},set enabled(t){e.experimental.resources=t},asset_types:[],first_party_domains:[],ignore_newrelic:!0}},privacy:{cookies_enabled:!0},proxy:{assets:void 0,beacon:void 0},session:{expiresMs:l.wk,inactiveMs:l.BB},session_replay:{autoStart:!0,enabled:!1,preload:!1,sampling_rate:10,error_sampling_rate:100,collect_fonts:!1,inline_images:!1,fix_stylesheets:!0,mask_all_inputs:!0,get mask_text_selector(){return e.mask_selector},set mask_text_selector(t){d(t)?e.mask_selector="".concat(t,",").concat(p):""===t||null===t?e.mask_selector=p:(0,f.R)(5,t)},get block_class(){return"nr-block"},get ignore_class(){return"nr-ignore"},get mask_text_class(){return"nr-mask"},get block_selector(){return e.block_selector},set block_selector(t){d(t)?e.block_selector+=",".concat(t):""!==t&&(0,f.R)(6,t)},get mask_input_options(){return e.mask_input_options},set mask_input_options(t){t&&"object"==typeof t?e.mask_input_options={...t,password:!0}:(0,f.R)(7,t)}},session_trace:{enabled:!0,autoStart:!0},soft_navigations:{enabled:!0,autoStart:!0},ssl:void 0,user_actions:{enabled:!0,elementAttributes:["id","className","tagName","type"]},web_sockets:{enabled:!1}}})());var h=r(6154),v=r(9324);let b=0;const y={buildEnv:"PROD",distMethod:"CDN",version:v.xv,originTime:h.WN},_={consented:!1},w={activatedFeatures:void 0,appMetadata:{},configured:!1,get consented(){return this.session?.state?.consent||_.consented},set consented(e){_.consented=e},customTransaction:void 0,denyList:[],disabled:!1,drainRegistry:new Map,harvester:void 0,isolatedBacklog:!1,isRecording:!1,loaderType:void 0,maxBytes:3e4,obfuscator:void 0,onerror:void 0,ptid:void 0,releaseIds:{},session:void 0,timeKeeper:void 0,registeredEntities:[],jsAttributesMetadata:{bytes:0},get harvestCount(){return++b},listeningForIframeMessages:!1};var R=r(7836),A=r(3241);const x={accountID:void 0,trustKey:void 0,agentID:void 0,licenseKey:void 0,applicationID:void 0,xpid:void 0};var E=r(9908);const S="newrelic-iframe-";function k(e,t={},n,o){let{init:c,info:u,loader_config:d,runtime:l={},exposed:f=!0}=t;if(!u){const e=(0,i.pV)();c=e.init,u=e.info,d=e.loader_config}var p;e.init=m(c||{}),e.loader_config=(p=d||{},(0,g.a)(p,x)),u.jsAttributes??={},h.bv&&(u.jsAttributes.isWorker=!0),e.info=(0,a.D)(u);const v=e.init;e.runtime??=(e=>{const t=(0,g.a)(e,w),r=Object.keys(y).reduce((e,t)=>(e[t]={value:y[t],writable:!1,configurable:!0,enumerable:!0},e),{});return Object.defineProperties(t,r)})(l),v.proxy.assets&&(e=>{const t=e.startsWith("http");e+="/",r.p=t?e:"https://"+e})(v.proxy.assets),e.runtime.configured||(Object.defineProperty(e,"beacons",{get:()=>[e.info.beacon,e.info.errorBeacon,e.init.proxy.assets,e.init.proxy.beacon].filter(Boolean)}),Object.defineProperty(e.runtime,"denyList",{get:()=>[...e.init.ajax.deny_list||[],...e.init.ajax.block_internal?e.beacons:[]]}),e.runtime.ptid=e.agentIdentifier,function(e){const t=(0,i.pV)();Object.getOwnPropertyNames(s.W.prototype).forEach(r=>{const n=s.W.prototype[r];if("function"!=typeof n||"constructor"===n)return;let i=t[r];e[r]&&!1!==e.exposed&&"micro-agent"!==e.runtime?.loaderType&&(t[r]=(...t)=>{const n=e[r](...t);return i?i(...t):n})})}(e),e.runtime.loaderType=n,e.ee=R.ee.get(e.agentIdentifier),e.exposed=f,(0,A.W)({drained:!!e.runtime.activatedFeatures,type:"lifecycle",name:"initialize",feature:void 0,data:e.config}),e.init.api.register.allow_iframe_bridge&&h.gm.addEventListener("message",t=>{"string"==typeof t.data?.type&&t.data.type.startsWith(S)&&(0,E.p)("iframe-message",[t],void 0,"IFRAME",e.ee)}),e.runtime.configured=!0)}var T=r(1863),j=r(4261),P=r(1738);var N=r(1687),O=r(4234),M=r(5289),I=r(7767);function D(e){return!!(0,i.dV)().o.MO&&(0,I.V)(e)&&!0===e?.session_trace.enabled}var V=r(6389),W=r(7699);const B=new WeakSet;class K extends O.W{constructor(e,t){super(e,t),this.abortHandler=void 0,this.featAggregate=void 0,this.loadedSuccessfully=void 0,this.onAggregateImported=new Promise(e=>{this.loadedSuccessfully=e}),this.deferred=Promise.resolve(),!1===e.init[this.featureName].autoStart?this.deferred=new Promise((t,r)=>{this.ee.on("manual-start-all",(0,V.J)(()=>{(0,N.Ak)(e,this.featureName),t()}))}):(0,N.Ak)(e,t)}importAggregator(e,t,n={}){if(this.featAggregate)return;const i=async()=>{if(await this.deferred,this.#t(e),!(0,a.f)(e.info))return(0,f.R)(43),e.ee.abort(),void this.loadedSuccessfully(!1);let i;try{if((0,I.V)(e.init)){const{setupAgentSession:t}=await r.e(296).then(r.bind(r,8391));i=t(e)}}catch(e){(0,f.R)(20,e),this.ee.emit("internal-error",[e]),(0,E.p)(W.qh,[e],void 0,this.featureName,this.ee)}if(e.init.api.register.allow_iframe_bridge)try{const{setupIframeMFEMessageListener:t}=await Promise.resolve().then(function(){const e=new Error("Cannot find module '../../loaders/configure/iframe-message-handler'");throw e.code="MODULE_NOT_FOUND",e});t(e)}catch(e){(0,f.R)(23,e)}try{if(!this.#r(this.featureName,i,e.init))return(0,N.Ze)(this.agentRef,this.featureName),void this.loadedSuccessfully(!1);const{Aggregate:r}=await t();this.featAggregate=new r(e,n),e.runtime.harvester.initializedAggregates.push(this.featAggregate),this.loadedSuccessfully(!0)}catch(e){(0,f.R)(34,e),this.abortHandler?.(),(0,N.Ze)(this.agentRef,this.featureName,!0),this.loadedSuccessfully(!1),this.ee&&this.ee.abort()}};h.RI?(0,M.GG)(()=>i(),!0):i()}#r(e,r,n){if(this.blocked)return!1;switch(e){case t.K7.sessionReplay:return D(n)&&!!r;case t.K7.sessionTrace:return!!r;default:return!0}}#t(e){if(!B.has(e)&&(B.add(e),!(0,a.f)(e.info))){const t=(0,i.pV)();let r={...t.info?.jsAttributes};try{r={...r,...e.info?.jsAttributes}}catch(e){}k(e,{...t,info:{...t.info,jsAttributes:r},runtime:e.runtime},e.runtime.loaderType)}}}var C=r(6630);class U extends K{static featureName=C.T;constructor(e){var t;super(e,C.T),this.setupInspectionEvents(),t=e,(0,P.Y)(j.Fw,function(e,r){"string"==typeof e&&("/"!==e.charAt(0)&&(e="/"+e),t.runtime.customTransaction=(r||"http://custom.transaction")+e,(0,E.p)("api-"+j.Fw,[(0,T.t)()],void 0,void 0,t.ee))},t),this.importAggregator(e,()=>r.e(296).then(r.bind(r,1324)))}setupInspectionEvents(){const e=(e,t)=>{e&&(0,A.W)({timeStamp:e.timeStamp,loaded:"complete"===e.target.readyState,type:"window",name:t,data:e.target.location+""})};(0,M.sB)(t=>{e(t,"DOMContentLoaded")}),(0,M.GG)(t=>{e(t,"load")}),(0,M.Qr)(t=>{e(t,"navigate")}),this.ee.on(l.tS.UPDATE,(e,t)=>{(0,A.W)({type:"lifecycle",name:"session",data:t})})}}class L extends e.d{constructor(e){var t;(super(),h.gm)?(this.features={},(0,i.bQ)(this.agentIdentifier,this),this.desiredFeatures=new Set(e.features||[]),this.desiredFeatures.add(U),k(this,e,e.loaderType||"agent"),t=this,(0,P.Y)(j.cD,function(e,r,n=!1){if("string"==typeof e){if(["string","number","boolean"].includes(typeof r)||null===r)return(0,P.U)(t,e,r,j.cD,n);(0,f.R)(40,typeof r)}else(0,f.R)(39,typeof e)},t),function(e){(0,P.Y)(j.Dl,function(t,r=!1){if("string"!=typeof t&&null!==t)return void(0,f.R)(41,typeof t);const n=e.info.jsAttributes["enduser.id"];r&&null!=n&&n!==t?(0,E.p)("api-setUserIdAndResetSession",[t],void 0,"session",e.ee):(0,P.U)(e,"enduser.id",t,j.Dl,!0)},e)}(this),function(e){(0,P.Y)(j.nb,function(t){if("string"==typeof t||null===t)return(0,P.U)(e,"application.version",t,j.nb,!1);(0,f.R)(42,typeof t)},e)}(this),function(e){(0,P.Y)("start",function(){e.ee.emit("manual-start-all")},e)}(this),function(e){(0,P.Y)(j.Pv,function(t=!0){if("boolean"==typeof t){if((0,E.p)("api-"+j.Pv,[t],void 0,"session",e.ee),e.runtime.consented=t,t){const t=e.features.page_view_event;t.onAggregateImported.then(e=>{const r=t.featAggregate;e&&!r.sentRum&&r.sendRum()})}}else(0,f.R)(65,typeof t)},e)}(this),this.run()):(0,f.R)(21)}get config(){return{info:this.info,init:this.init,loader_config:this.loader_config,runtime:this.runtime}}get api(){return this}run(){try{const e=function(e){const t={};return n.forEach(r=>{t[r]=!!e[r]?.enabled}),t}(this.init),r=[...this.desiredFeatures];r.sort((e,r)=>t.P3[e.featureName]-t.P3[r.featureName]),r.forEach(r=>{if(!e[r.featureName]&&r.featureName!==t.K7.pageViewEvent)return;const n=function(e){switch(e){case t.K7.ajax:return[t.K7.jserrors];case t.K7.sessionTrace:return[t.K7.ajax,t.K7.pageViewEvent];case t.K7.sessionReplay:return[t.K7.sessionTrace];case t.K7.pageViewTiming:return[t.K7.pageViewEvent];default:return[]}}(r.featureName).filter(e=>!(e in this.features));n.length>0&&(0,f.R)(36,{targetFeature:r.featureName,missingDependencies:n}),this.features[r.featureName]=new r(this)})}catch(e){(0,f.R)(22,e);for(const e in this.features)this.features[e].abortHandler?.();const t=(0,i.Zm)();delete t.initializedAgents[this.agentIdentifier]?.features,delete this.sharedAggregator;return t.ee.get(this.agentIdentifier).abort(),!1}}}var F=r(2843),G=r(782);class H extends K{static featureName=G.T;constructor(e){super(e,G.T),h.RI&&((0,F.u)(()=>(0,E.p)("docHidden",[(0,T.t)()],void 0,G.T,this.ee),!0),(0,F.G)(()=>(0,E.p)("winPagehide",[(0,T.t)()],void 0,G.T,this.ee)),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9981))))}}var z=r(3969);class Y extends K{static featureName=z.TZ;constructor(e){super(e,z.TZ),this.importAggregator(e,()=>r.e(296).then(r.bind(r,9623)))}}new L({features:[U,H,Y],loaderType:"lite"})})()})();</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>(function(html){html.className = html.className.replace(/\bno-js\b/,'js')})(document.documentElement);</script>
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	
+	<!-- This site is optimized with the Yoast SEO Premium plugin v28.0 (Yoast SEO v28.0) - https://yoast.com/product/yoast-seo-premium-wordpress/ -->
+	<title>What AI Can Do — And What It Can’t  | KFF</title>
+	<meta name="description" content="The data is good enough, the technology is getting better, the computing is becoming more available, and the use cases are getting clearer—but is AI truly a revolutionary technological advancement yet for health care? With a 30-year perspective on what digital technology has done and failed to do in health care, Dr. John Halamka, President of the Mayo Clinic Platform, joins Chip in discussing whether AI is actually disruptive or another wave of incremental change." />
+	<link rel="canonical" href="https://www.kff.org/other-health/what-ai-can-do-and-what-it-cant/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="What AI Can Do — And What It Can’t  | KFF" />
+	<meta property="og:description" content="The data is good enough, the technology is getting better, the computing is becoming more available, and the use cases are getting clearer—but is AI truly a revolutionary technological advancement yet for health care? With a 30-year perspective on what digital technology has done and failed to do in health care, Dr. John Halamka, President of the Mayo Clinic Platform, joins Chip in discussing whether AI is actually disruptive or another wave of incremental change." />
+	<meta property="og:url" content="https://www.kff.org/other-health/what-ai-can-do-and-what-it-cant/" />
+	<meta property="og:site_name" content="KFF" />
+	<meta property="article:published_time" content="2026-05-05T08:30:00+00:00" />
+	<meta property="article:modified_time" content="2026-05-07T15:34:29+00:00" />
+	<meta property="og:image" content="https://www.kff.org/wp-content/uploads/sites/7/2026/05/BoH-John-Halamka-Thumbnail-Feature-YouTube.png" />
+	<meta property="og:image:width" content="1600" />
+	<meta property="og:image:height" content="900" />
+	<meta property="og:image:type" content="image/png" />
+	<meta name="author" content="kffmichaelp" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="kffmichaelp" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="35 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#article","isPartOf":{"@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/"},"author":{"name":"kffmichaelp","@id":"https:\/\/www.kff.org\/#\/schema\/person\/dcda187052e246746e62ed6d2317333c"},"headline":"What AI Can Do — And What It Can’t ","datePublished":"2026-05-05T08:30:00+00:00","dateModified":"2026-05-07T15:34:29+00:00","mainEntityOfPage":{"@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/"},"wordCount":7910,"commentCount":0,"publisher":{"@id":"https:\/\/www.kff.org\/#organization"},"image":{"@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#primaryimage"},"thumbnailUrl":"https:\/\/www.kff.org\/wp-content\/uploads\/sites\/7\/2026\/05\/BoH-John-Halamka-Thumbnail-Feature-YouTube.png","keywords":["Artificial Intelligence","Care Coordination","Delivery System","Employment","Health I.T.","Health System Performance","Health Workforce","Medical Technology","Treatment"],"articleSection":["Other Health"],"inLanguage":"en-US","potentialAction":[{"@type":"CommentAction","name":"Comment","target":["https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#respond"]}],"description":"The data is good enough, the technology is getting better, the computing is becoming more available, and the use cases are getting clearer—but is AI truly a revolutionary technological advancement yet for health care? With a 30-year perspective on what digital technology has done and failed to do in health care, Dr. John Halamka, President of the Mayo Clinic Platform, joins Chip in discussing whether AI is actually disruptive or another wave of incremental change."},{"@type":"WebPage","@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/","url":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/","name":"What AI Can Do — And What It Can’t  | KFF","isPartOf":{"@id":"https:\/\/www.kff.org\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#primaryimage"},"image":{"@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#primaryimage"},"thumbnailUrl":"https:\/\/www.kff.org\/wp-content\/uploads\/sites\/7\/2026\/05\/BoH-John-Halamka-Thumbnail-Feature-YouTube.png","datePublished":"2026-05-05T08:30:00+00:00","dateModified":"2026-05-07T15:34:29+00:00","breadcrumb":{"@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#primaryimage","url":"https:\/\/www.kff.org\/wp-content\/uploads\/sites\/7\/2026\/05\/BoH-John-Halamka-Thumbnail-Feature-YouTube.png","contentUrl":"https:\/\/www.kff.org\/wp-content\/uploads\/sites\/7\/2026\/05\/BoH-John-Halamka-Thumbnail-Feature-YouTube.png","width":1600,"height":900},{"@type":"WebSite","@id":"https:\/\/www.kff.org\/#website","url":"https:\/\/www.kff.org\/","name":"KFF - The independent source for health policy research, polling, and news","description":"The independent source for health policy research, polling, and news","publisher":{"@id":"https:\/\/www.kff.org\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.kff.org\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.kff.org\/#organization","name":"KFF","url":"https:\/\/www.kff.org\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.kff.org\/#\/schema\/logo\/image\/","url":"https:\/\/www.kff.org\/wp-content\/uploads\/sites\/7\/2025\/04\/KFF_Black.png","contentUrl":"https:\/\/www.kff.org\/wp-content\/uploads\/sites\/7\/2025\/04\/KFF_Black.png","width":3186,"height":1296,"caption":"KFF"},"image":{"@id":"https:\/\/www.kff.org\/#\/schema\/logo\/image\/"}},{"@type":"BreadcrumbList","@id":"https:\/\/www.kff.org\/other-health\/what-ai-can-do-and-what-it-cant\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.kff.org"},{"@type":"ListItem","position":2,"name":"Topics","item":"https:\/\/www.kff.org\/topics\/"},{"@type":"ListItem","position":3,"name":"Other Health","item":"https:\/\/www.kff.org\/topic\/other-health\/"},{"@type":"ListItem","position":4,"name":"What AI Can Do — And What It Can’t "}]}]}</script>
+	<!-- / Yoast SEO Premium plugin. -->
+
+
+<link rel='dns-prefetch' href='//secure.gravatar.com' />
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//stats.wp.com' />
+<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel="alternate" type="application/rss+xml" title="KFF &raquo; Feed" href="https://www.kff.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="KFF &raquo; Comments Feed" href="https://www.kff.org/comments/feed/" />
+<link rel="alternate" type="application/rss+xml" title="KFF &raquo; What AI Can Do — And What It Can’t  Comments Feed" href="https://www.kff.org/other-health/what-ai-can-do-and-what-it-cant/feed/" />
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.kff.org/wp-includes/css/dist/block-library/style.min.css?ver=6.8.8' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-forms-layout-css' href='https://www.kff.org/wp-content/mu-plugins/jetpack-15.7/jetpack_vendor/automattic/jetpack-forms/src/../dist/contact-form/css/jetpack-forms-layout.css?ver=15.7' type='text/css' media='all' />
+<style id='kff-common-guided-content-entry-style-inline-css' type='text/css'>
+.gc-entry-meta{align-items:center;-moz-column-gap:1.25rem;column-gap:1.25rem;display:flex;flex-wrap:wrap;margin-bottom:.5rem;order:-1;row-gap:.5rem}.gc-entry-meta p{font-weight:600!important;line-height:1.3!important}.gc-entry-label{background-color:#d9d9d9;border-radius:2px;margin:0;padding:.375rem .75rem}.gc-entry-eyebrow{font-weight:400;margin:0;padding:.375rem 0;width:-moz-fit-content;width:fit-content}.gc-entry__subtitle{font-size:11px;font-weight:500;line-height:1.4;margin-top:0;text-transform:uppercase}
+
+</style>
+<style id='kff-common-share-tools-style-inline-css' type='text/css'>
+.wp-block-kff-common-share-tools .share{margin:20px 0}
+
+</style>
+<style id='kff-common-pym-embed-style-inline-css' type='text/css'>
+@media(max-width:768px){.wp-block-kff-common-pym-embed{height:auto!important;width:100%!important}}@media screen and (min-width:768px){.has-blocks .article-body .wp-block-kff-common-pym-embed.alignfull,.has-blocks .article-body .wp-block-kff-common-pym-embed.alignwide{padding:0 1.5rem}}.wp-block-kff-common-pym-embed .pymjs-embed-inner.pymjs-has-custom-width{display:block;margin-left:auto;margin-right:auto}
+
+</style>
+<style id='kff-shared-authors-style-inline-css' type='text/css'>
+.wp-block-kff-shared-authors{align-items:center;display:flex;gap:var(--m-3)}.wp-block-kff-shared-authors__title{flex-shrink:0;font-size:var(--fs-body-md);font-weight:var(--fw-bold);line-height:var(--lh-m)}.wp-block-kff-shared-authors__list{display:flex;flex-wrap:wrap}@media (min-width:48em){.wp-block-kff-shared-authors__list{gap:var(--m-3)}.wp-block-kff-shared-authors__list.wp-block-kff-shared-authors__list--show-seperators{gap:var(--m-0)}.wp-block-kff-shared-authors__list.wp-block-kff-shared-authors__list--show-seperators .wp-block-kff-shared-authors__seperator{display:block}}.wp-block-kff-shared-authors__author{font-size:var(--fs-body-md);font-weight:var(--fw-semi-bold);line-height:var(--lh-m)}@media (min-width:48em){.wp-block-kff-shared-authors__author{align-items:center;display:flex;gap:var(--m-1)}}a.wp-block-kff-shared-authors__author{color:var(--c-text-action-hover);-webkit-text-decoration:none;text-decoration:none}a.wp-block-kff-shared-authors__author:hover{-webkit-text-decoration:underline;text-decoration:underline}img.wp-block-kff-shared-authors__image{border-radius:50%;display:none;height:50px;-o-object-fit:cover;object-fit:cover;width:50px}@media (min-width:48em){img.wp-block-kff-shared-authors__image{display:block}}.post-type-archive-quick-take img.wp-block-kff-shared-authors__image{display:block}.wp-block-kff-shared-authors__seperator{margin-right:.3125rem}@media (min-width:48em){.wp-block-kff-shared-authors__seperator{display:none}}
+
+</style>
+<style id='kff-shared-contact-info-style-inline-css' type='text/css'>
+.wp-block-kff-shared-contact-info__details span{display:block}.wp-block-kff-shared-contact-info__details a{color:var(--c-text-hover);-webkit-text-decoration:none;text-decoration:none}.wp-block-kff-shared-contact-info__details a:hover{color:var(--c-text-action-hover);-webkit-text-decoration:underline;text-decoration:underline}.wp-block-kff-shared-contact-info__name{font-size:var(--fs-body-lg)}.wp-block-kff-shared-contact-info__title{font-size:var(--fs-body-md)}.wp-block-kff-shared-contact-info__email,.wp-block-kff-shared-contact-info__phone{align-items:center;display:inline-flex;font-size:var(--fs-body-sm);gap:var(--m-1)}.wp-block-kff-shared-contact-info__title-wrapper{margin-bottom:var(--m-2)}
+
+</style>
+<style id='kff-shared-content-main-style-inline-css' type='text/css'>
+.no-sidebar.wp-block-kff-shared-content .wp-block-kff-shared-content-main{max-width:100%}.no-sidebar.wp-block-kff-shared-content .wp-block-kff-shared-content-main .wp-block-kff-shared-content-main__content__inner{max-width:1060px}.wp-block-kff-shared-content-main{margin:0;max-width:910px;padding:0;width:100%}@media (min-width:48em){.wp-block-kff-shared-content-main{flex:1}.wp-block-kff-shared-content-main:has(.wp-block-advgb-table){overflow:hidden}}.wp-block-kff-shared-content-main__content__inner{margin:0 auto;max-width:836px;width:100%}.no-sidebar.wp-block-kff-shared-content.wp-block-kff-shared-content--blank-slate .wp-block-kff-shared-content-main .wp-block-kff-shared-content-main__content__inner,.no-sidebar.wp-block-kff-shared-content.wp-block-kff-shared-content--extra-wide .wp-block-kff-shared-content-main .wp-block-kff-shared-content-main__content__inner{max-width:1280px}.no-sidebar.wp-block-kff-shared-content.wp-block-kff-shared-content--blank-slate .wp-block-kff-shared-content-main__content__inner>:first-child{margin-top:0}
+
+</style>
+<link rel='stylesheet' id='kff-shared-content-sidebar-style-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/blocks/content-sidebar/style.css?ver=8daa2f5128cfeae9c2435492025383ac8731eb2850530351c855237edb5426e2' type='text/css' media='all' />
+<style id='kff-shared-content-style-inline-css' type='text/css'>
+.wp-block-kff-shared-content{display:flex;flex-direction:column;margin:var(--m-0);padding:var(--p-0);row-gap:var(--p-2)}@media (min-width:48em){.wp-block-kff-shared-content{-moz-column-gap:var(--p-10);column-gap:var(--p-10);flex-direction:row;justify-content:space-between}}.wp-block-kff-shared-content--extra-wide .post-header{max-width:1280px;text-align:center}.wp-block-kff-shared-content--extra-wide .post-header__social-sharing{justify-content:center}
+
+</style>
+<style id='kff-shared-description-details-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-description-list-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-description-term-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='tenup-editorial-update-item-style-inline-css' type='text/css'>
+.wp-block-tenup-editorial-update-item{border-bottom:1px solid var(--c-border-primary);display:flex;flex-direction:column;gap:var(--m-0-5);padding:var(--p-1) var(--p-0)}.wp-block-tenup-editorial-update-item:last-child{border-bottom:none}.wp-block-tenup-editorial-update-item .editorial-update-item__date{color:var(--c-text-primary);font-size:var(--fs-body-lg);font-weight:var(--fw-semi-bold);line-height:var(--lh-m);margin:var(--m-0);padding:var(--p-0)}.wp-block-tenup-editorial-update-item .editorial-update-item__content{color:var(--c-text-primary);font-size:var(--fs-body-sm);font-weight:var(--fw-normal);line-height:var(--lh-m);margin:var(--m-0);padding:var(--p-0)}.wp-block-tenup-editorial-update-item .editorial-update-item__content a{color:var(--c-text-hover)}.wp-block-tenup-editorial-update-item .editorial-update-item__content a:hover{-webkit-text-decoration:none;text-decoration:none}.wp-block-tenup-editorial-update-item .editorial-update-item__content a:visited{color:var(--c-text-visited)}
+
+</style>
+<link rel='stylesheet' id='tenup-editorial-updates-style-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/blocks/editorial-updates/style.css?ver=75943d8add94249060e6f0ca3a4f577fbfd9785d813c7edb09ae0ecba86a1170' type='text/css' media='all' />
+<style id='kff-shared-embeddable-map-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-exhibit-style-inline-css' type='text/css'>
+.wp-block-kff-shared-exhibit__toggle{background:none;border:none;color:var(--c-text-hover);cursor:pointer;font-size:var(--fs-button-lg);font-weight:var(--fw-semi-bold);line-height:var(--lh-m);margin:var(--m-0);padding:var(--p-0);-webkit-text-decoration:none;text-decoration:none}.wp-block-kff-shared-exhibit__toggle:hover{-webkit-text-decoration:underline;text-decoration:underline}.wp-block-kff-shared-exhibit__list{display:none}.wp-block-kff-shared-exhibit.open .wp-block-kff-shared-exhibit__list{display:block}.wp-block-kff-shared-exhibit__link{background:none;border:0;color:var(--c-text-hover);cursor:pointer;margin:var(--m-0);padding:var(--p-0);-webkit-text-decoration:underline;text-decoration:underline}.wp-block-kff-shared-exhibit__link:hover{-webkit-text-decoration:none;text-decoration:none}
+
+</style>
+<style id='kff-shared-indicator-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-people-style-inline-css' type='text/css'>
+.wp-block-kff-shared-people{display:flex;flex-direction:column;gap:var(--m-3)}.wp-block-kff-shared-people__title{font-size:var(--fs-heading-3);font-weight:var(--fw-semi-bold);line-height:var(--lh-s);margin:var(--m-0);padding:var(--p-0)}.wp-block-kff-shared-people__list{display:flex;flex-direction:column;gap:var(--m-3)}@media (min-width:48em){.wp-block-kff-shared-people__list{display:grid;grid-template-columns:repeat(4,minmax(0,210px))}}
+
+</style>
+<style id='kff-shared-person-style-inline-css' type='text/css'>
+.wp-block-kff-shared-person{border-bottom:1px solid var(--c-border-primary);padding-bottom:var(--m-3)}@media (min-width:48em){.wp-block-kff-shared-person{border-bottom:none}}.wp-block-kff-shared-person__image{display:block;height:auto;max-width:100%;width:100%}.wp-block-kff-shared-person__name{color:var(--c-text-primary);font-size:var(--fs-body-lg);font-weight:var(--fw-semi-bold);line-height:var(--lh-m);margin:var(--m-1) var(--m-0) var(--m-0) var(--m-0);padding:var(--p-0)}.wp-block-kff-shared-person__name a{color:var(--c-text-hover);-webkit-text-decoration:none;text-decoration:none}.wp-block-kff-shared-person__name a:hover{-webkit-text-decoration:underline;text-decoration:underline}.wp-block-kff-shared-person__title{color:var(--c-text-primary);font-size:var(--fs-body-lg);font-weight:var(--fw-normal);line-height:var(--lh-m);margin:var(--m-0-5) var(--m-0) var(--m-0) var(--m-0);padding:var(--p-0)}.wp-block-kff-shared-person.is-selected{border-bottom:0;padding-bottom:var(--p-0)}
+
+</style>
+<link rel='stylesheet' id='kff-shared-post-card-style-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/blocks/post-card/style-index.css?ver=5.0.0' type='text/css' media='all' />
+<style id='kff-shared-quick-take-type-style-inline-css' type='text/css'>
+.wp-block-kff-shared-quick-take-type{line-height:0;margin-bottom:var(--m-2)}.wp-block-kff-shared-quick-take-type svg{height:18px;width:auto}
+
+</style>
+<style id='kff-shared-related-content-link-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-related-content-post-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-related-content-style-inline-css' type='text/css'>
+
+
+</style>
+<style id='kff-shared-river-style-inline-css' type='text/css'>
+.wp-block-kff-shared-river__header{color:var(--c-text-primary);display:flex;flex-direction:column-reverse;font-size:var(--fs-body-sm);font-weight:var(--fw-bold);gap:var(--m-0-5);letter-spacing:4%;line-height:var(--lh-ms);padding:var(--p-5) var(--p-0);text-transform:uppercase}@media (min-width:64em){.wp-block-kff-shared-river__header{align-items:center;flex-direction:row;gap:var(--m-1-25);justify-content:space-between}}.wp-block-kff-shared-river__text{flex-shrink:0}.wp-block-kff-shared-river__bar{background-color:var(--c-text-hover);height:4px;position:relative;width:100%}.wp-block-kff-shared-river__bar:before{background-color:var(--c-surface-accent-2);content:"";height:4px;left:0;position:absolute;top:0;width:80px}
+
+</style>
+<style id='kff-shared-rstudio-style-inline-css' type='text/css'>
+.wp-block-kff-shared-rstudio{margin:var(--wp--preset--spacing--m-3) auto}@media (min-width:64em){.wp-block-kff-shared-rstudio{margin:var(--wp--preset--spacing--m-5) auto}}
+
+</style>
+<link rel='stylesheet' id='kff-shared-section-heading-style-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/blocks/section-heading/style.css?ver=0f67cedbbe6b2a2e5c037f95a11c8cd451ec6effd6bb44ced1a4f8f66546bec7' type='text/css' media='all' />
+<link rel='stylesheet' id='kff-shared-slab-style-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/blocks/slab/style.css?ver=d7ab038f704c0656b0165a713571cc935b531547dfe8d8393f46cd7c66643ae5' type='text/css' media='all' />
+<link rel='stylesheet' id='tenup-table-of-contents-style-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/blocks/table-of-contents/style.css?ver=1.0.0' type='text/css' media='all' />
+<style id='advgb-table-style-inline-css' type='text/css'>
+.editor-styles-wrapper .wp-block[data-align=center]>.wp-block-advgb-table td{text-align:left}.advgb-table-wrapper{overflow-x:auto;overflow-y:hidden;overflow:auto hidden}.wp-block-advgb-table{border:none;border-collapse:collapse;border-spacing:0;color:var(--c-text-primary,var(--wp--preset--color--neutral-700));display:table;font-size:var(--fs-body-md);font-weight:var(--fw-normal);letter-spacing:0;line-height:var(--lh-m);margin:0 auto 1em;max-width:100%;min-width:100%;-webkit-overflow-scrolling:touch;table-layout:fixed}@media (--bp-medium ){.wp-block-advgb-table{-webkit-overflow-scrolling:auto;overflow-x:hidden;vertical-align:middle}}.wp-block-advgb-table.aligncenter{display:table;text-align:left}.wp-block-advgb-table th{border-bottom:1px solid var(--wp--preset--color--neutral-700);padding:var(--p-1) var(--p-2);text-align:left}.wp-block-advgb-table tbody{border-bottom:1px solid var(--wp--preset--color--neutral-400)}.wp-block-advgb-table tbody td{border:1px solid var(--wp--preset--color--neutral-300);padding:var(--p-1) var(--p-2)}.wp-block-advgb-table tbody tr td:first-child{border-left:transparent}.wp-block-advgb-table tbody tr td:last-child{border-right:transparent}.wp-block-advgb-table tbody a{color:var(--c-text-hover)}.wp-block-advgb-table tbody a:hover{-webkit-text-decoration:none;text-decoration:none}.wp-block-advgb-table tfoot{font-size:var(--fs-subhead-sm)}.wp-block-advgb-table tfoot td{padding:var(--p-4) var(--p-2)}.wp-block-advgb-table.is-style-stripes tbody tr:nth-child(odd){background-color:var(--wp--preset--color--neutral-200)}
+
+</style>
+<style id='kff-shared-tableau-style-inline-css' type='text/css'>
+.wp-block-kff-shared-tableau{margin:var(--wp--preset--spacing--m-3) auto}@media (min-width:64em){.wp-block-kff-shared-tableau{margin:var(--wp--preset--spacing--m-5) auto}}
+
+</style>
+<style id='kff-shared-where-to-listen-style-inline-css' type='text/css'>
+.wp-block-kff-shared-where-to-listen{display:flex;flex-direction:column;gap:var(--m-3)}@media (min-width:48em){.wp-block-kff-shared-where-to-listen{flex-direction:row;gap:var(--m-5)}}.wp-block-kff-shared-where-to-listen__content{display:flex;flex-direction:column;gap:var(--m-1)}@media (min-width:48em){.wp-block-kff-shared-where-to-listen__content{gap:var(--m-1-5);min-width:140px}}.wp-block-kff-shared-where-to-listen__title{color:var(--c-text-primary);font-size:var(--fs-subhead-md);font-weight:var(--fw-bold);letter-spacing:4%;line-height:var(--lh-ms);margin:var(--m-0);padding:var(--p-0);text-transform:uppercase}.wp-block-kff-shared-where-to-listen__list{display:flex;flex-wrap:wrap;gap:var(--m-1);list-style:none;margin:var(--m-0);padding:var(--p-0)}@media (min-width:48em){.wp-block-kff-shared-where-to-listen__list{flex-direction:column}}.wp-block-kff-shared-where-to-listen__list-item{color:var(--c-text-primary);display:flex;font-size:var(--fs-button-lg);font-weight:var(--fw-normal);letter-spacing:0;line-height:var(--lh-s);text-transform:capitalize}.wp-block-kff-shared-where-to-listen__link{color:var(--c-text-hover);-webkit-text-decoration:none;text-decoration:none}.wp-block-kff-shared-where-to-listen__link:hover{-webkit-text-decoration:underline;text-decoration:underline}@media (min-width:48em){.wp-block-kff-shared-where-to-listen__comma{display:none}}
+
+</style>
+<style id='kff-shared-wufoo-style-inline-css' type='text/css'>
+
+
+</style>
+<link rel='stylesheet' id='createwithrani-superlist-block-style-css' href='https://www.kff.org/wp-content/plugins/superlist-block/build/superlist/style-index.css?ver=0.1.3' type='text/css' media='all' />
+<style id='createwithrani-superlist-item-style-inline-css' type='text/css'>
+.wp-block-createwithrani-superlist-item{--textColor:var(--wp--custom--superlist-item--color--text,inherit);--linkColor:var(--wp--custom--superlist-item--color--link,inherit);--backgroundColor:var( --wp--custom--superlist-item--color--background-color,inherit );--fontSize:var(--wp--custom--superlist-item--typography--font-size,inherit);--fontFamily:var( --wp--custom--superlist-item--typography--font-family,inherit );--lineHeight:var( --wp--custom--superlist-item--typography--line-height,inherit );--textTransform:var( --wp--custom--superlist-item--typography--text-transform,inherit );--fontWeight:var( --wp--custom--superlist-item--typography--font-weight,inherit );--margin:var(--wp--custom--superlist-item--spacing--margin,inherit);--padding:var(--wp--custom--superlist-item--spacing--padding,inherit);background-color:var(--backgroundColor);color:var(--textColor);font-family:var(--fontFamily);font-size:var(--fontSize);font-weight:var(--fontWeight);line-height:var(--lineHeight);margin:var(--margin);padding:var(--padding);text-transform:var(--textTransform)}.wp-block-createwithrani-superlist-item a{color:var(--linkColor)}
+
+</style>
+<style id='tenup-accordion-content-style-inline-css' type='text/css'>
+.wp-block-tenup-accordion-content{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease-in-out,padding .3s ease-in-out}.wp-block-tenup-accordion-content[aria-hidden=true],.wp-block-tenup-accordion-content[aria-hidden=true] .wp-block-tenup-accordion-content__body{padding-bottom:0!important;padding-top:0!important}.wp-block-tenup-accordion-content[aria-hidden=false]{grid-template-rows:1fr}.wp-block-tenup-accordion.has-child-selected .wp-block-tenup-accordion-content,.wp-block-tenup-accordion.is-selected .wp-block-tenup-accordion-content{display:grid;grid-template-rows:1fr;height:100%}[data-type="tenup/accordion"] .wp-block-tenup-accordion-content{transition:none!important}.wp-block-tenup-accordion-content__body{margin-trim:block;overflow:hidden}
+
+</style>
+<style id='tenup-accordion-group-style-inline-css' type='text/css'>
+.wp-block-tenup-accordion-group{align-items:stretch!important}
+
+</style>
+<style id='tenup-accordion-header-style-inline-css' type='text/css'>
+.wp-block-tenup-accordion-header{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:transparent;border-color:transparent;border-width:0;cursor:pointer;flex-shrink:0;font-size:var(--wp--custom--font--size--base,1rem);padding:0;transition:all .2s ease-in-out;width:100%}.wp-block-tenup-accordion-header.icon-position-left{flex-direction:row-reverse;justify-content:flex-end}.wp-block-tenup-accordion-item__title{text-align:left}.wp-block-tenup-accordion-item__icon{display:flex;fill:currentColor;width:1rem}.wp-block-tenup-accordion-item{overflow:hidden}[aria-expanded=false] .icon--expanded,[aria-expanded=true] .icon--collapsed{display:none}
+
+</style>
+<style id='tenup-accordion-style-inline-css' type='text/css'>
+.wp-block-tenup-accordion,.wp-block-tenup-accordion *>*{box-sizing:border-box}.wp-block-tenup-accordion.is-layout-flex{align-items:stretch!important}
+
+</style>
+<link rel='stylesheet' id='tenup-tabs-style-css' href='https://www.kff.org/wp-content/plugins/ui-kit-tabs/dist/blocks/tabs/style.css?ver=d9e546ecfb4ef89d7e21005d5679016cec7ce695ded434391a72013332746bc5' type='text/css' media='all' />
+<style id='kaiser-health-news-common-inline-sidebar-promo-style-inline-css' type='text/css'>
+.wp-block-inline-sidebar-promo{border-bottom:4px solid #004b87;border-top:4px solid #004b87;margin:24px 0;padding:15px}.wp-block-inline-sidebar-promo .wp-block-inline-sidebar-promo{border-bottom:unset;border-top:unset;margin:unset;padding:unset}@media(min-width:960px){.wp-block-inline-sidebar-promo{float:right;margin:24px 0 24px 24px;width:400px}}.wp-block-inline-sidebar-promo h5{font-size:21px;font-weight:700;line-height:30px;text-transform:unset}.wp-block-inline-sidebar-promo p{font-size:14px;font-weight:400;line-height:20px}
+
+</style>
+<link rel='stylesheet' id='mediaelement-css' href='https://www.kff.org/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css?ver=4.2.17' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-mediaelement-css' href='https://www.kff.org/wp-includes/js/mediaelement/wp-mediaelement.min.css?ver=6.8.8' type='text/css' media='all' />
+<style id='jetpack-sharing-buttons-style-inline-css' type='text/css'>
+.jetpack-sharing-buttons__services-list{display:flex;flex-direction:row;flex-wrap:wrap;gap:0;list-style-type:none;margin:5px;padding:0}.jetpack-sharing-buttons__services-list.has-small-icon-size{font-size:12px}.jetpack-sharing-buttons__services-list.has-normal-icon-size{font-size:16px}.jetpack-sharing-buttons__services-list.has-large-icon-size{font-size:24px}.jetpack-sharing-buttons__services-list.has-huge-icon-size{font-size:36px}@media print{.jetpack-sharing-buttons__services-list{display:none!important}}.editor-styles-wrapper .wp-block-jetpack-sharing-buttons{gap:0;padding-inline-start:0}ul.jetpack-sharing-buttons__services-list.has-background{padding:1.25em 2.375em}
+</style>
+<link rel='stylesheet' id='elasticpress-facet-style-css' href='https://www.kff.org/wp-content/mu-plugins/search/elasticpress/dist/css/facets-styles.min.css?ver=6.8.8' type='text/css' media='all' />
+<link rel='stylesheet' id='elasticpress-related-posts-block-css' href='https://www.kff.org/wp-content/mu-plugins/search/elasticpress/dist/css/related-posts-block-styles.min.css?ver=4.2.2' type='text/css' media='all' />
+<style id='htgb-block-glossary-style-inline-css' type='text/css'>
+.hg-glossary *,.hg-glossary :after,.hg-glossary :before{box-sizing:border-box;word-break:normal}.hg-glossary .hg-glossary__header{margin:0 0 1em}.hg-glossary.is-style-boxed{background:#fafafa;padding:4rem}.hg-glossary.is-style-boxed .hg-content .hg-content__letter{border-bottom:1px solid;padding:1rem 0}.hg-glossary .hg-nav{display:flex;flex-wrap:wrap;justify-content:center;margin:0 0 1rem}.hg-glossary .hg-nav a.htgb_active_nav{text-decoration:underline}.hg-glossary .hg-nav a.htgb_disabled,.hg-glossary .hg-nav a.htgb_search_disabled{color:#494c4d;pointer-events:none}.hg-glossary .hg-nav a{display:block;line-height:1;padding:8px;text-decoration:none}.hg-glossary .hg-search{margin:0 0 1rem}.hg-glossary .hg-search input{border:1px solid #ccc;border-radius:4px;max-width:100%;padding:1rem 1.4rem;width:100%}.hg-glossary .hg-content .hg-content__letter{background-color:#fafafa;display:block;font-size:1.1em;font-weight:600;margin:0 0 2rem;padding:1rem 1.1rem}.hg-glossary .hg-content dl{display:flex;flex-flow:row wrap;flex-wrap:nowrap;margin:1rem 0;padding:0}.hg-glossary .hg-content dl dt{flex-basis:20%;font-weight:600;margin:0 20px 0 0}.hg-glossary .hg-content dl dd{flex-basis:80%;flex-grow:1;margin:0}.hg-glossary .hg-content .hg-item-description>p{margin:0}.hg-glossary .hg-nullsearch{display:none;margin:0 0 1em}
+
+</style>
+<style id='filebird-block-filebird-gallery-style-inline-css' type='text/css'>
+ul.filebird-block-filebird-gallery{margin:auto!important;padding:0!important;width:100%}ul.filebird-block-filebird-gallery.layout-grid{display:grid;grid-gap:20px;align-items:stretch;grid-template-columns:repeat(var(--columns),1fr);justify-items:stretch}ul.filebird-block-filebird-gallery.layout-grid li img{border:1px solid #ccc;box-shadow:2px 2px 6px 0 rgba(0,0,0,.3);height:100%;max-width:100%;-o-object-fit:cover;object-fit:cover;width:100%}ul.filebird-block-filebird-gallery.layout-masonry{-moz-column-count:var(--columns);column-count:var(--columns);-moz-column-gap:var(--space);column-gap:var(--space);display:block;overflow:auto}ul.filebird-block-filebird-gallery.layout-masonry li{margin-bottom:var(--space)}ul.filebird-block-filebird-gallery li{list-style:none}ul.filebird-block-filebird-gallery li figure{height:100%;margin:0;padding:0;position:relative;width:100%}ul.filebird-block-filebird-gallery li figure figcaption{background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.3) 70%,transparent);bottom:0;box-sizing:border-box;color:#fff;font-size:.8em;margin:0;max-height:100%;overflow:auto;padding:3em .77em .7em;position:absolute;text-align:center;width:100%;z-index:2}ul.filebird-block-filebird-gallery li figure figcaption a{color:inherit}
+
+</style>
+<style id='global-styles-inline-css' type='text/css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--neutral-800: #000;--wp--preset--color--neutral-700: #333;--wp--preset--color--neutral-600: #474747;--wp--preset--color--neutral-500: #666;--wp--preset--color--neutral-400: #999;--wp--preset--color--neutral-300: #ccc;--wp--preset--color--neutral-200: #e5e5e5;--wp--preset--color--neutral-100: #fff;--wp--preset--color--primary-600: #001e36;--wp--preset--color--primary-400: #003c6c;--wp--preset--color--primary-300: #004b88;--wp--preset--color--primary-200: #336f9f;--wp--preset--color--primary-000: #e6edf3;--wp--preset--color--purple-100: #f2eaf3;--wp--preset--color--accent-100: #1a81d4;--wp--preset--color--accent-200: #00b588;--wp--preset--color--accent-300: #93509e;--wp--preset--color--accent-400: #fdc82f;--wp--preset--color--information-400: #0065bd;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--display-lg: clamp(3.625rem, 3.625rem + ((1vw - 0.2rem) * 0.469), 4rem);--wp--preset--font-size--heading-1: clamp(2.75rem, 2.75rem + ((1vw - 0.2rem) * 0.548), 3.1875rem);--wp--preset--font-size--heading-2: clamp(2.375rem, 2.375rem + ((1vw - 0.2rem) * 0.469), 2.75rem);--wp--preset--font-size--heading-3: clamp(2rem, 2rem + ((1vw - 0.2rem) * 0.469), 2.375rem);--wp--preset--font-size--heading-4: clamp(1.75rem, 1.75rem + ((1vw - 0.2rem) * 0.313), 2rem);--wp--preset--font-size--heading-5: 1.625rem;--wp--preset--font-size--heading-6: 1.5rem;--wp--preset--font-size--51: 3.1875rem;--wp--preset--font-size--38: 2.375rem;--wp--preset--font-size--32: 2rem;--wp--preset--font-size--28: 1.75rem;--wp--preset--font-size--26: 1.625rem;--wp--preset--font-size--24: 1.5rem;--wp--preset--font-size--20: 1.25rem;--wp--preset--font-size--18: 1.125rem;--wp--preset--font-size--16: 1rem;--wp--preset--font-size--14: 0.875rem;--wp--preset--font-size--12: 0.75rem;--wp--preset--font-size--9: 0.5625rem;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--spacing--d-0: 0;--wp--preset--spacing--d-0-25: 0.125rem;--wp--preset--spacing--d-0-5: 0.25rem;--wp--preset--spacing--d-0-75: 0.375rem;--wp--preset--spacing--d-1: 0.5rem;--wp--preset--spacing--d-1-25: 0.625rem;--wp--preset--spacing--d-1-5: 0.75rem;--wp--preset--spacing--d-2: 1rem;--wp--preset--spacing--d-2-5: 1.25rem;--wp--preset--spacing--d-3: 1.5rem;--wp--preset--spacing--d-4: 2rem;--wp--preset--spacing--d-5: 2.5rem;--wp--preset--spacing--d-6: 3rem;--wp--preset--spacing--d-7: 3.5rem;--wp--preset--spacing--d-8: 4rem;--wp--preset--spacing--d-9: 4.5rem;--wp--preset--spacing--d-10: 5rem;--wp--preset--spacing--d-11: 5.5rem;--wp--preset--spacing--d-12: 6rem;--wp--preset--spacing--d-13: 6.5rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);--wp--custom--uikit--separator-height: 1;--wp--custom--tenup--icon-position: right;--wp--custom--tenup--icon--icon-set: kff-icons;--wp--custom--tenup--icon--icon-name: plus;--wp--custom--tenup--expanded--icon--icon-set: kff-icons;--wp--custom--tenup--expanded--icon--icon-name: minus;}.wp-block-cover{--wp--custom--tenup--play-icon--icon-set: uikit;--wp--custom--tenup--play-icon--icon-name: play;--wp--custom--tenup--pause-icon--icon-set: uikit;--wp--custom--tenup--pause-icon--icon-name: pause;--wp--custom--tenup--enable-video-cover-controls: 1;}.wp-block-tenup-accordion-header{--wp--custom--tenup--icon-position: right;--wp--custom--tenup--icon--icon-set: kff-icons;--wp--custom--tenup--icon--icon-name: plus;--wp--custom--tenup--expanded--icon--icon-set: kff-icons;--wp--custom--tenup--expanded--icon--icon-name: minus;}.wp-block-tenup-tabs{--wp--custom--tenup--max-number-of-tabs: 5;--wp--custom--tenup--tabs-spacing: var(--wp--preset--spacing--base, 1rem);}:root { --wp--style--global--content-size: 1280px;--wp--style--global--wide-size: 1280px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--neutral-700);text-decoration: underline;}h1{font-size: var(--wp--preset--font-size--heading-1);font-weight: 600;line-height: 1.2;}h2{font-size: var(--wp--preset--font-size--heading-2);font-weight: 600;line-height: 1.2;}h3{font-size: var(--wp--preset--font-size--heading-3);font-weight: 600;line-height: 1.2;}h4{font-size: var(--wp--preset--font-size--heading-4);font-weight: 600;line-height: 1.3;}h5{font-size: var(--wp--preset--font-size--heading-5);font-weight: 600;line-height: 1.3;}h6{font-size: var(--wp--preset--font-size--heading-6);font-weight: 600;line-height: 1.3;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;line-height: inherit;padding: calc(0.667em + 2px) calc(1.333em + 2px);text-decoration: none;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-neutral-800-color{color: var(--wp--preset--color--neutral-800) !important;}.has-neutral-700-color{color: var(--wp--preset--color--neutral-700) !important;}.has-neutral-600-color{color: var(--wp--preset--color--neutral-600) !important;}.has-neutral-500-color{color: var(--wp--preset--color--neutral-500) !important;}.has-neutral-400-color{color: var(--wp--preset--color--neutral-400) !important;}.has-neutral-300-color{color: var(--wp--preset--color--neutral-300) !important;}.has-neutral-200-color{color: var(--wp--preset--color--neutral-200) !important;}.has-neutral-100-color{color: var(--wp--preset--color--neutral-100) !important;}.has-primary-600-color{color: var(--wp--preset--color--primary-600) !important;}.has-primary-400-color{color: var(--wp--preset--color--primary-400) !important;}.has-primary-300-color{color: var(--wp--preset--color--primary-300) !important;}.has-primary-200-color{color: var(--wp--preset--color--primary-200) !important;}.has-primary-000-color{color: var(--wp--preset--color--primary-000) !important;}.has-purple-100-color{color: var(--wp--preset--color--purple-100) !important;}.has-accent-100-color{color: var(--wp--preset--color--accent-100) !important;}.has-accent-200-color{color: var(--wp--preset--color--accent-200) !important;}.has-accent-300-color{color: var(--wp--preset--color--accent-300) !important;}.has-accent-400-color{color: var(--wp--preset--color--accent-400) !important;}.has-information-400-color{color: var(--wp--preset--color--information-400) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-neutral-800-background-color{background-color: var(--wp--preset--color--neutral-800) !important;}.has-neutral-700-background-color{background-color: var(--wp--preset--color--neutral-700) !important;}.has-neutral-600-background-color{background-color: var(--wp--preset--color--neutral-600) !important;}.has-neutral-500-background-color{background-color: var(--wp--preset--color--neutral-500) !important;}.has-neutral-400-background-color{background-color: var(--wp--preset--color--neutral-400) !important;}.has-neutral-300-background-color{background-color: var(--wp--preset--color--neutral-300) !important;}.has-neutral-200-background-color{background-color: var(--wp--preset--color--neutral-200) !important;}.has-neutral-100-background-color{background-color: var(--wp--preset--color--neutral-100) !important;}.has-primary-600-background-color{background-color: var(--wp--preset--color--primary-600) !important;}.has-primary-400-background-color{background-color: var(--wp--preset--color--primary-400) !important;}.has-primary-300-background-color{background-color: var(--wp--preset--color--primary-300) !important;}.has-primary-200-background-color{background-color: var(--wp--preset--color--primary-200) !important;}.has-primary-000-background-color{background-color: var(--wp--preset--color--primary-000) !important;}.has-purple-100-background-color{background-color: var(--wp--preset--color--purple-100) !important;}.has-accent-100-background-color{background-color: var(--wp--preset--color--accent-100) !important;}.has-accent-200-background-color{background-color: var(--wp--preset--color--accent-200) !important;}.has-accent-300-background-color{background-color: var(--wp--preset--color--accent-300) !important;}.has-accent-400-background-color{background-color: var(--wp--preset--color--accent-400) !important;}.has-information-400-background-color{background-color: var(--wp--preset--color--information-400) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-neutral-800-border-color{border-color: var(--wp--preset--color--neutral-800) !important;}.has-neutral-700-border-color{border-color: var(--wp--preset--color--neutral-700) !important;}.has-neutral-600-border-color{border-color: var(--wp--preset--color--neutral-600) !important;}.has-neutral-500-border-color{border-color: var(--wp--preset--color--neutral-500) !important;}.has-neutral-400-border-color{border-color: var(--wp--preset--color--neutral-400) !important;}.has-neutral-300-border-color{border-color: var(--wp--preset--color--neutral-300) !important;}.has-neutral-200-border-color{border-color: var(--wp--preset--color--neutral-200) !important;}.has-neutral-100-border-color{border-color: var(--wp--preset--color--neutral-100) !important;}.has-primary-600-border-color{border-color: var(--wp--preset--color--primary-600) !important;}.has-primary-400-border-color{border-color: var(--wp--preset--color--primary-400) !important;}.has-primary-300-border-color{border-color: var(--wp--preset--color--primary-300) !important;}.has-primary-200-border-color{border-color: var(--wp--preset--color--primary-200) !important;}.has-primary-000-border-color{border-color: var(--wp--preset--color--primary-000) !important;}.has-purple-100-border-color{border-color: var(--wp--preset--color--purple-100) !important;}.has-accent-100-border-color{border-color: var(--wp--preset--color--accent-100) !important;}.has-accent-200-border-color{border-color: var(--wp--preset--color--accent-200) !important;}.has-accent-300-border-color{border-color: var(--wp--preset--color--accent-300) !important;}.has-accent-400-border-color{border-color: var(--wp--preset--color--accent-400) !important;}.has-information-400-border-color{border-color: var(--wp--preset--color--information-400) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-display-lg-font-size{font-size: var(--wp--preset--font-size--display-lg) !important;}.has-heading-1-font-size{font-size: var(--wp--preset--font-size--heading-1) !important;}.has-heading-2-font-size{font-size: var(--wp--preset--font-size--heading-2) !important;}.has-heading-3-font-size{font-size: var(--wp--preset--font-size--heading-3) !important;}.has-heading-4-font-size{font-size: var(--wp--preset--font-size--heading-4) !important;}.has-heading-5-font-size{font-size: var(--wp--preset--font-size--heading-5) !important;}.has-heading-6-font-size{font-size: var(--wp--preset--font-size--heading-6) !important;}.has-51-font-size{font-size: var(--wp--preset--font-size--51) !important;}.has-38-font-size{font-size: var(--wp--preset--font-size--38) !important;}.has-32-font-size{font-size: var(--wp--preset--font-size--32) !important;}.has-28-font-size{font-size: var(--wp--preset--font-size--28) !important;}.has-26-font-size{font-size: var(--wp--preset--font-size--26) !important;}.has-24-font-size{font-size: var(--wp--preset--font-size--24) !important;}.has-20-font-size{font-size: var(--wp--preset--font-size--20) !important;}.has-18-font-size{font-size: var(--wp--preset--font-size--18) !important;}.has-16-font-size{font-size: var(--wp--preset--font-size--16) !important;}.has-14-font-size{font-size: var(--wp--preset--font-size--14) !important;}.has-12-font-size{font-size: var(--wp--preset--font-size--12) !important;}.has-9-font-size{font-size: var(--wp--preset--font-size--9) !important;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+:root :where(.wp-block-tenup-accordion){background-color: var(--wp--preset--color--surface-primary);border-radius: 8px;border-color: var(--wp--custom--color--neutrals--300);border-width: 1px;border-style: solid;color: var(--wp--preset--color--surface-inverted);font-size: var(--wp--preset--font-size--body);}
+:root :where(.wp-block-tenup-accordion-header){font-weight: 700;padding-top: var(--wp--preset--spacing--xs);padding-right: var(--wp--preset--spacing--s);padding-bottom: var(--wp--preset--spacing--xs);padding-left: var(--wp--preset--spacing--s);}
+:root :where(.wp-block-tenup-accordion-content){margin-top: 0;margin-right: var(--wp--preset--spacing--s);margin-bottom: 0;margin-left: var(--wp--preset--spacing--s);padding-top: 0;padding-bottom: var(--wp--preset--spacing--xs);}
+:root :where(.wp-block-tenup-tabs-is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.wp-block-tenup-tabs-is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.wp-block-tenup-tabs-is-layout-flow) > *{margin-block-start: var(--wp--preset--spacing--base, 1rem);margin-block-end: 0;}:root :where(.wp-block-tenup-tabs-is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.wp-block-tenup-tabs-is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.wp-block-tenup-tabs-is-layout-constrained) > *{margin-block-start: var(--wp--preset--spacing--base, 1rem);margin-block-end: 0;}:root :where(.wp-block-tenup-tabs-is-layout-flex){gap: var(--wp--preset--spacing--base, 1rem);}:root :where(.wp-block-tenup-tabs-is-layout-grid){gap: var(--wp--preset--spacing--base, 1rem);}
+</style>
+<link rel='stylesheet' id='kff_shared_plugin_shared-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/css/shared.css?ver=8c5b220bf6f482881a90' type='text/css' media='all' />
+<link rel='stylesheet' id='kff_shared_plugin_frontend-css' href='https://www.kff.org/wp-content/plugins/kff-shared/dist/css/frontend.css?ver=19db8bec6677a678c1c0' type='text/css' media='all' />
+<style id='kff_shared_plugin_frontend-inline-css' type='text/css'>
+
+			.datawrapper-embed.has-no-top-border,
+			.flourish-embed.has-no-top-border {
+				border-top: none !important;
+				border-block-start: none !important;
+			}
+			.datawrapper-embed.has-no-bottom-border,
+			.flourish-embed.has-no-bottom-border {
+				border-bottom: none !important;
+				border-block-end: none !important;
+			}
+		
+</style>
+<link rel='stylesheet' id='ui-kit-video-cover-controls-styles-css' href='https://www.kff.org/wp-content/plugins/ui-kit-core/dist/css/video-cover-controls-styles.css?ver=4f4139d1d1013647d8e2' type='text/css' media='all' />
+<link rel='stylesheet' id='styles-css' href='https://www.kff.org/wp-content/themes/kff-org-modern/dist/css/frontend.css?ver=f69f711f08a724611637' type='text/css' media='all' />
+<script type="text/javascript" src="https://www.kff.org/wp-content/plugins/kaiser-foundation/lib/datawrapper.js?ver=6.8.8" id="kaiser-founcation-datawrapper-fix-js"></script>
+<link rel="https://api.w.org/" href="https://www.kff.org/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.kff.org/wp-json/wp/v2/posts/707617" /><link rel='shortlink' href='https://wp.me/pgulFb-2Y5b' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.kff.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.kff.org%2Fother-health%2Fwhat-ai-can-do-and-what-it-cant%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.kff.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.kff.org%2Fother-health%2Fwhat-ai-can-do-and-what-it-cant%2F&#038;format=xml" />
+	<style>img#wpstats{display:none}</style>
+		<link rel="icon" href="https://www.kff.org/wp-content/uploads/sites/7/2023/04/3976_KFF_favicon_256x256_revised.png?w=32" sizes="32x32" />
+<link rel="icon" href="https://www.kff.org/wp-content/uploads/sites/7/2023/04/3976_KFF_favicon_256x256_revised.png?w=192" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.kff.org/wp-content/uploads/sites/7/2023/04/3976_KFF_favicon_256x256_revised.png?w=180" />
+<meta name="msapplication-TileImage" content="https://www.kff.org/wp-content/uploads/sites/7/2023/04/3976_KFF_favicon_256x256_revised.png?w=256" />
+		<style type="text/css" id="wp-custom-css">
+			
+
+/* Custom for Email Signup Form */
+
+.mp_gf_featured {
+	background-color:#E5EDF4!important;
+	padding:10px!important;
+	margin-top:-40px!important;
+border-bottom-left-radius: 20px !important;
+    border-bottom-right-radius: 20px !important;
+	padding-bottom:20px!important
+}
+
+/* END Custom for Email Signup Form */
+
+
+
+
+
+
+
+/* Hide Breadcrumbs on Specific Post Ids */
+.postid-706579 #main > .breadcrumbs span,
+.postid-706714 #main > .breadcrumbs span {
+    display: none !important;
+}
+/* END Breadcrumbs on Specific Post Ids */
+
+
+
+
+/* CSS TO CONTROL PLACEMENT OF FLOURISH SCROLLYTELLY LABELS */
+
+
+
+@media screen and (min-width: 600px) {
+	
+	
+	/* VERSION 03 */
+	
+	.flourish-embed-scrolly-story-03 {
+    margin-right: 20%!important;
+}
+
+.flourish-embed-scrolly-story-03 .fl-scrolly-caption {
+	width:40%!important;
+ 	}
+	
+.flourish-embed-scrolly-story-03 .fl-scrolly-caption p {
+font-size:18px
+
+ 	}
+
+	
+/* VERSION 02 */
+	
+.flourish-embed-scrolly-story-02 {
+    margin-right: 0%!important;
+}
+
+.flourish-embed-scrolly-story-02 .fl-scrolly-caption{
+		
+ width:50%!important;
+ margin-left: 60%!important;
+ margin-right: 10%!important;
+
+	}
+
+/* VERSION 01 */
+	
+.flourish-embed-scrolly-story {
+    margin-right: 30%!important;
+}
+	
+.fl-scrolly-caption{
+    margin-left: 100%!important;
+    width: 50%!important;
+}
+
+	
+/* CLOSE FOR MOBILE/
+}
+
+/* END FLOURISH */
+
+.mp_query_loop_quick_takes{
+	margin-top:30px !important;
+	margin-bottom:0px !important;
+}
+
+.mp_group_full_bleed{
+	
+	
+	border-top: solid;
+	border-bottom:solid;
+	border-color:#909090;
+	border-width:.5px;
+margin-left: calc((100vw - 100% - var(--scrollbar)) / -2);
+    padding-bottom: var(--p-8);
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: var(--p-8);
+    width: 100cqw;
+	
+}
+
+.mp_three_across h2{
+	font-size:26px;
+}
+
+.mp_news_release{
+	background-color: #F2EAF3!important;
+}
+
+.roper-container .kksiKu.search-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	padding-top: 40px;
+}
+
+.roper-container .kksiKu.search-container .header {
+	min-height: auto;
+}
+
+.interactive-template-single-interactive-custom .sticky-select.is-stuck {
+	display: none;
+}		</style>
+			</head>
+	<body class="wp-singular post-template-default single single-post postid-707617 single-format-standard wp-theme-kff-org-modern">
+		
+			<script>
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push({
+				event: 'page_attributes',
+				publication_date: '2026-05-05',
+				authors: '',
+				update_date: '2026-05-07',
+				topics: 'Other Health',
+				content_types: 'Podcast',
+				series: 'The Business of Health',
+				tags: 'Artificial Intelligence, Care Coordination, Delivery System, Employment, Health I.T., Health System Performance, Health Workforce, Medical Technology, Treatment',
+				id: '707617'
+				
+			});
+		</script>
+
+		<!-- Google Tag Manager -->
+		<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PPSVK8"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-PPSVK8');</script>
+		<!-- End Google Tag Manager -->
+
+		<!-- IpMeta must be included after Google Analytics -->
+				<script src="https://ipmeta.io/plugin.js"></script>
+
+		<script>
+			var data  = provideGtmPlugin({
+				gtmEventKey: 'ipmeta_loaded',
+				apiKey: 'cfa8e242ccc23303b21a00da541b3e18fd358f1eb9c5888ce796bd3fff889fff',
+			});
+			window.dataLayer = window.dataLayer || [];
+			window.dataLayer.push(data);
+		</script>
+
+				<div class="wp-block-button is-style-outline">
+				<a href="#main" class="wp-block-button__link wp-element-button skip-to-content-link visually-hidden-focusable">
+					Skip to main content				</a>
+			</div>
+
+			
+<header class="header">
+	<div class="print-container">
+	<div class="print-container__inner print-container__inner--nav">
+		<div class="print__logo">
+			<svg class="print__logo-svg print__logo-svg--nav" xmlns="http://www.w3.org/2000/svg" width="59" height="25" viewBox="0 0 59 25" fill="none">
+				<path d="m13.685.5-7.22 10.351h-.07V.5H0v24h6.396V14.149h.069l7.22 10.351h7.701l-8.872-12 8.872-12h-7.701Zm10.074 0h16.058v4.539h-9.662v5.26h9.25v4.54h-9.25V24.5H23.76V.5Zm19.118 0h16.057v4.539h-9.661v5.26h9.249v4.54h-9.25V24.5h-6.395V.5Z" fill="black"/>
+			</svg>
+		</div>
+		<p class="print__tagline">
+			The independent source for health policy research, polling, and news.		</p>
+	</div>
+</div>
+	
+<nav class="primary-nav">
+	<div class="primary-nav__inner">
+		<div class="primary-nav__header">
+			<a class="primary-nav__logo" href="/">
+				<svg xmlns="http://www.w3.org/2000/svg" width="59" height="25" viewBox="0 0 59 25" fill="none">
+					<path d="m13.685.5-7.22 10.351h-.07V.5H0v24h6.396V14.149h.069l7.22 10.351h7.701l-8.872-12 8.872-12h-7.701Zm10.074 0h16.058v4.539h-9.662v5.26h9.25v4.54h-9.25V24.5H23.76V.5Zm19.118 0h16.057v4.539h-9.661v5.26h9.249v4.54h-9.25V24.5h-6.395V.5Z" fill="white"/>
+				</svg>
+			</a>
+			<p class="primary-nav__tagline">
+				The independent source for health policy research, polling, and news.			</p>
+		</div>
+		<div class="primary-nav__links">
+			<a href="https://www.kff.org/about-us/email/" class="primary-nav__link">Subscribe</a>
+			<a href="https://www.kff.org/about-us/follow-us/" class="primary-nav__link">Follow Us</a>
+			<a href="https://www.kff.org/about-us/conference-centers/" class="primary-nav__link">Conference Centers</a>
+			<a href="https://www.kff.org/about-us/support-our-work/" class="button button--sm">Donate</a>
+			<div class="primary-nav__divider primary-nav__desktop-only"></div>
+			<button class="primary-nav__link primary-nav__link--search" aria-label="Search the site">
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20"><path fill="#000" fill-rule="evenodd" d="M19.18 17.665c.426.42.426 1.103 0 1.523a1.09 1.09 0 0 1-1.526 0L13.296 14.9a8.1 8.1 0 0 1-4.723 1.505C4.122 16.405.5 12.852.5 8.453.5 4.053 4.122.5 8.573.5s8.073 3.553 8.074 7.953a7.83 7.83 0 0 1-1.78 4.967zM2.665 8.453c0 3.199 2.638 5.806 5.908 5.806s5.908-2.607 5.908-5.806c0-3.2-2.638-5.806-5.908-5.806S2.665 5.254 2.665 8.453" clip-rule="evenodd" /></svg>				<span>Search</span>
+			</button>
+			<div class="primary-nav__divider primary-nav__mobile-only"></div>
+			<button aria-label="Open menu" class="primary-nav__link--menu" aria-controls="secondary-nav">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+			<div class="primary-nav__search">
+				
+<div itemscope itemtype="http://schema.org/WebSite">
+	<form role="search" id="searchform" class="search-form" method="get" action="https://www.kff.org/">
+		<meta itemprop="target" content="https://www.kff.org/?s={s}" />
+		<label for="search-field">
+			Search for:		</label>
+		<input itemprop="query-input" type="search" id="search-field" value="" placeholder="Search &hellip;" name="s" />
+		<input type="submit" value="Submit">
+	</form>
+</div>
+				<button class="primary-nav__search-close" aria-label="Close search">
+					<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path fill="#004B88" d="M18.555 4 4 18.213l1.286 1.532L19.84 5.532z" /><path fill="#004B88" d="M12 11h-1v2h1z" /><path fill="#004B88" d="M19.84 18.213 5.286 4 4 5.532l14.555 14.213z" /></svg>				</button>
+			</div>
+		</div>
+	</div>
+</nav>
+	
+<div class="secondary-nav" id="secondary-nav">
+	<a href="/" class="secondary-nav__logo">
+		<svg xmlns="http://www.w3.org/2000/svg" width="40" height="17" viewBox="0 0 40 17" fill="none">
+			<path d="M9.12319 0.5L4.3097 7.40096H4.2637V0.5H0V16.5H4.2637V9.59911H4.3097L9.12296 16.5H14.2576L8.34281 8.49993L14.2576 0.5H9.12319ZM15.8396 0.5H26.5445V3.52578H20.1034V7.03281H26.2694V10.0587H20.1034V16.5H15.8396V0.5ZM28.5848 0.5H39.2896V3.52578H32.8484V7.03281H39.0147V10.0587H32.8484V16.5H28.5848V0.5Z" fill="black"></path>
+		</svg>
+	</a>
+
+	<div class="menu-primary-container"><ul id="menu-main-menu" class="menu"><li id="menu-item-180520" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-180520"><a href="#">Topics</a><div class="tray tray--custom"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">Topics</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-744a75a8 wp-block-columns-is-layout-flex" style="margin-top:0">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="/topic/affordable-care-act/">Affordable Care Act</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/elections/" data-type="from-drew-altman" data-id="642026">Elections</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/global-health-policy/">Global Health Policy</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/health-costs/">Health Costs</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/health-information-trust/" data-type="page" data-id="623485">Health Information and Trust</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="/topic/hivaids/">HIV/AIDS</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/immigrant-health/">Immigrant Health</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/lgbtq/">LGBTQ</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/medicaid/">Medicaid</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/medicare/">Medicare</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="/topic/mental-health/">Mental Health</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/patient-consumer-protections/">Patient and Consumer Protections</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/public-opinion/">Public Opinion</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/private-insurance/" data-type="page" data-id="536301">Private Insurance</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="/topic/racial-equity-and-health-policy/">Racial Equity and Health Policy</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/state-health-policy-data/">State Health Policy and Data</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/uninsured/">Uninsured</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/topic/womens-health-policy/" data-type="post" data-id="625971">Women's Health Policy</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column featured-tray is-layout-flow wp-block-column-is-layout-flow">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>FEATURED CONTENT</strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/interactive/subsidy-calculator/">Health Insurance Marketplace Calculator</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.healthsystemtracker.org/">Peterson-KFF Health System Tracker</a></li>
+</ul>
+</div>
+</div>
+
+
+
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:30px;margin-bottom:100px">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/topics/">Explore all Topics</a></div>
+</div>
+</div>
+</div></div></div></li>
+<li id="menu-item-681986" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-681986"><a href="#">Policy Research</a><div class="tray tray--custom-column"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">Policy Research</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<p class="has-18-font-size wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--d-0)">KFF’s policy research provides facts and analysis on a wide range of policy issues and public programs.&nbsp;<br></p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/policy-research/">Explore all Policy Research</a></div>
+</div>
+</div></div></div></li>
+<li id="menu-item-180531" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-180531"><a href="#">Polling</a><div class="tray tray--custom-column"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">Polling</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<p class="mp_menu_tray_text has-18-font-size wp-block-paragraph" style="margin-top:0px">KFF designs, conducts and analyzes original public opinion and survey research on Americans’ attitudes, knowledge, and experiences with the health care system to help amplify the public’s voice in major national debates.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/topic/public-opinion/">View all Poll Findings</a></div>
+</div>
+</div></div></div></li>
+<li id="menu-item-180551" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-180551"><a href="http://www.kffhealthnews.org/">Health News</a><div class="tray tray--custom-column"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">Health News</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<p class="mp_menu_tray_text has-18-font-size wp-block-paragraph" style="margin-top:0"><a href="https://kffhealthnews.org/">KFF Health News</a> is a national newsroom that produces in-depth journalism about health issues and is one of the organization’s core operating programs.</p>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="https://kffhealthnews.org/">Explore KFF Health News</a></div>
+</div>
+</div></div></div></li>
+<li id="menu-item-681989" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-681989"><a href="#">Data &#038; Features</a><div class="tray tray--custom"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">Data &amp; Features</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-4b8af773 wp-block-columns-is-layout-flex" style="margin-top:0px;margin-bottom:var(--wp--preset--spacing--d-0);padding-top:0px">
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-e87aaff6 wp-block-column-is-layout-flow" style="padding-bottom:var(--wp--preset--spacing--d-4);padding-left:0;flex-basis:250px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>FROM THE CEO</strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="/from-drew-altman/">From Drew Altman</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/series/beyond-the-data/">Beyond the Data</a></li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong><a href="/content-type/feature/?view=grid" data-type="post" data-id="684558">FEATURES</a></strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/quick-take/">Quick Insights</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/series/the-monitor/">The Monitor</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/other-health/health-policy-101-introduction/">Health Policy 101</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/series/business-of-health/">The Business of Health Podcast with Chip Kahn</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/series/health-wonk-shop/">The Health Wonk Shop</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/interactive/subsidy-calculator/">ACA Health Insurance Marketplace Calculator</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/health-costs/2025-employer-health-benefits-survey/">Employer Health Benefits Survey</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/medicaid/50-state-medicaid-budget-survey-fy-2024-2025/#2b7b5dc2-25f2-4343-9fbe-915b48e0aef5">Medicaid Budget Survey</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-313692ca wp-block-column-is-layout-flow" style="flex-basis:250px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong><a href="/topic/public-opinion/">POLLING</a></strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="/series/health-tracking-poll/">KFF Health Tracking Poll</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/affordable-care-act/the-publics-views-on-the-aca-tracker/">Tracking the Public’s Views on the ACA</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/public-opinion/kff-polling-on-health-information-and-trust/">Polling on Health Information and Trust</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="#"></a><a href="/womens-health-policy/womens-health-survey/">Women's Health Survey</a></li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong><a href="https://www.kff.org/faqs/">FAQS</a></strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="https://www.kff.org/faqs/faqs-health-insurance-marketplace-and-the-aca/">Health Insurance Marketplace and the ACA</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="https://www.kff.org/faqs/medicare-open-enrollment-faqs/">Medicare Open Enrollment</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-313692ca wp-block-column-is-layout-flow" style="flex-basis:250px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong><a href="/content-type/tracker/">TRACKERS</a></strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="/affordable-care-act/aca-preventive-services-tracker/">ACA Preventive Services Tracker</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/medicaid/medicaid-waiver-tracker-approved-and-pending-section-1115-waivers-by-state/">Medicaid Waiver Tracker</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/medicaid/medicaid-work-requirements-tracker-overview/">Medicaid Work Requirements Tracker</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/interactive/u-s-global-health-budget-tracker/">Global Health Budget Tracker</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/covid-19/global-covid-19-tracker/">Global COVID-19 Tracker</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.healthsystemtracker.org/" data-type="link" data-id="https://www.healthsystemtracker.org/" target="_blank" rel="noreferrer noopener">Peterson-KFF Health System Tracker</a></li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>DASHBOARDS</strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="/womens-health-policy/abortion-in-the-u-s-dashboard/">Abortion in the U.S.</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/racial-equity-and-health-policy/key-data-on-health-and-health-care-by-race-and-ethnicity/" data-type="post" data-id="624173">Key Data on Health Care by Race and Ethnicity</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-313692ca wp-block-column-is-layout-flow" style="flex-basis:250px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>DATABASES</strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="/state-health-facts/">State Health Facts</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="#"></a><a href="/state-health-facts/custom/">Custom State Reports</a></li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>STATE FACT SHEETS</strong><a href="#"></a></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="/interactive/medicaid-state-fact-sheets/">Medicaid Fact Sheets</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="/interactive/mental-health-and-substance-use-state-fact-sheets/">Mental Health and Substance<br>Use Fact Sheets</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/interactive/election-state-fact-sheets/">State Health Care Snapshots</a></li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>STATE PROFILES</strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="#"></a><a href="#"></a><a href="/interactive/state-profiles-for-dual-eligible-individuals/united-states/enrollment-and-spending-for-dual-eligible-individuals/">State Profiles of Dual-Eligible Individuals </a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/womens-health-policy/state-profiles-for-womens-health/">State Profiles of Women’s Health</a></li>
+</ul>
+</div>
+</div>
+
+
+
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-f45b68ee wp-block-group-is-layout-constrained" style="margin-top:0px;margin-bottom:100px;padding-top:0;padding-bottom:0">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/content-type/feature/?view=grid">View all Features</a></div>
+</div>
+</div>
+</div></div></div></li>
+<li id="menu-item-681990" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-681990"><a href="#">For Media</a><div class="tray tray--custom"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">For Media</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-7528fa30 wp-block-columns-is-layout-flex" style="margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:948px"></div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:332px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="/media-resources/#media-contacts">Media Contacts</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/about-us/permissions-citations-reprints/">Citations and Reprints</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/content-type/news-release/">News Releases</a></li>
+</ul>
+
+
+
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/about-us/media-resources/">Explore all Media Resources</a></div>
+</div>
+</div>
+</div>
+</div></div></div></li>
+<li id="menu-item-681991" class="menu-item menu-item-type-custom menu-item-object-custom tray__item menu-item-681991"><a href="#">About</a><div class="tray tray--custom"><div class="tray__inner"><button aria-label="Close submenu" class="tray__close">Back</button><hr class="secondary-nav__divider" />
+<h2 class="tray__title">About</h2><hr class="secondary-nav__divider" /><div class="tray__template">
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-4db4c9a1 wp-block-columns-is-layout-flex" style="margin-top:0px;margin-bottom:0">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px"></div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px"></div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="padding-bottom:0;flex-basis:195px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="https://www.kff.org/about-us/">About Us</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/people/">Our People</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/about-us/our-programs/" data-type="page" data-id="624972">Our Work</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/about-us/board-of-trustees/">Board of Trustees</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="/about-us/conference-centers/">Conference Centers</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/events/">Events</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/about-us/contact-us/" data-type="post" data-id="257855">Contact Us</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/about-us/employment-opportunities/">Join Our Team</a></li>
+</ul>
+</div>
+
+
+
+<div class="wp-block-column featured-tray is-layout-flow wp-block-column-is-layout-flow">
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><strong>From CEO Drew Altman</strong></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/about-us/presidents-message/">President's Message</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/from-drew-altman/questions-i-get-about-the-standards-and-practices-for-organizations-in-an-era-of-misinformation-and-declining-trust/">Our Standards &amp; Practices</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="/series/beyond-the-data/">Beyond the Data Columns</a></li>
+
+
+
+<li class="wp-block-list-item"><a href="https://www.kff.org/from-drew-altman/">View All</a></li>
+</ul>
+</div>
+</div>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-5642b425 wp-block-columns-is-layout-flex" style="margin-top:0px;margin-bottom:0;padding-top:0;padding-bottom:0">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px"></div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px"></div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="padding-bottom:0;flex-basis:195px">
+<div class="wp-block-buttons is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button is-style-arrow"><a class="wp-block-button__link wp-element-button" href="/about-us/">About KFF</a></div>
+</div>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:195px"></div>
+
+
+
+<div class="wp-block-column featured-tray is-layout-flow wp-block-column-is-layout-flow"></div>
+</div>
+</div></div></div></li>
+</ul></div>	<hr class="secondary-nav__divider" />
+
+	<div class="secondary-nav__links">
+		<a href="https://www.kff.org/about-us/follow-us/" class="secondary-nav__link">Follow Us</a>
+		<a href="https://www.kff.org/about-us/email/" class="secondary-nav__link">Subscribe</a>
+	</div>
+
+	<div class="secondary-nav__search-wrapper">
+		<button class="secondary-nav__link secondary-nav__link--search" aria-label="Search the site">
+			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20"><path fill="#000" fill-rule="evenodd" d="M19.18 17.665c.426.42.426 1.103 0 1.523a1.09 1.09 0 0 1-1.526 0L13.296 14.9a8.1 8.1 0 0 1-4.723 1.505C4.122 16.405.5 12.852.5 8.453.5 4.053 4.122.5 8.573.5s8.073 3.553 8.074 7.953a7.83 7.83 0 0 1-1.78 4.967zM2.665 8.453c0 3.199 2.638 5.806 5.908 5.806s5.908-2.607 5.908-5.806c0-3.2-2.638-5.806-5.908-5.806S2.665 5.254 2.665 8.453" clip-rule="evenodd" /></svg>			<span>Search</span>
+		</button>
+		<div class="secondary-nav__search">
+			
+<div itemscope itemtype="http://schema.org/WebSite">
+	<form role="search" id="searchform" class="search-form" method="get" action="https://www.kff.org/">
+		<meta itemprop="target" content="https://www.kff.org/?s={s}" />
+		<label for="search-field">
+			Search for:		</label>
+		<input itemprop="query-input" type="search" id="search-field" value="" placeholder="Search &hellip;" name="s" />
+		<input type="submit" value="Submit">
+	</form>
+</div>
+			<button class="secondary-nav__search-close" aria-label="Close search">
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path fill="#004B88" d="M18.555 4 4 18.213l1.286 1.532L19.84 5.532z" /><path fill="#004B88" d="M12 11h-1v2h1z" /><path fill="#004B88" d="M19.84 18.213 5.286 4 4 5.532l14.555 14.213z" /></svg>			</button>
+		</div>
+	</div>
+
+</div>
+</header>
+							
+		<main id="main" role="main" tabindex="-1">
+
+							<div class="breadcrumbs">
+					<span><span><a href="https://www.kff.org">Home</a></span>  <span><a href="https://www.kff.org/topics/">Topics</a></span>  <span><a href="https://www.kff.org/topic/other-health/">Other Health</a></span></span>				</div>
+			
+			<div class="site-container">
+						<div
+	class="no-sidebar wp-block-kff-shared-content--blank-slate wp-block-kff-shared-content">
+	
+
+<section class="wp-block-kff-shared-content-main">
+				<div class="wp-block-kff-shared-content-main__content__inner">
+		
+
+<p class="has-text-align-center wp-block-kff-shared-post-card__main wp-block-kff-shared-post-card__heading medium wp-block-kff-shared-post-card--top has-neutral-800-color has-text-color has-link-color wp-elements-c016747cc5122cdd7d187b83dc5a10b9 wp-block-paragraph" style="margin-top:-16px;margin-bottom:var(--wp--preset--spacing--d-0-5);font-size:26px;font-style:normal;font-weight:500;line-height:1"><a href="https://www.kff.org/series/business-of-health/">The Business of Health with Chip Kahn</a></p>
+
+
+
+<div class="wp-block-group mp_group_full_bleed has-primary-000-background-color has-background is-layout-constrained wp-container-core-group-is-layout-4c47f467 wp-block-group-is-layout-constrained" style="margin-bottom:var(--wp--preset--spacing--d-8);padding-top:var(--wp--preset--spacing--d-2-5);padding-right:var(--wp--preset--spacing--d-2-5);padding-bottom:var(--wp--preset--spacing--d-2-5);padding-left:var(--wp--preset--spacing--d-2-5)">
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-b496ffcf wp-block-group-is-layout-constrained"><h2 class="has-text-align-center wp-block-post-title">What AI Can Do — And What It Can’t </h2></div>
+
+
+
+<p class="has-text-align-center wp-block-paragraph" style="font-size:18px">May 5, 2026</p>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:169px"></div>
+
+
+
+<div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:910px">
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-b496ffcf wp-block-group-is-layout-constrained">
+<div class="wp-block-columns are-vertically-aligned-top is-layout-flex wp-container-core-columns-is-layout-28f84493 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-container-core-column-is-layout-8a368f38 wp-block-column-is-layout-flow" style="flex-basis:50%">
+<p class="wp-block-paragraph" style="margin-bottom:var(--wp--preset--spacing--d-1)">Video</p>
+
+
+
+<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe class="youtube-player" width="640" height="360" src="https://www.youtube.com/embed/orG23TJoh-g?version=3&#038;rel=1&#038;showsearch=0&#038;showinfo=1&#038;iv_load_policy=1&#038;fs=1&#038;hl=en-US&#038;autohide=2&#038;wmode=transparent" allowfullscreen="true" style="border:0;" sandbox="allow-scripts allow-same-origin allow-popups allow-presentation allow-popups-to-escape-sandbox"></iframe></span>
+</div></figure>
+
+
+
+<div class="wp-block-group is-content-justification-left is-nowrap is-layout-flex wp-container-core-group-is-layout-19a1d92d wp-block-group-is-layout-flex">
+<p class="wp-block-paragraph"><a href="#transcript">Transcript</a></p>
+</div>
+</div>
+
+
+
+<div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-container-core-column-is-layout-8a368f38 wp-block-column-is-layout-flow" style="flex-basis:50%">
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-19e250f3 wp-block-group-is-layout-constrained">
+<p class="wp-block-paragraph" style="margin-bottom:var(--wp--preset--spacing--d-1)">Audio</p>
+
+
+
+<iframe class="wp-block-html" src="https://embed.acast.com/69d9381eaf4db69e0df8e553/69f2463bc5dd1a1717f4d196" frameBorder="0" width="100%" height="240px"></iframe>
+
+
+
+<div class="wp-block-group is-content-justification-left is-nowrap is-layout-flex wp-container-core-group-is-layout-427611e2 wp-block-group-is-layout-flex">
+<p class="wp-block-paragraph">Listen On:</p>
+
+
+
+<p class="has-20-font-size wp-block-paragraph" style="line-height:0"><a href="https://podcasts.apple.com/us/podcast/kffs-the-business-of-health-with-chip-kahn/id1893344876">Apple</a></p>
+
+
+
+<p class="has-20-font-size wp-block-paragraph" style="line-height:0"><a href="https://open.spotify.com/show/4SUW7cPU55YgNSRp3oqJhP">Spotify</a></p>
+
+
+
+<p class="has-20-font-size wp-block-paragraph" style="line-height:0"><a href="https://music.youtube.com/playlist?list=PLBfqBziFkXIcetPMIwNAciDurDOPes63V">YouTube Music</a></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-column is-vertically-aligned-top is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:169px"></div>
+</div>
+</div>
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-14fd6ff5 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:910px">
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:0;margin-bottom:0">
+<h2 class="wp-block-heading" id="h-about-this-episode" style="margin-top:0;margin-bottom:0;font-size:28px">About this Episode</h2>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-black" style="border-top-width: 1px; border-bottom: none; margin-top:0;margin-bottom:0" />
+
+
+
+<p class="wp-block-paragraph"><strong>Episode 2, AI Series: </strong>The data is good enough, the technology is getting better, the computing is becoming more available, and the use cases are getting clearer—but is AI truly a revolutionary technological advancement yet for health care? With a 30-year perspective on what digital technology has done and failed to do in health care, Dr. John Halamka, President of the Mayo Clinic Platform, joins Chip in discussing whether AI is actually disruptive or another wave of incremental change.</p>
+</div>
+
+
+
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-71d6ac31 wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--d-4);margin-bottom:var(--wp--preset--spacing--d-4)">
+<h2 class="wp-block-heading" id="h-the-host" style="margin-top:0;margin-bottom:0;font-size:28px">The Host</h2>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-black" style="border-top-width: 1px; border-bottom: none; margin-top:0;margin-bottom:0" />
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-d55a6078 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-8a368f38 wp-block-column-is-layout-flow" style="flex-basis:200px">
+<figure class="wp-block-image aligncenter size-full"><a href="https://www.kff.org/person/chip-kahn/"><img fetchpriority="high" decoding="async" width="600" height="600" src="https://www.kff.org/wp-content/uploads/sites/7/2026/03/Chip-Kahn.png" alt="Headshot photo of Chip Kahn wearing a navy blue suit with a red tie, red pendant on lapel, and glasses." class="wp-image-704820" style="object-fit:contain" srcset="https://www.kff.org/wp-content/uploads/sites/7/2026/03/Chip-Kahn.png 600w, https://www.kff.org/wp-content/uploads/sites/7/2026/03/Chip-Kahn.png?resize=150,150 150w, https://www.kff.org/wp-content/uploads/sites/7/2026/03/Chip-Kahn.png?resize=300,300 300w, https://www.kff.org/wp-content/uploads/sites/7/2026/03/Chip-Kahn.png?resize=500,500 500w, https://www.kff.org/wp-content/uploads/sites/7/2026/03/Chip-Kahn.png?resize=50,50 50w" sizes="(max-width: 600px) 100vw, 600px" /></a></figure>
+
+
+
+<h3 class="wp-block-heading wp-block-kff-shared-person__name has-primary-300-color has-text-color has-link-color has-20-font-size wp-elements-009e1d9d934871d1d83acdbec35cc6cd" id="h-chip-kahn" style="margin-top:var(--wp--preset--spacing--d-1);text-decoration:none"><a href="https://www.kff.org/person/chip-kahn/" target="_blank" rel="noreferrer noopener">Chip Kahn</a></h3>
+
+
+
+<p class="wp-block-kff-shared-person__title wp-block-paragraph">Sr. Visiting Fellow</p>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:710px">
+<p class="wp-block-paragraph">Charles N. Kahn III is a senior visiting fellow at KFF. He is also a visiting senior fellow at the American Enterprise Institute and a nonresident senior scholar at the University of Southern California’s Schaeffer Center for Health Policy &amp; Economics. He serves as co-chair of the international Future of Health collaborative.</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-71d6ac31 wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--d-4);margin-bottom:var(--wp--preset--spacing--d-4)">
+<h2 class="wp-block-heading" id="h-guest" style="margin-top:0;margin-bottom:0;font-size:28px">Guest</h2>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-black" style="border-top-width: 1px; border-bottom: none; margin-top:0;margin-bottom:0" />
+
+
+
+<div class="wp-block-columns is-layout-flex wp-container-core-columns-is-layout-d55a6078 wp-block-columns-is-layout-flex">
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-8a368f38 wp-block-column-is-layout-flow" style="flex-basis:200px">
+<figure class="wp-block-image aligncenter size-full"><img loading="lazy" decoding="async" width="6600" height="5920" src="https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg" alt="" class="wp-image-707657" style="object-fit:contain" srcset="https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg 6600w, https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg?resize=300,269 300w, https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg?resize=768,689 768w, https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg?resize=1024,918 1024w, https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg?resize=1536,1378 1536w, https://www.kff.org/wp-content/uploads/sites/7/2026/04/Headshot-John-Halamka-MD-e1777490629323.jpg?resize=2048,1837 2048w" sizes="auto, (max-width: 6600px) 100vw, 6600px" /></figure>
+
+
+
+<h3 class="wp-block-heading wp-block-kff-shared-person__name has-primary-300-color has-text-color has-link-color has-20-font-size wp-elements-34b7241385ccfbbc3ef0d3ac2860e656" id="h-john-d-halamka-md-ms" style="margin-top:var(--wp--preset--spacing--d-1);text-decoration:none"><a href="https://www.mayoclinicplatform.org/about/team/john-d-halamka-m-d-m-s/">John D. Halamka, MD, MS</a></h3>
+
+
+
+<p class="wp-block-kff-shared-person__title wp-block-paragraph">Dwight and Dian Diercks President, Mayo Clinic Platform&nbsp;</p>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:710px">
+<p class="wp-block-paragraph">Dr. Halamka is an emergency medicine physician, medical informatics expert and president of Mayo Clinic Platform, a digital initiative that brings together solution developers, data partners and healthcare service providers to transform healthcare. Dr. Halamka has been developing and implementing healthcare information strategy and policy for more than 40 years. Previously, he was executive director of the Health Technology Exploration Center for Beth Israel Lahey Health, chief information officer at Beth Israel Deaconess Medical Center, and International Healthcare Innovation Professor at Harvard Medical School. He is a member of the National Academy of Medicine.</p>
+</div>
+</div>
+</div>
+
+
+
+<div id="show-notes" class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-71d6ac31 wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--d-4);margin-bottom:var(--wp--preset--spacing--d-4)">
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading" id="h-show-notes" style="margin-top:0;margin-bottom:0;font-size:28px">Show Notes</h2>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-black" style="border-top-width: 1px; border-bottom: none; margin-top:0;margin-bottom:0" />
+
+
+
+<ul class="wp-block-list">
+<li class="wp-block-list-item"><a href="https://www.mayoclinicplatform.org/">Mayo Clinic Platform website</a></li>
+</ul>
+</div>
+</div>
+
+
+
+<div id="transcript" class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-71d6ac31 wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--d-4);margin-bottom:var(--wp--preset--spacing--d-4)">
+<div class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading" id="h-transcript" style="margin-top:0;margin-bottom:0;font-size:28px">Transcript</h2>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-black" style="border-top-width: 1px; border-bottom: none; margin-top:0;margin-bottom:0" />
+
+
+
+<p class="wp-block-paragraph"><em>AI&nbsp;Usage&nbsp;Disclosure: This transcript was created with assistance from&nbsp;AI&nbsp;tools. It was reviewed and edited by KFF Staff.</em></p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Last week Eric Larson gave us the strategic landscape, the case that AI is a general-purpose technology on the order of the steam engine and the Internet, and that American health care is uniquely exposed to its disruption and largely unprepared for it. This week we go from the roadmap to the road. Our guest is John Halamka. There may be no one in American medicine who has had a longer or closer view of what digital technology has done and failed to do in health care over the last 30 years. He ran IT at Beth Israel Medical center for more than two decades, advised the Bush and Obama administrations on national health IT, and lived through high tech, meaningful use and, and the rise of telehealth. He has watched every wave of digital innovation promise to transform American medicine and deliver something less. Today, he is president of Mayo Clinic Platform. So, when John says, as he did recently, that the data&#8217;s good enough, the technology&#8217;s getting good enough, the compute is getting available enough, and the use cases are getting clearer, that this time really may be different, it carries the weight of three decades of having heard this time is different before. The mission critical question for this conversation is whether AI is genuinely a disruptive revolution that has to be navigated or another wave of incremental change. And if it is a revolution, what makes it categorically different, and what does it take to navigate it? There is no better person to take us from the big picture to the operational reality. John Halamka, welcome to KFF&#8217;s Business of Health.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: It is extraordinary to be with you because we&#8217;ve worked together for 25 years. This is going to be fun.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Great. John, one thing striking me, and at least for our YouTube viewers, you&#8217;ve got two grandfather clocks in the back of the room that I can see, and that&#8217;s an actual room, it&#8217;s not a virtual site. What&#8217;s that all about?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: So, Eric Schmidt, who is on the board of Mayo, would tell you the following, that there are certain technological principles you should follow because the technology is going to change very fast, but the principles will not. And so, the two clocks behind me illustrate a bit of guidance as we start to talk about AI. So, in 1905 a guy in Armonk, New York had this idea. Could he take modular componentry knowing that technology would change? But you know, for the moment, take the technology you had, put it together in a novel way and create something of value. And so, the clock that you see over there was assembled to wind itself in 1905 using a singer sewing machine motor and Mercury switches. But of course, you could change it out as technology changed. The notion of modular replaceable technology was rolled into a company that the inventor called the International Time Recording Company. But then he said, &#8220;I wonder if I could work on other business machines.” So, he renamed the company IBM. So, the clock on the left is the pitch deck for the startup company of Thomas J. Watson, IBM. The clock on the right is exactly the opposite. And every component is hand-tooled, not replaceable, not maintainable, and locked in the technology of the mid-1700s. That&#8217;s Paul Revere&#8217;s clock. And the only way to maintain it is to be a silversmith in Boston. So, there you go. I think Thomas J. Watson had the right idea.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: What a way to start. Let&#8217;s look at you for a moment. I mean you&#8217;ve spent decades on it. Whether it was your years at Beth Israel, whether it&#8217;s all the advice and guidance you&#8217;ve given to people here in Washington over that time, you&#8217;ve been there for it all. The advent of the EHR, the advent of high tech, meaningful use, the beginning of telehealth. Let&#8217;s look at it and just keep AI out of it for a moment. Why did all of that have an effect but then had so many unintended consequences and on the one hand got us somewhat advancing and we can call it a transformation, but we surely can&#8217;t call it a revolution in terms of health care.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Chip, you were there. I mean again, this is the great thing, isn&#8217;t it, a line from Hamilton, that we were there when these events happened in the room.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Yes.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: And so, what happened in the room? Take us back to 2009. And as you remember, I was the chair of the Healthcare Information Technology Standards Panel. We had policy and we had standards and I was charged by Obama of figuring out all of these questions of how technology would revolutionize medicine. So, I said, well Mr. Obama, what should I do? He said well go talk to the FDA, see what they want. The FDA said oh, post market surveillance device and implantables. We need universal device identifiers. So just simply have every doctor at every visit type in every device in the patient&#8217;s body and be able to track it for quality and safety and recalls. Wow, who could argue with that? And then I said well, what should I do next? He said go talk to CMS. And CMS, we care about quality. In fact, 40 different quality measures. So what we just simply want is every doctor at every visit to record 40 numerators and denominators. So we can measure quality. Are we going to argue against quality? And then I talked to the CDC and they said, we want to look at epidemiology, and we want to look at emerging diseases or trends in violence. So all we have to do is ensure that every doctor at every visit and every nurse a complete understanding of every infectious agent that could be entering the community. By the time we were done, &nbsp;every doctor and every nurse had to enter 140 data elements while seeing the patient, being empathetic, never committing malpractice, in 11 minutes. It&#8217;s impossible. So, as you suggest, all of the best people with all of the best intent created a set of burden for our clinicians that unfortunately has these unintended consequences of burnout and less working at the top of your lists.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: John, I think last year you said, and I&#8217;ll quote you here, the data is good enough, the technology is getting good enough, the compute is getting available enough, and the use cases are getting clearer. Is it really different this time?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: It really is. And so, I am just turning 64. And so, I know this sounds a bit odd, but I have been working on these issues for 50 years. And 50 years ago, what did I do? Oh, well, we didn&#8217;t have compute, so I actually did something called wire-wrapped something called an Altair 8080. I actually built a computer 50 years ago. I was the very first student at Stanford University to have a computer because I built it. Well, today you could go get teraflops for pennies in an instant. Mayo wanted to do an algorithm that required 20,000 GPUs running for two weeks. No problem. You could order it like you order a Happy Meal, right? I mean, it was very easy in 2025 and 2026 to get the compute, the storage that you need that wasn&#8217;t there 50 years ago. And I actually don&#8217;t have to write a lot of code to do these things. Many of the tools are low code or no code kinds of tools. And data. Think about it. I mean, we&#8217;ve both been on this journey for decades to reduce the friction for interoperability and data standards and aggregation of information to turn it into wisdom. And today at Mayo Clinic, as we&#8217;ll talk about, I work with eight countries on sovereign AI looking at hundreds of millions of birth-to-death multimodal records so that we can create the models for the patients of the future. So yes, 2026 is the perfect storm for innovation.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: So, it&#8217;s categorically different.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: It is categorically different. How about this, sometimes I&#8217;m asked, what is the best era that you would want to relive? Oh, did you like the 60s, the 70s, the 80s? I&#8217;ll tell you the answer to the question is today. Today is the best era to be alive.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: So, let&#8217;s go to Mayo and walk us through the AI applications that are generally operational right now that you have strong feelings about and that are not piloting, that are actually affecting patients at the bedside.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Well, sure. So, Bob Wachter, who I&#8217;m sure you know very well and you&#8217;ll be chatting with, visited Mayo for a week. And I actually took him to the bedside and saidI&#8217;m going to show you how a patient, how a doctor uses this stuff day to day, and how it materially changes the way we are delivering a service.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: So, for example, in cardiology. And again, I&#8217;m just going to give you some real examples. And you know, I have no privacy of any kind. And it&#8217;s all okay. So I have a supraventricular tachycardia. And that means my heart rate, which is about 50 or so at rest, sometimes goes to 170. It&#8217;s irritating. It is not life threatening. Mayo Clinic said, wow, John, maybe you have a cardiomyopathy, maybe you have pulmonary hypertension, maybe you have valvular disease. I mean, we&#8217;re not sure. So you have two choices. You know, you could come to Mayo. We could spend four days doing expensive invasive procedures, or we could just run 14 algorithms on the Lead 1 ECG you gather over a consumer device in your living room. Your choice. What did I do? Again, I&#8217;m not, of course, endorsing any product or service here, but I literally bought like a $50 device on Amazon that was able to gather either, a one-lead or a six-lead ECG. And then I sent it to Mayo that ran all the algorithms, and they came back and said, John, your heart is that of a 17-year-old. It is amazing. But you have a conduction defect. Take 25 cents of Diltiazem every day and your SVT will disappear forever. I did all that literally from my living room. And I am cured. And I didn&#8217;t have a single invasive procedure. And this is what Mayo does. Take every specialty. Radiology, radiation oncology, early detection of breast cancer, prostate cancer, all of these things in production today, augmenting the workflow of our clinicians, so that those clinicians can see more patients with greater quality and safety than ever before.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Boy, that&#8217;s really significant. You know, obviously Ambient AI in doing charting is one of the big areas of progress. And I know that you do a lot, both in Arizona and Florida, with the nurses. Actually, almost all their charting is done by voice. How does that all work? And how are the nurses working with that? And then, what are the efficiencies that come from that?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: You may remember in Bob Wachter&#8217;s first book, the Digital Doctor, the first page is a crayon drawing done by a 7 year old called “A Visit to the Doctor,” where the doctor and the nurse are staring at a computer at one side of the room and the patient and the family are on the other side of the room. And that&#8217;s unfortunately, as we have moved from an analog to digital world, that&#8217;s unfortunately, we&#8217;ve lost the hearts and the minds of our doctors and nurses by turning them into administrative typists. And so, what ambient listening can do is several things. Well, first I mentioned those 140 data elements that need to be gathered. Those 140 data elements can actually be automagically—I know that&#8217;s not a word, right—</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: but it sounds good, though.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Yeah, yeah. from the doctor and the patient having a dialogue. So, you know, have you been sleeping okay? How&#8217;s your weight, how&#8217;s your mood? How&#8217;s your family? Right? You start to populate all of that and then the clinician just goes back and edits or signs off on the result. It is a substantial reduction burden with nurses especially, right? You&#8217;ve got nursing care plans and you&#8217;ve got progress notes, and the nurse and the patient have a dialogue. And that, in effect, inpatient record is created automatically so that the goal that our Chief Nursing Officer has is that a nurse will not touch a keyboard during a shift. And what a noble goal that is. I&#8217;m going to give you an analogy to ambient listening that you&#8217;re going to find kind of funny. Take you back to 2011. There was a product called Google Glass. And you remember, you put on the glasses, they had a camera, they had capacity to run software. Beth Israel at the time was the pilot site for that product. And what did we do? Well, we displayed the patient&#8217;s chart and their vital signs and their problem list on the glasses. So, we said, hey, patient, how did you like that experience? They said, the doctor was looking at me instead of a computer the whole time. Well, of course, the reality is the doctor was just reading the computer on the glasses in front of them. But the patient experience was better. And that&#8217;s the goal of ambient listening, compliance and accuracy with a patient focus.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: I guess it also affects literally the nurse&#8217;s time because she or he is not stuck at a desk anymore…</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: I mean, you&#8217;ve talked to our clinicians. Approximately 50% of nursing days are spent at a keyboard. And so now, as you say, reduce that from 50% to 5%. It means that the reason they went into nursing was active listening, empathy, contact with patients, service. They can now work at the top of their lessons.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: So, the issue of whether to go with an app or a technology that&#8217;s AI driven, you&#8217;ve said that they ought to be evaluated similarly to a pharmaceutical. What do you do at Mayo? What&#8217;s the process that you have and how much rigor do you want in evidence before you&#8217;ll pilot or experiment even with a new technology?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Sure. So you, of course know Micky Tripathi, and Micky served as ASTP ONC lead. When he retired from the Biden administration, he actually came to Mayo and is now the Chief AI Implementation Officer. You say, “Wow, that&#8217;s a weird title.” Well, so Micky obviously had spent a career in safety and quality and data, and is charged with making sure that we deploy AI, we do it rapidly. Right. We don&#8217;t want to constrain innovation, but we also understand its implications, you know, it’s safety and consequence. So here&#8217;s what we do for every algorithm, and I&#8217;m going to start with predictive AI because predictive, generative, and agentic AI, they all have slightly different characters. Predictive AI. What data set did you use to develop it? So suppose. And of course, Chip I&#8217;m making this up.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Sure.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: I create an algorithm from the 10 million patients that Mayo has in Minnesota, lots of Scandinavian Lutherans, and then I run that algorithm in rural Georgia. Fewer Scandinavian Lutherans. Will it be good? Will it be bad? Do you know? So a data card tells you who phenotype, genotype, exposome was put into the training set for the algorithm. So every algorithm at Mayo has a data card. Then a model card tells you actually how does it run in practice? So here&#8217;s a fun one. I don&#8217;t know if you spent time with Eric Horvitz, chief scientist at Microsoft, but back in the day, Microsoft bought Amalga, I think it was, Craig Feied, Mark Smith and MedStar created this thing, I don&#8217;t know, 20 years ago, MedStar, Washington D.C., typically insured patients. The folks at Microsoft took the algorithms developed at MedStar and moved the algorithm six blocks away to a largely Medicaid population clinic. It didn&#8217;t work at all. Right, because your insured population in Georgetown has maybe a different diet or, or a different set of medication adherence than does a Medicaid clinic. So a model card tells you a bit about how the model actually works on each patient, given stratifications of race, ethnicity, zip code, age, gender, et cetera. So Mayo does that. But then here&#8217;s the biggest issue. I am going to develop an algorithm that is going to tell Chip whether you should eat more vegetables for dinner and whether you should walk 10,000 steps a day. Suppose that algorithm is wrong. Maybe you eat too many vegetables, and you walk too much. The likelihood of harm to you probably zero. Right? So, you have to do what we call qualification. If the algorithm is wrong, what is the consequence? Suppose I have an algorithm that is actually going to automatically go, back to device integration here, automatically inject insulin into your bloodstream. Aha. that algorithm&#8217;s wrong. You could be in hypoglycemic coma. So what you see is for every algorithm, not only data card and model card, but, but a stratification of six different ranks of risk if the algorithm goes bad. And once we do that, then in a—don&#8217;t worry, this is a relatively quick process, I mean, a week or two turnaround time—we then get the approval to put it in production.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: This is causing big changes. And what this podcast is all about is how do we get to, good patient outcomes with the notion that at the end of the day, the business model is what&#8217;s going to be right to get there? And so how are the economics of running a health system affected by all the kinds of apps and adaptation of these new technologies that you&#8217;re bringing into place in your health system and recommending for other health systems?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Well, and of course you ask the best question, but also a complicated question. And, sometimes I say with a bit of levity, the United States is actually five countries. You know, the East coast, the West coast, the Midwest, the South, and Texas, which is its own country. I say this because the reimbursement models and the incentives in each region of the United States are different. I mean, again, just knowing your career, would you say that in the Midwest in general, of course, heads in beds is a good idea, but let&#8217;s take the East coast to the West coast. Heads in beds. Oh my God, no. You don&#8217;t want that. You want wellness, you want home care, you want value-based purchasing, et cetera. So here&#8217;s the question for you, right? Depending on your reimbursement model, what is it that you&#8217;re going to do with AI that is going to ensure the best patient care? That&#8217;s of course what you want to do first. But also reimbursement, is going to cover some kinds of costs. Here&#8217;s why it&#8217;s hard. I think we probably all listened to Dr. Oz say, let&#8217;s move from sickness to wellness. Let&#8217;s move from hospital tertiary, quaternary referral to community and home, and let&#8217;s move from analog to digital. But ask yourself this question. What&#8217;s the reimbursement today for chemotherapy delivered in a hospital facility versus the home? Right. So, the incentives are slightly misaligned to do that end delivery in a non-traditional setting. So anyway, I say all this because your question is so complicated. I, mean, right, with AI, I can deliver right care, right patients, right time, right setting. But you know, hospital systems have to keep the lights on and so they will also have to reflect, “is there reimbursement for what activity that they use AI to automate?” Don Berwick, our mutual friend, said, if you automate a bad process, you just achieve a bad result faster. So, imagine you and I design a system that is great and unreimbursed. We&#8217;ll go bankrupt quicker. So again, this is not about letting revenue drive what it is we do. We have to be realistic when we deploy these things. We&#8217;re not building a CPT code for every use of AI. We&#8217;re trying to achieve efficiencies that are aligned with the reimbursement we get from delivering the service.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: One of the issues, to me, I should say with pay-for-performance as an area, is that if it&#8217;s been successful at all in all the areas around the country you talked about up to this point, it&#8217;s given the payers an edge so that maybe they can get a cheaper price, maybe it&#8217;s used effectively, sometimes maybe inappropriately in terms of controlling volume, but it doesn&#8217;t really have any kind of outcomes measurement. It has all these measurement requirements that really don&#8217;t tell you much other than the hospital or the physician followed the right process or the right structure was in place. Can AI be a game changer here to begin to reform the structure you just described, which is sort of hostile to evolution that is appropriate because it&#8217;s so complicated?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Well, sure. So let me ask you an interesting question again. You&#8217;ve done this for decades how easy is it for you to order and get an echocardiogram on a patient? Well, here&#8217;s a problem. We don&#8217;t have a lot of echo techs and the supply and the demand has a mismatch. So, you&#8217;re going to wait six weeks to get an echo? I mean, unless you&#8217;re in some sort of life-threatening situation. Well, and again, I&#8217;m not endorsing any product or service here. I&#8217;m just telling you my experience. There are companies that are now creating AI driven devices so that a person who&#8217;s never done an echo in their lives with a minimal amount of training, as in a couple of hours, can produce an echo with the same quality as an echocardiographer with 30 years of experience. Wow. That means I&#8217;m actually be able to see more patients and deliver more services with more quality in more regions than ever before. Okay. Again, it&#8217;s going to always be in the interest of the patient and doing the right thing and it&#8217;s appropriate. But I will now be able to increase volume. But there&#8217;s another aspect of all this which is that a primary caregiver who&#8217;s utterly overwhelmed may say, ah, I am not really sure if I should refer this patient to a cardiologist or not. And how about this? I have doubt. So let me just refer them to cardiologists, which as you know, especially referrals and result in increased expense, obviously increased testing. What if the AI says actually the person in front of you right now has an ejection fraction of 70% based on their Apple Watch? (Not endorsing Apple). Oh, you don&#8217;t actually need to refer this person to a cardiologist. Well, and of course what I&#8217;m referring to is the Mayo Eagle and Beagle study, right, which actually took 125,000 EKGs from consumer devices and actually had primary care givers be able to now decide who to refer and not to refer based on AI interpretation of patient device data. And it had two interesting implications. First, those who needed cardiology referral got it 30% faster. And a whole lot of patients were actually not in need of a cardiology referral and fully managed by the PCP, resulting in the substantial increase in job satisfaction for the PCP. So again, you can hear this. We have in the United States a limited number of specialists. And if I can ensure that the right care is delivered by the right person in the right setting and AI helps us figure that out, everybody wins.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: There has been a lot of discussion about AI hallucinations and other issues that are raised by the complexity and the mystery in some ways of the technology. How do you deal with that? One of my interviews the other day mentioned something, I think he used the word wobble or some word like that that said, that over time, even though their technology&#8217;s approved, it&#8217;s validated, it works over time, there&#8217;s an evolving of the way it works, so they&#8217;ve got to constantly recalibrate it. How do you make sure all of that is appropriately in place so that the AI results you&#8217;re talking about will be as assured a month from now as today?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Right. So what you&#8217;re talking about is data drift or data shift. And I&#8217;ll give you a real example. Think back. January 2020. Mayo was asking, how do we start delivering care in the home? How do we do telemedicine? In January of 2020, we are going to create an algorithm based on every person who is seeking remote care in January of 2020. And it will help us figure out who will benefit from remote care. And then we deployed it in March of 2020. So again, think back. How many of your patients were seeing their doctors through telemedicine in 2019 or January of 2020 versus say March or April of 2020, we literally went from 3% of the population to 93% of the population. And so, the algorithm developed back when it was 3% is completely useless when you get to the 93% because of this thing we call COVID. Right. And so, it requires, and this is what I would argue like a pharmaceutical post market surveillance on every use of the technology to say, did it work? Did it not work? Was there benefit? Was there harm? And then constant fine tuning. And so, here&#8217;s again a sort of interesting challenge. And again, I&#8217;m just going to be realistic because I get to live this every day. I went to medical school in the 1980s, and so I recently had the opportunity to speak with one of my colleagues who is the director of National Library of Medicine, Lister Hill. And I said, I&#8217;m curious, if you look back at the literature that I mastered in the 1980s, how much of it is wrong? And she did do an analysis. 60% of what I learned in medical school is wrong. I just don&#8217;t know which 60%. Right. So isn&#8217;t it interesting? Although AI, as you say, has hallucination, the AUCs aren&#8217;t perfect, but it&#8217;s probably a whole lot better than somebody who trained in medical school in the 1980s. So where does society draw the line? If my AUC is 0.6 and the algorithm AUC is 0.8, I&#8217;m betting you probably want the algorithm over me, even though it&#8217;s imperfect.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: So, what you&#8217;re describing in some ways is the Waymo problem. When they hit a cat, it&#8217;s a big scandal. But if you compare them to all of us driving, they have a lot fewer accidents, if they have any at all. And we are a big risk. But the public doesn&#8217;t look at it that way. So, this is something that is an issue for technology generally.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: So let me just give you another dark side to this. So, a few months ago, I was in Dublin and I met with all of the world&#8217;s radiology chairs. And they told me they hate AI. I said, well, why is that? And they say, well, let&#8217;s imagine that it has a positive predictive value of 95%. I mean, wow, that&#8217;s wildly better than any human. But here&#8217;s the problem. If I&#8217;m going to argue against the AI, right, there&#8217;s 5% false positives. The amount of time it takes me to document that I disagree with the AI, and I&#8217;m going to actually go a different direction from a medical legal perspective outweighs the benefit of the 95% of good advice that it offered me. And as you suggest, this is a cultural issue, that we are not allowing AI to have any margin of error, despite the fact that our human doctors and nurses have an amazing level of error.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: If we look at, FDA, I think they&#8217;ve authorized roughly 950 AI enabled medical devices. How many of them actually clear your bar, for deployment at Mayo? And what does the ratio tell us about the gap between authorization and real clinical research readiness?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: So isn&#8217;t it interesting, as you look at adoption of AI across health care systems, the radiologists and the cardiologists tend to adopt it first. And so as you look at the FDA approvals, the vast majority of these are in the field of radiology, cardiology devices, and that kind of thing. So then you start to ask the question, where is there a human nearby? Right? And that is, is it an autonomous decision where the AI looks at something and takes an action? Or is it that it&#8217;s that smart consultant that&#8217;s telling the human, hey, you know, I saw this fracture here. You may want to recheck that. So I would tell you where Mayo has been an early adopter of this stuff is, especially in the field of imaging, right? So radiology or digital pathology, radiation oncology, where it&#8217;s augmenting human behavior by helping them focus their attention. And at the moment I don&#8217;t think there&#8217;s a single case, I mean maybe we could find one in supply chain that orders Band Aids or something, but a single case where the AI itself is running autonomously without a human nearby.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: I think that&#8217;s important. And if AI is generally disruptive, the question is whether health care&#8217;s decision making structures are designed for incremental change. And here I&#8217;m speaking generally not of Mayo specifically, can they actually navigate well, this revolution, I mean you&#8217;ve got a very contained shop, you know, you&#8217;ve got your implementer staff. Everyone&#8217;s not going to have the facility or the knowledge that you&#8217;re bringing. How is the average health care system, the individual or small group physician going to deal with the kinds of issues we&#8217;re talking about in terms of navigating this?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: It&#8217;s a brilliant question, right? And there&#8217;s several ways you could look at it. I mean when you talk to Marty Makary, FDA has said it&#8217;s going to take a bit of a light touch for regulation. So you&#8217;re probably not going to see this rigorous premarket testing and such. So what that means it&#8217;s probably going to be up to the marketplace, the innovators and provider organizations, to figure out what to use and how to use it. So here&#8217;s what Mayo&#8217;s done. Although we have three destination medical centers, Minnesota, Florida, Arizona, we actually have around the world, about 50 affiliates that are typically community hospitals, some critical access hospitals. And they&#8217;ve said, hey Mayo, help us figure out what AI to deploy. So what Mayo will do is look at all these products and services built by Mayo, built by third parties, qualify them, and once we think they&#8217;re good enough, then we will go out to the community hospitals and say, oh, we&#8217;ve actually found this particular solution to be reasonable in terms of its positive, predictive value, its risk, its post market surveillance and that kind of thing. So maybe I would argue those who have the sophistication to develop and test these things have a societal responsibility to spread them to those who don&#8217;t. And certainly that&#8217;s the work that I do at Mayo Clinic Platform is I&#8217;ve been given an interesting KPI and that is <strong>Gianrico Farrugia </strong>said, John, I want you by 2030 to have touched the lives of 4 billion people by ensuring these algorithms that are qualified are disseminated globally to every Android phone, every HER, and every country on the planet.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Well, I guess along those lines, you&#8217;re also a chair of the Coalition for Health AI. What should AI governance look like inside a health system? And does that exist today? I mean, do the institutions even have the kind of structure to get the information from you and those who can provide guidance to make the kind of decisions they need to make?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: And so, one of the challenges, and about four years ago we put this coalition together because there was not a community standard. As you and I know, malpractice isn&#8217;t a good or bad outcome. It&#8217;s, did you deviate from the community standard of care? So our thought was if we could put 4,000 organizations together across government, academia and industry and define what&#8217;s good enough, what are the best practices, what are the right safeguards, what is a standard data card or model card or qualification schema, then others would say, oh, I don&#8217;t have to define a data card myself. I can adopt the community standard of care for the evaluation of a given AI algorithm. And that&#8217;s really the purpose of the Coalition for Health AI. It&#8217;s a nonprofit organization bringing people together just to decide what will we, as a society ,accept and not. I mean, it was very funny. Eric Schmidt, who I mentioned, you know, he&#8217;s a board member of Mayo. When he created Waymo, he said, we actually did a cultural analysis and we found that the public wanted self-driving cars to be 10,000 times better than a human driver. Wow. Okay. The community standard of care is that a Waymo will have one accident in a million miles. Fascinating. I mean, somebody had to decide what&#8217;s good enough. So as you pointed out, if suddenly, I mean, there&#8217;s one tiny accident, it&#8217;s news, front page news. Despite the fact that we all agreed it&#8217;s wildly safer than any other transportation alternative. That&#8217;s why we need the standard for how you test, how you govern, and what is good enough.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: One of the things that all of us face and see whenever we have any kind of interaction with the health care system is the health care workforce shortage. Sort of hits us in the face. You&#8217;ve said that AI is essential to closing that gap from a policy standpoint and then from a practical, real-world standpoint, how is AI going to do that and how fast can it do it?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: So, let me give you a couple of statistics. I don&#8217;t know if you have, spent time in Davos at the World Economic Forum, but in 2025, the theme was AI and all the government leaders in Davos said, we have a problem. The birth rates in many industrialized countries are, are less than replacement. And in some places like Japan and South Korea, I mean looking at birth rates of 0.6, 0.7, but yet we have societies that are living into their 80s. So, lifespan may be in the 80s, but health span is probably in the 60s. So, what that means is we have a 20 year period where we&#8217;re going to need more care. Oh, but wait, our birth rates are so low there&#8217;s no one to deliver that care. And so, what I have heard from societal leader after societal leader and I just flew in from three days in Rochester where I hosted 28 international companies, including many government officials from Japan. What they said is we have decided that unless we deploy AI as part of extending the license of our mid-levels, helping our specialists see the right patient, delivering care in the home, an autonomous fashion, robotics, all these other things, we&#8217;re never going to meet the demand of an aging society with a birth rate that&#8217;s 0.6 or 0.7. So this becomes kind of a John Carter problem, right? That is there&#8217;s an urgency to change and it&#8217;s up to us to figure out how. And so I think the vision is this, that we assess as we&#8217;ve been talking about levels of risk and if we can build AI that will help a mid-level, a nurse practitioner, a PA deliver a higher quality of care to more patients with more serious disease, suddenly we are going to have a healthier society. And I&#8217;m seeing this sovereign AI notion that is country scale adoption of this stuff to meet the societal problems of supply, demand, mismatch. And I don&#8217;t see a lot of other arrows in our quiver because we&#8217;re not going to graduate enough nurses and doctors over the next 20 years to solve this problem for us without AI.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Well, I think your echo example is a good one in that respect. And I&#8217;m sure there are other areas with techs and other aspects of the workforce where literally, you know, having AI can change the whole aspect of that kind of care. And I assume that&#8217;s coming. And that gets to my sort of the overall question from a regulatory and policy framework, what do you think we need to assure the public that is risk averse, and I&#8217;ll use the word in a sense, and I think it comes from our discussion, not risk illiterate, but has a notion of risk that frankly reflects a nervousness that doesn&#8217;t reflect the reality of everyday life. I mean when you cross the street, you&#8217;re at risk. And people don&#8217;t compare that to other aspects of risk. What kind of structure do we need for AI deployment so that it can achieve, on the positive side, all the kinds of outcomes you&#8217;re describing?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Of course, you&#8217;ve asked the $64,000 question, so let me frame it in an unusual way. I was speaking with a prominent industry leader the other day about a paradox, and here&#8217;s the paradox is, say there are AI products, I&#8217;m sure you use several of them that go out and summarize the literature or summarize clinical data for you, and let&#8217;s say they&#8217;re 80% good. There are products that use different technologies and get actually higher levels of accuracy. And this leader told me the paradox is people trust the output of an LLM because it&#8217;s so compelling. Right? It makes you happy. And even if it&#8217;s telling you information that&#8217;s completely false, you feel good about it. So I asked the question, how many people do you know that are uploading their medical record or their wearable device information to ChatGPT or to Claude and then are asking questions of it and actually feel really good about the advice they are getting back, not only because it&#8217;s compelling and it&#8217;s well phrased, but because they&#8217;re instantaneously getting information that could take a couple of days for their PCP to synthesize and respond to. So, wow, there&#8217;s a cultural question that you ask. If people say, I am actually more interested in, immediacy and comfort than I am in complete accuracy and delay, we have to decide as a society if that&#8217;s okay or not. We&#8217;re replacing Dr. Google with Dr. Claude. And so, I guess here would be my dream. We&#8217;re not there yet. What if for every generative AI product, we could figure out an accuracy score? And remember, every time you give a prompt to a generative AI product, you get a different answer. So you actually need a score on every single answer that you get. Again, I&#8217;m going to hypothesize here. Let&#8217;s say that, the National Library of Medicine, working with industry innovators, creates a knowledge graph, and every generative AI response is checked, error checked against a knowledge graph of the world&#8217;s literature or clinical observations, then gets a score. You can say, wow, Claude just synthesized your medical record and gave you advice, and the confidence level is 0.9 as opposed to 0.1. Then you&#8217;ll decide as a human. Yes, it&#8217;s comforting and compelling. But you want to believe it. So here&#8217;s where I&#8217;m getting a little bit speculative. I have no question that people are going to use these products to guide their care journeys because they feel like it&#8217;s democratized access to knowledge and it’s reduced burden of navigation. But data cards, model cards, qualification, that all helps. But the individual patient, I&#8217;m betting is not going to go look at a data card or model card. They&#8217;re going to need something that says, oh, you, you know, this is believable or not believable. And we haven&#8217;t as a society built that yet, but we must to sort of close out.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Clearly, five years from now, ten years from now, the world is going to be different because of this technology. What keeps you up at night when you think about the prospects of that? Obviously, we&#8217;ve talked about the positive, but just in terms of how it could affect health care, is there an aspect that keeps you up at night when you think about how this is all going to work out?</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Well, a couple of things keep me up at night. I&#8217;m sure you talk to many medical school deans. Generally for the last 30 years or so I&#8217;ve been able to lecture to conferences of the medical school deans of not only the U.S. but internationally. They are not preparing the next generation of students to be AI interpreters. Unfortunately, our medical schools tend to be fairly conservative and haven&#8217;t changed the curriculum to move away from memorization to data science or to tool assessment. And we need to. So, you know, I do not want the next generation of doctors to blindly accept the advice of an AI without having the training to decide if that AI is credible or not. That&#8217;s certainly one issue I do worry in agentic AI. We didn&#8217;t talk a lot about it, but I have recently had discussions with some of the chief information security officers of the largest hyperscalers in the world. They are really concerned that as we use agentic AI, in effect say AI can now take action on your own, that if a bad actor takes over that agentic AI, they could literally shut down your company in a few seconds. So we&#8217;re going to be really careful about cybersecurity and the potential for some of these tools that we create to actually have an effect that was never intended and, and one that could be extraordinarily harmful to our care delivery system. Again, I told you, I will never mention a product or service, but there is an open-source stack called OpenClaw which you may have looked at.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: Yes, I&#8217;M familiar with it.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: It&#8217;s a lovely open-source software system with no security of any kind. So if you say hey OpenClaw, you can now go answer all of Chip&#8217;s emails or order all of Chip&#8217;s groceries and operate the entire home ecosystem of locks and lights and heating. Just think about what happens when a bad actor has taken control of everything in your life. We just need to ensure that doesn&#8217;t happen.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: John, this has been terrific and I just appreciate you spending the time with us and I think our audience will clearly have learned a lot today from our conversation.</p>
+
+
+
+<p class="wp-block-paragraph">John Halamka: Well, and I live this every day and as I said I&#8217;m approaching 64 but I&#8217;ve been a vegan for 25 years, so I got like 30 more years of working through this. So, you and I, 30 years from now we&#8217;ll say and here&#8217;s what we said in 2026 and here&#8217;s what came to pass.</p>
+
+
+
+<p class="wp-block-paragraph">Chip Kahn: John, I want to be with you 30 years from now. Thanks.</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-column is-layout-flow wp-container-core-column-is-layout-ca46b6e3 wp-block-column-is-layout-flow" style="flex-basis:290px">
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-667893fb wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-layout-constrained wp-container-core-group-is-layout-e90a0b20 wp-block-group-is-layout-constrained"><div class="wp-block-kff-shared-related-content wp-block-kff-shared-related-content--blue wp-block-kff-shared-related-content">
+	<h2 class="wp-block-kff-shared-related-content__heading">Previous Episodes</h2>
+	<div class="wp-block-kff-shared-related-content__cards">
+					<div class="wp-block-kff-shared-related-content__card">
+
+			<div class="wp-block-kff-shared-related-content__card-content">
+														<h3 class="wp-block-kff-shared-related-content__card-title">
+						<a href="https://www.kff.org/other-health/health-cares-ai-disruption-ready-or-not/" class="wp-block-kff-shared-related-content__link">
+							Health Care’s AI Disruption, Ready or Not 						</a>
+					</h3>
+
+															</div>
+		</div>
+	</div>
+</div>
+</div>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity is-style-green" />
+
+
+
+<p class="has-18-font-size wp-block-paragraph"><strong>SERIES</strong></p>
+
+
+
+<p class="wp-block-kff-shared-content-sidebar__series-item-title wp-block-paragraph"><a href="https://www.kff.org/series/business-of-health/">The Business of Health with Chip Kahn</a></p>
+
+
+
+<figure class="wp-block-image size-large"><a href="https://www.kff.org/series/business-of-health/"><img decoding="async" src="https://preprod.kff.org/wp-content/uploads/sites/7/2026/04/260403_BoH-Podcast_FI.png?w=1024" alt="" class="wp-image-700004" /></a></figure>
+
+
+
+<p class="wp-block-paragraph">This <a href="https://www.kff.org/series/business-of-health/">weekly podcast</a> features insightful conversations between host Chip Kahn and his guests, who discuss the business of health care, connecting the dots between the health care business, policy, and patients.</p>
+
+
+
+<p class="wp-block-paragraph">The podcast’s first series on AI in health care illuminates how AI is changing health care, and features guests who are deploying this technology, managing its consequences, and designing policy around it.</p>
+</div>
+</div>
+</div>
+
+	<div class="post-footer">
+	<div class="post-footer__title">More On</div>
+	<div class="post-footer__links">
+								<a href="https://www.kff.org/topic/other-health/">
+				Other Health			</a>
+								<a href="https://www.kff.org/tag/artificial-intelligence/">
+				Artificial Intelligence			</a>
+								<a href="https://www.kff.org/tag/care-coordination/">
+				Care Coordination			</a>
+								<a href="https://www.kff.org/tag/delivery-system/">
+				Delivery System			</a>
+								<a href="https://www.kff.org/tag/employment/">
+				Employment			</a>
+								<a href="https://www.kff.org/tag/health-i-t/">
+				Health I.T.			</a>
+								<a href="https://www.kff.org/tag/health-system-performance/">
+				Health System Performance			</a>
+								<a href="https://www.kff.org/tag/health-workforce/">
+				Health Workforce			</a>
+								<a href="https://www.kff.org/tag/medical-technology/">
+				Medical Technology			</a>
+								<a href="https://www.kff.org/tag/treatment/">
+				Treatment			</a>
+			</div>
+</div>
+			</div>
+	</section>
+
+
+
+</div>
+		
+		
+						</div>
+		</main>
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/sites\/7\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/kff-org-modern\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script type="importmap" id="wp-importmap">
+{"imports":{"@wordpress\/interactivity":"https:\/\/www.kff.org\/wp-includes\/js\/dist\/script-modules\/interactivity\/index.min.js?ver=55aebb6e0a16726baffb"}}
+</script>
+<script type="module" src="https://www.kff.org/wp-content/plugins/ui-kit-core/dist/js/cover-block-video-controls.js?ver=5f6bf4f921a78432eb80" id="ui-kit-cover-block-video-controls-js-module"></script>
+<link rel="modulepreload" href="https://www.kff.org/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=55aebb6e0a16726baffb" id="@wordpress/interactivity-js-modulepreload">					<!-- Start of Async HubSpot Analytics Code -->
+					<script type="text/javascript">
+					(function(d,s,i,r) {
+					if (d.getElementById(i)){return;}
+					var n=d.createElement(s),e=d.getElementsByTagName(s)[0];
+					n.id=i;n.src='//js.hs-analytics.net/analytics/'+(Math.ceil(new Date()/r)*r)+'/292449.js';
+					e.parentNode.insertBefore(n, e);
+					})(document,"script","hs-analytics",300000);
+					</script>
+					<!-- End of Async HubSpot Analytics Code -->
+				<style id='core-block-supports-inline-css' type='text/css'>
+.wp-container-core-columns-is-layout-744a75a8{flex-wrap:nowrap;gap:2em 42px;}.wp-container-core-column-is-layout-e87aaff6 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-column-is-layout-e87aaff6 > * + *{margin-block-start:2.8rem;margin-block-end:0;}.wp-container-core-column-is-layout-313692ca > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-column-is-layout-313692ca > * + *{margin-block-start:var(--wp--preset--spacing--d-5);margin-block-end:0;}.wp-container-core-columns-is-layout-4b8af773{flex-wrap:nowrap;gap:0px 80px;}.wp-container-core-group-is-layout-f45b68ee > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-f45b68ee > * + *{margin-block-start:var(--wp--preset--spacing--d-0);margin-block-end:0;}.wp-container-core-columns-is-layout-7528fa30{flex-wrap:nowrap;gap:2em 0;}.wp-container-core-columns-is-layout-4db4c9a1{flex-wrap:nowrap;gap:2em 42px;}.wp-container-core-columns-is-layout-5642b425{flex-wrap:nowrap;gap:2em 42px;}.wp-elements-c016747cc5122cdd7d187b83dc5a10b9 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--neutral-800);}.wp-container-core-group-is-layout-b496ffcf > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:910px;margin-left:auto !important;margin-right:auto !important;}.wp-container-core-group-is-layout-b496ffcf > .alignwide{max-width:910px;}.wp-container-core-group-is-layout-b496ffcf .alignfull{max-width:none;}.wp-container-core-group-is-layout-19a1d92d{flex-wrap:nowrap;gap:var(--wp--preset--spacing--d-2);justify-content:flex-start;}.wp-container-core-column-is-layout-8a368f38 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-column-is-layout-8a368f38 > * + *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-427611e2{flex-wrap:nowrap;gap:var(--wp--preset--spacing--d-1);justify-content:flex-start;}.wp-container-core-group-is-layout-19e250f3 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-19e250f3 > * + *{margin-block-start:0;margin-block-end:0;}.wp-container-core-columns-is-layout-28f84493{flex-wrap:nowrap;}.wp-container-core-group-is-layout-4c47f467 > .alignfull{margin-right:calc(var(--wp--preset--spacing--d-2-5) * -1);margin-left:calc(var(--wp--preset--spacing--d-2-5) * -1);}.wp-container-core-group-is-layout-4c47f467 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-4c47f467 > * + *{margin-block-start:var(--wp--preset--spacing--d-1);margin-block-end:0;}.wp-elements-009e1d9d934871d1d83acdbec35cc6cd a:where(:not(.wp-element-button)){color:var(--wp--preset--color--primary-300);}.wp-container-core-columns-is-layout-d55a6078{flex-wrap:nowrap;gap:2em var(--wp--preset--spacing--d-4);}.wp-container-core-group-is-layout-71d6ac31 > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:910px;margin-left:auto !important;margin-right:auto !important;}.wp-container-core-group-is-layout-71d6ac31 > .alignwide{max-width:910px;}.wp-container-core-group-is-layout-71d6ac31 .alignfull{max-width:none;}.wp-elements-34b7241385ccfbbc3ef0d3ac2860e656 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--primary-300);}.wp-container-core-group-is-layout-e90a0b20 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-e90a0b20 > * + *{margin-block-start:var(--wp--preset--spacing--d-0);margin-block-end:0;}.wp-container-core-group-is-layout-667893fb > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-667893fb > * + *{margin-block-start:var(--wp--preset--spacing--d-1);margin-block-end:0;}.wp-container-core-column-is-layout-ca46b6e3 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-column-is-layout-ca46b6e3 > * + *{margin-block-start:var(--wp--preset--spacing--d-4);margin-block-end:0;}.wp-container-core-columns-is-layout-14fd6ff5{flex-wrap:nowrap;gap:2em var(--wp--preset--spacing--d-10);}
+</style>
+<script type="text/javascript" src="https://www.kff.org/wp-content/plugins/kff-shared/dist/js/shared.js?ver=8c5b220bf6f482881a90" id="kff_shared_plugin_shared-js"></script>
+<script type="text/javascript" src="https://www.kff.org/wp-includes/js/dist/vendor/lodash.min.js?ver=4.17.21" id="lodash-js"></script>
+<script type="text/javascript" id="lodash-js-after">
+/* <![CDATA[ */
+window.lodash = _.noConflict();
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.kff.org/wp-content/plugins/kff-shared/dist/js/frontend.js?ver=19db8bec6677a678c1c0" id="kff_shared_plugin_frontend-js"></script>
+<script type="text/javascript" src="https://www.kff.org/wp-content/themes/kff-org-modern/dist/js/frontend.js?ver=f69f711f08a724611637" id="frontend-js"></script>
+<script type="text/javascript" id="gforms_recaptcha_recaptcha-js-extra">
+/* <![CDATA[ */
+var gforms_recaptcha_recaptcha_strings = {"nonce":"3f1d97b783","disconnect":"Disconnecting","change_connection_type":"Resetting","spinner":"https:\/\/www.kff.org\/wp-content\/plugins\/gravityforms\/images\/spinner.svg","connection_type":"classic","disable_badge":"","change_connection_type_title":"Change Connection Type","change_connection_type_message":"Changing the connection type will delete your current settings.  Do you want to proceed?","disconnect_title":"Disconnect","disconnect_message":"Disconnecting from reCAPTCHA will delete your current settings.  Do you want to proceed?","site_key":"6LdmpmosAAAAAHnQmQZ-y7isyAWF37t2s5Bou6dj"};
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://www.google.com/recaptcha/api.js?render=6LdmpmosAAAAAHnQmQZ-y7isyAWF37t2s5Bou6dj&amp;ver=2.2.2" id="gforms_recaptcha_recaptcha-js" defer="defer" data-wp-strategy="defer"></script>
+<script type="text/javascript" src="https://www.kff.org/wp-content/plugins/gravityformsrecaptcha/js/frontend.min.js?ver=2.2.2" id="gforms_recaptcha_frontend-js" defer="defer" data-wp-strategy="defer"></script>
+<script type="text/javascript" id="jetpack-stats-js-before">
+/* <![CDATA[ */
+_stq = window._stq || [];
+_stq.push([ "view", {"v":"ext","blog":"243654493","post":"707617","tz":"-4","srv":"www.kff.org","hp":"vip","j":"1:15.7"} ]);
+_stq.push([ "clickTrackerInit", "243654493", "707617" ]);
+/* ]]> */
+</script>
+<script type="text/javascript" src="https://stats.wp.com/e-202634.js" id="jetpack-stats-js" defer="defer" data-wp-strategy="defer"></script>
+					
+<nav class="footer-nav">
+	<div class="footer-nav__container">
+		<a href="/" class="footer-nav__logo">
+			<svg xmlns="http://www.w3.org/2000/svg" width="118" height="48" fill="none"><path fill="#fff" d="M27.56 0 13.175 20.703h-.138V0H.298v48h12.74V27.297h.138L27.559 48h15.343L25.227 24 42.902 0zm20.07 0h31.988v9.077H60.37v10.521h18.425v9.078H60.37V48H47.63zm38.085 0h31.988v9.077H98.455v10.521h18.426v9.078H98.455V48h-12.74z" /></svg>		</a>
+					<div class="footer-nav__column">
+				<ul class="footer-nav__list"><li id="menu-item-682619" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682619"><a href="https://www.kff.org/policy-research/">Policy Research</a></li>
+<li id="menu-item-682620" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682620"><a href="https://www.kff.org/topic/public-opinion">Polling</a></li>
+<li id="menu-item-682621" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682621"><a href="https://www.kffhealthnews.org/">Health News</a></li>
+</ul>			</div>
+							<div class="footer-nav__column">
+				<p class="footer-nav__heading">
+					About Us				</p>
+				<ul class="footer-nav__sub-list"><li id="menu-item-682610" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682610"><a href="/about-us/conference-centers/">Conference Centers</a></li>
+<li id="menu-item-682612" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682612"><a href="/about-us/employment-opportunities/">Join Our Team</a></li>
+<li id="menu-item-682614" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682614"><a href="/about-us/contact-us/">Contact Us</a></li>
+<li id="menu-item-682616" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682616"><a href="/about-us/follow-us/">Follow Us</a></li>
+</ul>			</div>
+									<div class="footer-nav__cta">
+				<h3 class="footer-nav__cta-heading">Sign up for emails</h3>
+				<p class="footer-nav__cta-excerpt">Join our email list for regular updates based on your personal preferences.</p>
+				<a href="https://www.kff.org/about-us/email/" class="button button--md"><span>Sign up</span></a>
+			</div>
+			</div>
+			<div class="footer-nav__legal">
+			<ul class="footer-nav__legal-list"><li id="menu-item-683457" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-683457"><a href="https://www.kff.org/about-us/privacy-policy/">Privacy Policy</a></li>
+<li id="menu-item-682627" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-682627"><a href="https://www.kff.org/about-us/permissions-citations-reprints/">Citations and Reprints</a></li>
+</ul>		</div>
+	</nav>
+
+<div class="print-container">
+	<div class="print-container__inner print-container__inner--footer">
+		<div class="print__logo">
+			<svg class="print__logo-svg print__logo-svg--footer" xmlns="http://www.w3.org/2000/svg" width="59" height="25" viewBox="0 0 59 25" fill="none">
+				<path d="m13.685.5-7.22 10.351h-.07V.5H0v24h6.396V14.149h.069l7.22 10.351h7.701l-8.872-12 8.872-12h-7.701Zm10.074 0h16.058v4.539h-9.662v5.26h9.25v4.54h-9.25V24.5H23.76V.5Zm19.118 0h16.057v4.539h-9.661v5.26h9.249v4.54h-9.25V24.5h-6.395V.5Z" fill="black"/>
+			</svg>
+		</div>
+		<p class="print__tagline">
+			© 2026 KFF		</p>
+	</div>
+</div>
+			<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"1fa8b5b91a","applicationID":"211788170","transactionName":"YgMBZ0cFWUFUUBEICVtJIlBBDVhcGloLBQNN","queueTime":0,"applicationTime":1190,"atts":"TkQWEQ8fSh4XUkdbHUgb","errorBeacon":"bam.nr-data.net","agent":""}</script></body>
+</html>

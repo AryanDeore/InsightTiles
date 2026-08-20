@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -30,6 +31,47 @@ UTILITY_URL_PATTERNS = [
     re.compile(r"/events(?:/|$)", flags=re.IGNORECASE),
     re.compile(r"/faqs(?:/|$)", flags=re.IGNORECASE),
     re.compile(r"/about-state-health-facts(?:/|$)", flags=re.IGNORECASE),
+]
+
+POPULATION_KEYWORDS = [
+    "medicare",
+    "beneficiary",
+    "beneficiaries",
+    "age 65",
+    "65 and older",
+    "older adult",
+    "older adults",
+    "senior",
+    "seniors",
+    "dual eligible",
+    "dually eligible",
+    "long-term care",
+    "ltss",
+    "nursing home",
+    "home health",
+]
+
+COST_KEYWORDS = [
+    "affordability",
+    "affordable",
+    "out-of-pocket",
+    "oop",
+    "spending",
+    "cost",
+    "costs",
+    "premium",
+    "premiums",
+    "deductible",
+    "deductibles",
+    "coinsurance",
+    "copay",
+    "copayment",
+    "cost sharing",
+    "medical debt",
+    "financial burden",
+    "hardship",
+    "coverage gap",
+    "underinsurance",
 ]
 
 
@@ -526,6 +568,7 @@ def crawl_kff_with_tavily_map(
     max_depth: int = 3,
     api_key_env: str = "TAVILY_MAP",
     timeout: int = 30,
+    verbose: bool = False,
 ) -> dict[str, Any]:
     retrieved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -558,10 +601,17 @@ def crawl_kff_with_tavily_map(
     if max_articles is not None:
         normalized_urls = normalized_urls[:max_articles]
 
+    if verbose:
+        print(f"[crawl-map] discovered {len(normalized_urls)} urls after dedupe and filters")
+
     raw_dir.mkdir(parents=True, exist_ok=True)
     index_rows: list[dict[str, Any]] = []
 
-    for url in normalized_urls:
+    total = len(normalized_urls)
+    for i, url in enumerate(normalized_urls, start=1):
+        if verbose:
+            print(f"[crawl-map] {i}/{total} fetching {url}")
+
         slug = slug_from_url(url)
         url_hash = hashlib.sha1(url.encode("utf-8")).hexdigest()[:8]
         raw_path = raw_dir / f"{slug}--{url_hash}.html"
@@ -591,6 +641,16 @@ def crawl_kff_with_tavily_map(
             row["status"] = "fetched"
         except Exception as exc:  # pragma: no cover - network-dependent path
             row["error"] = str(exc)
+
+        if verbose:
+            status = row["status"]
+            code = row["http_status"]
+            msg = f"[crawl-map] {i}/{total} {status}"
+            if code is not None:
+                msg += f" http={code}"
+            if row["error"]:
+                msg += f" error={row['error']}"
+            print(msg)
 
         index_rows.append(row)
 
@@ -655,6 +715,8 @@ def crawl_kff(
     since: str | None = None,
     max_articles: int | None = None,
     timeout: int = 30,
+    verbose: bool = False,
+    workers: int = 1,
 ) -> dict[str, Any]:
     retrieved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     sitemap_xml = fetch_text(sitemap_url, timeout=timeout)
@@ -666,10 +728,13 @@ def crawl_kff(
     if max_articles is not None:
         entries = entries[:max_articles]
 
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    index_rows: list[dict[str, Any]] = []
+    if verbose:
+        print(f"[crawl] discovered {len(entries)} urls from sitemap")
 
-    for item in entries:
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    def _fetch_one(item_with_idx: tuple[int, dict[str, str]]) -> dict[str, Any]:
+        i, item = item_with_idx
         url = item["url"]
         lastmod = item["lastmod"]
         slug = slug_from_url(url)
@@ -686,6 +751,7 @@ def crawl_kff(
             "content_hash": None,
             "fetched_at": retrieved_at,
             "error": None,
+            "crawl_index": i,
         }
 
         try:
@@ -700,7 +766,51 @@ def crawl_kff(
         except Exception as exc:  # pragma: no cover - network-dependent path
             row["error"] = str(exc)
 
-        index_rows.append(row)
+        return row
+
+    total = len(entries)
+    indexed_entries = list(enumerate(entries, start=1))
+
+    if workers <= 1:
+        index_rows = []
+        for item_with_idx in indexed_entries:
+            i, item = item_with_idx
+            if verbose:
+                print(f"[crawl] {i}/{total} fetching {item['url']}")
+            row = _fetch_one(item_with_idx)
+            if verbose:
+                status = row["status"]
+                code = row["http_status"]
+                msg = f"[crawl] {i}/{total} {status}"
+                if code is not None:
+                    msg += f" http={code}"
+                if row["error"]:
+                    msg += f" error={row['error']}"
+                print(msg)
+            index_rows.append(row)
+    else:
+        index_rows = []
+        if verbose:
+            print(f"[crawl] using thread pool with workers={workers}")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
+            futures = [executor.submit(_fetch_one, item_with_idx) for item_with_idx in indexed_entries]
+            for future in concurrent.futures.as_completed(futures):
+                row = future.result()
+                i = int(row.get("crawl_index", 0))
+                if verbose:
+                    status = row["status"]
+                    code = row["http_status"]
+                    msg = f"[crawl] {i}/{total} {status}"
+                    if code is not None:
+                        msg += f" http={code}"
+                    if row["error"]:
+                        msg += f" error={row['error']}"
+                    print(msg)
+                index_rows.append(row)
+
+        index_rows.sort(key=lambda r: int(r.get("crawl_index", 0)))
+        for row in index_rows:
+            row.pop("crawl_index", None)
 
     write_jsonl(index_path, index_rows)
 
@@ -727,7 +837,16 @@ def is_utility_url(url: str) -> bool:
     return any(pattern.search(url) for pattern in UTILITY_URL_PATTERNS)
 
 
-def classify_article_like(url: str, raw_path: Path) -> tuple[bool, list[str]]:
+def _count_keyword_hits(text: str, keywords: list[str]) -> tuple[int, list[str]]:
+    hits: list[str] = []
+    lowered = text.lower()
+    for keyword in keywords:
+        if keyword in lowered:
+            hits.append(keyword)
+    return len(hits), sorted(set(hits))
+
+
+def classify_article_like(url: str, raw_path: Path) -> tuple[bool, list[str], dict[str, Any]]:
     reasons: list[str] = []
 
     if is_utility_url(url):
@@ -735,7 +854,14 @@ def classify_article_like(url: str, raw_path: Path) -> tuple[bool, list[str]]:
 
     if not raw_path.exists():
         reasons.append("missing_raw_file")
-        return False, reasons
+        return False, reasons, {
+            "is_article": False,
+            "is_mission_relevant": False,
+            "population_hits": [],
+            "cost_hits": [],
+            "population_score": 0,
+            "cost_score": 0,
+        }
 
     html = raw_path.read_text(encoding="utf-8", errors="replace")
     html_lower = html.lower()
@@ -754,8 +880,33 @@ def classify_article_like(url: str, raw_path: Path) -> tuple[bool, list[str]]:
     if has_h1_title:
         reasons.append("h1_title")
 
+    h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.IGNORECASE | re.DOTALL)
+    title_text = strip_tags(h1_match.group(1)) if h1_match else ""
+
+    paragraph_matches = re.findall(r"<p[^>]*>(.*?)</p>", html, flags=re.IGNORECASE | re.DOTALL)
+    intro_text = " ".join(strip_tags(p) for p in paragraph_matches[:4])
+    analysis_text = f"{title_text} {intro_text}".strip()
+
+    pop_score, pop_hits = _count_keyword_hits(analysis_text, POPULATION_KEYWORDS)
+    cost_score, cost_hits = _count_keyword_hits(analysis_text, COST_KEYWORDS)
+
+    is_mission_relevant = pop_score > 0 and cost_score > 0
+    if is_mission_relevant:
+        reasons.append("mission_relevant")
+
     is_article = (not is_utility_url(url)) and has_main_container and has_h1_title and (has_og_article or has_schema_article)
-    return is_article, reasons
+    selected = is_article and is_mission_relevant
+
+    diagnostics = {
+        "is_article": is_article,
+        "is_mission_relevant": is_mission_relevant,
+        "population_hits": pop_hits,
+        "cost_hits": cost_hits,
+        "population_score": pop_score,
+        "cost_score": cost_score,
+    }
+
+    return selected, reasons, diagnostics
 
 
 def select_kff_index(
@@ -763,6 +914,7 @@ def select_kff_index(
     selected_index_path: Path,
     rejected_index_path: Path,
     max_articles: int | None = None,
+    verbose: bool = False,
 ) -> dict[str, Any]:
     retrieved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     rows = [r for r in read_jsonl(index_path) if r.get("status") == "fetched"]
@@ -770,16 +922,25 @@ def select_kff_index(
     if max_articles is not None:
         rows = rows[:max_articles]
 
+    if verbose:
+        print(f"[select] evaluating {len(rows)} fetched urls")
+
     selected_rows: list[dict[str, Any]] = []
-    for row in rows:
+    total = len(rows)
+    for i, row in enumerate(rows, start=1):
         url = str(row.get("url", ""))
         raw_path = Path(str(row.get("raw_path", "")))
-        selected, reasons = classify_article_like(url, raw_path)
+        selected, reasons, diagnostics = classify_article_like(url, raw_path)
 
         ordered: dict[str, Any] = {
             "url": url,
             "selected": selected,
             "selection_reasons": reasons,
+            "mission_relevant": diagnostics["is_mission_relevant"],
+            "population_hits": diagnostics["population_hits"],
+            "cost_hits": diagnostics["cost_hits"],
+            "population_score": diagnostics["population_score"],
+            "cost_score": diagnostics["cost_score"],
         }
         for key, value in row.items():
             if key in ordered:
@@ -787,6 +948,12 @@ def select_kff_index(
             ordered[key] = value
 
         selected_rows.append(ordered)
+
+        if verbose:
+            status = "selected" if selected else "rejected"
+            print(f"[select] {i}/{total} {status} {url}")
+            if not selected and reasons:
+                print(f"[select] {i}/{total} reasons={reasons}")
 
     accepted_rows = [r for r in selected_rows if r.get("selected") is True]
     rejected_rows = [r for r in selected_rows if r.get("selected") is not True]
@@ -796,6 +963,11 @@ def select_kff_index(
 
     selected_count = len(accepted_rows)
     dropped_count = len(rejected_rows)
+
+    if verbose:
+        print(f"[select] selected={selected_count} rejected={dropped_count}")
+        print(f"[select] wrote selected index: {selected_index_path}")
+        print(f"[select] wrote rejected index: {rejected_index_path}")
 
     return {
         "adapter": ADAPTER,
@@ -812,11 +984,32 @@ def select_kff_index(
     }
 
 
+def dedupe_records(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    seen: set[tuple[str, str, str, str]] = set()
+    out: list[dict[str, Any]] = []
+
+    for row in rows:
+        key = (
+            str(row.get("source_url", "")),
+            str(row.get("kind", "")),
+            str(row.get("locator", "")),
+            str(row.get("exact_text", "")),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(row)
+
+    removed = len(rows) - len(out)
+    return out, removed
+
+
 def extract_kff_from_index(
     index_path: Path,
     output_path: Path,
     max_articles: int | None = None,
     selected_only: bool = True,
+    verbose: bool = False,
 ) -> dict[str, Any]:
     retrieved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     base_rows = [r for r in read_jsonl(index_path) if r.get("status") == "fetched"]
@@ -829,28 +1022,59 @@ def extract_kff_from_index(
     if max_articles is not None:
         index_rows = index_rows[:max_articles]
 
+    if verbose:
+        print(f"[extract] loaded {len(base_rows)} fetched rows from index")
+        print(f"[extract] selected_only={selected_only} -> processing {len(index_rows)} rows")
+
     all_records: list[dict[str, Any]] = []
     article_manifests: list[dict[str, Any]] = []
     failed_articles: list[dict[str, str]] = []
 
-    for row in index_rows:
+    total = len(index_rows)
+    for i, row in enumerate(index_rows, start=1):
         input_path = Path(str(row.get("raw_path", "")))
         source_url = str(row.get("url", ""))
+
+        if verbose:
+            print(f"[extract] {i}/{total} processing {source_url}")
+
         if not input_path.exists():
             failed_articles.append({"url": source_url, "reason": f"missing_input_file:{input_path}"})
+            if verbose:
+                print(f"[extract] {i}/{total} failed missing_input_file:{input_path}")
             continue
 
         try:
             records, article_manifest = extract_records(input_path, source_url=source_url)
             article_manifests.append(article_manifest)
             all_records.extend(records)
+            if verbose:
+                print(
+                    f"[extract] {i}/{total} ok records={article_manifest.get('record_count', len(records))} "
+                    f"unresolved_refs={article_manifest.get('figure_links', {}).get('unresolved_unique', 0)}"
+                )
         except Exception as exc:  # pragma: no cover - defensive
             failed_articles.append({"url": source_url, "reason": str(exc)})
+            if verbose:
+                print(f"[extract] {i}/{total} failed error={exc}")
+
+    records_before_dedupe = len(all_records)
+    all_records, deduped_removed = dedupe_records(all_records)
+    records_after_dedupe = len(all_records)
 
     write_jsonl(output_path, all_records)
 
     total_unresolved_figures = sum(len(m["skips"]["unresolved_figures"]) for m in article_manifests)
     total_unresolved_refs = sum(m["figure_links"]["unresolved_unique"] for m in article_manifests)
+
+    if verbose:
+        print(
+            f"[extract] processed={len(article_manifests)} failed={len(failed_articles)} "
+            f"records_before_dedupe={records_before_dedupe} records_after_dedupe={records_after_dedupe} "
+            f"deduped_removed={deduped_removed} unresolved_figures={total_unresolved_figures} "
+            f"unresolved_refs={total_unresolved_refs}"
+        )
+        print(f"[extract] wrote evidence file: {output_path}")
 
     adapter_manifest: dict[str, Any] = {
         "adapter": ADAPTER,
@@ -866,6 +1090,9 @@ def extract_kff_from_index(
         "articles_failed": len(failed_articles),
         "failed_articles": failed_articles,
         "record_count": len(all_records),
+        "records_before_dedupe": records_before_dedupe,
+        "records_after_dedupe": records_after_dedupe,
+        "deduped_removed": deduped_removed,
         "prose_records": sum(1 for r in all_records if r["kind"] == "prose"),
         "chart_title_records": sum(1 for r in all_records if r["kind"] == "chart_title"),
         "skips": {
@@ -933,6 +1160,8 @@ def main() -> int:
     crawl_parser.add_argument("--since", default=None, help="Optional YYYY-MM-DD lastmod lower bound")
     crawl_parser.add_argument("--max-articles", type=int, default=None, help="Optional max URLs to crawl")
     crawl_parser.add_argument("--timeout", type=int, default=30, help="HTTP timeout seconds")
+    crawl_parser.add_argument("--workers", type=int, default=1, help="Number of concurrent fetch workers")
+    crawl_parser.add_argument("--verbose", action="store_true", default=False, help="Print per-URL crawl progress")
     crawl_parser.add_argument("--manifest", default="evidence/manifest.json", help="Manifest path")
 
     crawl_map_parser = subparsers.add_parser("crawl-map", help="Use Tavily map endpoint and freeze raw HTML")
@@ -943,6 +1172,7 @@ def main() -> int:
     crawl_map_parser.add_argument("--max-depth", type=int, default=3, help="Map crawl depth")
     crawl_map_parser.add_argument("--api-key-env", default="TAVILY_MAP", help="Environment variable name for Tavily API key")
     crawl_map_parser.add_argument("--timeout", type=int, default=30, help="HTTP timeout seconds")
+    crawl_map_parser.add_argument("--verbose", action="store_true", default=False, help="Print per-URL crawl progress")
     crawl_map_parser.add_argument("--manifest", default="evidence/manifest.json", help="Manifest path")
 
     select_parser = subparsers.add_parser("select", help="Select article-like KFF pages from a crawl index")
@@ -951,6 +1181,7 @@ def main() -> int:
     select_parser.add_argument("--rejected-index", default="Data/kff/rejected.index.jsonl", help="Output rejected-only index JSONL")
     select_parser.add_argument("--manifest", default="evidence/manifest.json", help="Manifest path")
     select_parser.add_argument("--max-articles", type=int, default=None, help="Optional max articles to consider")
+    select_parser.add_argument("--verbose", action="store_true", default=False, help="Print per-URL selection progress")
 
     extract_parser = subparsers.add_parser("extract", help="Extract evidence from frozen KFF article HTML")
     extract_parser.add_argument("--index", default="Data/kff/sitemap.jsonl", help="Index JSONL path from crawl/select")
@@ -958,6 +1189,7 @@ def main() -> int:
     extract_parser.add_argument("--manifest", default="evidence/manifest.json", help="Manifest path")
     extract_parser.add_argument("--max-articles", type=int, default=None, help="Optional max articles to extract")
     extract_parser.add_argument("--selected-only", action="store_true", default=False, help="When index has selected flags, keep only selected rows")
+    extract_parser.add_argument("--verbose", action="store_true", default=False, help="Print per-URL extraction progress")
 
     parser.add_argument(
         "--input",
@@ -978,6 +1210,8 @@ def main() -> int:
             since=args.since,
             max_articles=args.max_articles,
             timeout=args.timeout,
+            verbose=args.verbose,
+            workers=max(1, int(args.workers)),
         )
         upsert_manifest(Path(args.manifest), crawl_manifest)
         print(f"wrote crawl index to {args.index}")
@@ -993,6 +1227,7 @@ def main() -> int:
             max_depth=args.max_depth,
             api_key_env=args.api_key_env,
             timeout=args.timeout,
+            verbose=args.verbose,
         )
         upsert_manifest(Path(args.manifest), crawl_manifest)
         print(f"wrote crawl-map index to {args.index}")
@@ -1005,6 +1240,7 @@ def main() -> int:
             selected_index_path=Path(args.selected_index),
             rejected_index_path=Path(args.rejected_index),
             max_articles=args.max_articles,
+            verbose=args.verbose,
         )
         upsert_manifest(Path(args.manifest), select_manifest)
         print(f"wrote selected index to {args.selected_index}")
@@ -1018,6 +1254,7 @@ def main() -> int:
             output_path=Path(args.output),
             max_articles=args.max_articles,
             selected_only=args.selected_only,
+            verbose=args.verbose,
         )
         upsert_manifest(Path(args.manifest), adapter_manifest)
         if not adapter_manifest["gate"]["passed"]:
