@@ -1,0 +1,116 @@
+{
+  "cdc": {
+    "adapter": "cdc",
+    "adapter_version": 1,
+    "input_path": "/Users/aryan/Documents/GitHub/InsightTiles/Data/CDC - Older Persons Health.html",
+    "source_url": "https://www.cdc.gov/nchs/fastats/older-american-health.htm",
+    "topic_blocks": 9,
+    "stat_records": 28,
+    "gate": {
+      "min_topic_blocks": 8,
+      "min_stat_records": 15,
+      "passed": true
+    },
+    "generated_at": "2026-08-20T04:46:46Z"
+  },
+  "medpac": {
+    "adapter": "medpac",
+    "adapter_version": 1,
+    "input_path": "/Users/aryan/Documents/GitHub/InsightTiles/Data/MedPAC_DataBook_SEC.pdf",
+    "source_url": "https://www.medpac.gov/wp-content/uploads/2026/07/July2026_MedPAC_DataBook_SEC.pdf",
+    "sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "chart_pages_total": 182,
+    "chart_pages_in_scope": 182,
+    "chart_bullet_records": 536,
+    "skips": {
+      "non_chart_pages": 42,
+      "out_of_scope_chart_pages": 0,
+      "chart_pages_with_no_bullets": 13,
+      "chart_pages_with_no_bullets_list": [
+        {
+          "locator": "Chart 1-6",
+          "page": 21
+        },
+        {
+          "locator": "Chart 6-7",
+          "page": 72
+        },
+        {
+          "locator": "Chart 7-16",
+          "page": 108
+        },
+        {
+          "locator": "Chart 7-17",
+          "page": 110
+        },
+        {
+          "locator": "Chart 7-22",
+          "page": 116
+        },
+        {
+          "locator": "Chart 7-23",
+          "page": 118
+        },
+        {
+          "locator": "Chart 9-5",
+          "page": 148
+        },
+        {
+          "locator": "Chart 10-3",
+          "page": 165
+        },
+        {
+          "locator": "Chart 10-4",
+          "page": 167
+        },
+        {
+          "locator": "Chart 10-7",
+          "page": 172
+        },
+        {
+          "locator": "Chart 10-16",
+          "page": 184
+        },
+        {
+          "locator": "Chart 10-17",
+          "page": 186
+        },
+        {
+          "locator": "Chart 10-18",
+          "page": 188
+        }
+      ]
+    },
+    "gate": {
+      "min_chart_pages_in_scope": 50,
+      "min_chart_bullet_records": 120,
+      "passed": true
+    },
+    "generated_at": "2026-08-20T07:24:18Z"
+  },
+  "kff": {
+    "adapter": "kff",
+    "adapter_version": 1,
+    "mode": "select",
+    "index_path": "Data/kff/tavily.top50.jsonl",
+    "selected_index_path": "Data/kff/tavily.top50.selected.jsonl",
+    "rejected_index_path": "Data/kff/tavily.top50.rejected.jsonl",
+    "max_articles": 50,
+    "articles_considered": 50,
+    "articles_selected": 13,
+    "articles_dropped": 37,
+    "generated_at": "2026-08-20T20:58:51Z"
+  }
+}
