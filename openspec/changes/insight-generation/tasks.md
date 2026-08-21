@@ -11,13 +11,13 @@
 
 ## 3. Claim Extractor
 
-- [ ] 3.1 Implement the claim extractor that takes a cluster and produces one claim per evidence record with minimal rephrasing, and verify extracted claims preserve the exact numbers from source evidence (test with known figures)
-- [ ] 3.2 Write tests asserting every extracted claim carries at least one evidence_id and verify the test fails when the extractor produces an orphan claim
+- [x] 3.1 Implement the claim extractor that takes a cluster and produces one claim per evidence record with minimal rephrasing, and verify extracted claims preserve the exact numbers from source evidence (test with known figures)
+- [x] 3.2 Write tests asserting every extracted claim carries at least one evidence_id and verify the test fails when the extractor produces an orphan claim
 
 ## 4. Title/Summary Writer
 
-- [ ] 4.1 Implement the title/summary writer that takes a set of claims and produces a title and summary constrained to facts in the claim set, and verify on a sample card that no title/summary fact lacks a supporting claim
-- [ ] 4.2 Write a constraint checker that validates every factual statement in the title/summary against the claim set, and verify the checker rejects cards with title facts absent from claims
+- [x] 4.1 Implement the title/summary writer that takes a set of claims and produces a title and summary constrained to facts in the claim set, and verify on a sample card that no title/summary fact lacks a supporting claim
+- [x] 4.2 Write a constraint checker that validates every factual statement in the title/summary against the claim set, and verify the checker rejects cards with title facts absent from claims
 
 ## 5. Verifier
 
