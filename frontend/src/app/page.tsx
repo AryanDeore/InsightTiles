@@ -1,18 +1,13 @@
 "use client";
 
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { InsightCard as InsightCardType, ReviewStatus } from "@/types/card";
 import { fetchCards, recordReview } from "@/lib/api";
 import { InsightCard } from "@/components/InsightCard";
 import { ReviewStats } from "@/components/ReviewStats";
 import { FilterBar } from "@/components/FilterBar";
-import {
-  RotateCw,
-  Layers,
-  Sparkles,
-  AlertCircle,
-  ExternalLink,
-} from "lucide-react";
+import { Masonry } from "@/components/ui/responsive-masonry-layout";
+import { RotateCw, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Fallback seed cards for demonstration if backend is not yet started
@@ -115,14 +110,13 @@ const SEED_CARDS: InsightCardType[] = [
 export default function HomePage() {
   const [cards, setCards] = useState<InsightCardType[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [selectedTier, setSelectedTier] = useState("all");
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [selectedSource, setSelectedSource] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadCards = async () => {
+  const loadCards = useCallback(async () => {
     setLoading(true);
-    setError(null);
     try {
       const data = await fetchCards();
       setCards(data.length > 0 ? data : SEED_CARDS);
@@ -132,10 +126,31 @@ export default function HomePage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    loadCards();
+    let ignore = false;
+    async function init() {
+      try {
+        const data = await fetchCards();
+        if (!ignore) {
+          setCards(data.length > 0 ? data : SEED_CARDS);
+        }
+      } catch (err) {
+        console.warn("Backend API unavailable, displaying seed cards:", err);
+        if (!ignore) {
+          setCards(SEED_CARDS);
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    }
+    init();
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const handleReview = async (
@@ -182,6 +197,20 @@ export default function HomePage() {
         return false;
       }
 
+      // Source filter
+      if (selectedSource !== "all") {
+        const srcQuery = selectedSource.toLowerCase();
+        const matchesSourceUrl = card.sources.some((src) =>
+          src.toLowerCase().includes(srcQuery)
+        );
+        const matchesClaimSource = card.claims.some(
+          (c) => c.source_url && c.source_url.toLowerCase().includes(srcQuery)
+        );
+        if (!matchesSourceUrl && !matchesClaimSource) {
+          return false;
+        }
+      }
+
       // Search query
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
@@ -197,42 +226,30 @@ export default function HomePage() {
 
       return true;
     });
-  }, [cards, selectedTier, selectedStatus, searchQuery]);
+  }, [cards, selectedTier, selectedStatus, selectedSource, searchQuery]);
 
   return (
-    <main className="min-h-screen bg-neutral-50/50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Editorial Masthead Header */}
-        <header className="border-b border-neutral-200 dark:border-neutral-800 pb-8 mb-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900">
-                  InsightTiles Reviewer
-                </span>
-                <span className="text-xs text-neutral-500 font-mono">
-                  v0.1.0-alpha
-                </span>
-              </div>
-              <h1 className="font-serif text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50">
-                Healthcare Cost & Aging Intelligence
-              </h1>
-              <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 max-w-3xl">
-                AI-synthesized candidate insights grounded in verified public reporting from KFF, MedPAC, and CDC. Review claims, inspect exact evidence citations, and decide whether to accept or reject candidates.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={loadCards}
-                className="text-xs"
-              >
-                <RotateCw className="w-3.5 h-3.5 mr-1.5" />
-                Reload Feed
-              </Button>
-            </div>
+    <main className="min-h-screen bg-[#09090b] text-zinc-100 font-sans">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        {/* Centered Top Header */}
+        <header className="relative flex items-center justify-between pb-6 mb-8 border-b border-zinc-800/80">
+          <div className="flex-1" />
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white text-center">
+            InsightTiles
+          </h1>
+          <div className="flex-1 flex justify-end">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={loadCards}
+              disabled={loading}
+              className="text-xs cursor-pointer"
+            >
+              <RotateCw
+                className={`w-3.5 h-3.5 mr-1.5 ${loading ? "animate-spin" : ""}`}
+              />
+              Reload Feed
+            </Button>
           </div>
         </header>
 
@@ -245,24 +262,26 @@ export default function HomePage() {
           onSelectTier={setSelectedTier}
           selectedStatus={selectedStatus}
           onSelectStatus={setSelectedStatus}
+          selectedSource={selectedSource}
+          onSelectSource={setSelectedSource}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
         />
 
-        {/* Feed / Cards Grid */}
+        {/* Feed with Responsive Masonry Grid */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 text-neutral-400 space-y-3">
-            <RotateCw className="w-8 h-8 animate-spin text-neutral-500" />
+          <div className="flex flex-col items-center justify-center py-20 text-zinc-400 space-y-3">
+            <RotateCw className="w-8 h-8 animate-spin text-zinc-500" />
             <p className="text-sm">Loading candidate insight cards...</p>
           </div>
         ) : filteredCards.length === 0 ? (
-          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-12 text-center max-w-lg mx-auto">
-            <Layers className="w-10 h-10 text-neutral-400 mx-auto mb-3" />
-            <h4 className="text-base font-semibold text-neutral-800 dark:text-neutral-200 mb-1">
+          <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-12 text-center max-w-lg mx-auto backdrop-blur-sm">
+            <Layers className="w-10 h-10 text-zinc-500 mx-auto mb-3" />
+            <h4 className="text-base font-semibold text-zinc-200 mb-1">
               No matching insights found
             </h4>
-            <p className="text-xs text-neutral-500 mb-4">
-              Try adjusting your verification tier, review status filter, or search keywords.
+            <p className="text-xs text-zinc-400 mb-4">
+              Try adjusting your verification tier, source, review status filter, or search keywords.
             </p>
             <Button
               variant="outline"
@@ -270,25 +289,26 @@ export default function HomePage() {
               onClick={() => {
                 setSelectedTier("all");
                 setSelectedStatus("all");
+                setSelectedSource("all");
                 setSearchQuery("");
               }}
-              className="text-xs"
+              className="text-xs cursor-pointer"
             >
               Reset Filters
             </Button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Masonry columns={{ 640: 1, 1024: 2 }} gap="gap-6">
             {filteredCards.map((card) => (
               <InsightCard key={card.id} card={card} onReview={handleReview} />
             ))}
-          </div>
+          </Masonry>
         )}
 
         {/* Footer */}
-        <footer className="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 text-center text-xs text-neutral-500">
+        <footer className="mt-16 pt-8 border-t border-zinc-800/80 text-center text-xs text-zinc-400">
           <p>
-            InsightTiles — Provenance-backed insight discovery for healthcare cost research.
+            InsightTiles. Provenance-backed insight discovery for healthcare cost research.
           </p>
         </footer>
       </div>

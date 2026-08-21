@@ -15,7 +15,6 @@ import {
   HelpCircle,
   Check,
   X,
-  MessageSquare,
   Sparkles,
 } from "lucide-react";
 
@@ -26,15 +25,12 @@ interface InsightCardProps {
 
 export function InsightCard({ card, onReview }: InsightCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const [showNotesInput, setShowNotesInput] = useState(false);
-  const [notes, setNotes] = useState(card.review?.notes || "");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleDecision = async (status: ReviewStatus) => {
     setIsSubmitting(true);
     try {
-      await onReview(card.id, status, notes.trim() || undefined);
-      setShowNotesInput(false);
+      await onReview(card.id, status);
     } finally {
       setIsSubmitting(false);
     }
@@ -80,10 +76,10 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
   const reviewStatus = card.review?.status || "pending";
 
   return (
-    <article className="flex flex-col justify-between bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+    <article className="group flex flex-col justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/40 hover:border-zinc-700/90 transition-all duration-200 backdrop-blur-sm shadow-sm hover:shadow-xl hover:shadow-black/30 overflow-hidden">
       {/* Top Header & Status Badges */}
-      <div className="p-6 pb-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div className="p-5 sm:p-6 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <div className="flex flex-wrap items-center gap-2">
             {getTierBadge()}
             {getConfidenceBadge()}
@@ -93,13 +89,13 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
           <div>
             {reviewStatus === "accepted" && (
               <Badge variant="accepted" className="flex items-center gap-1">
-                <Check className="w-3 h-3" />
+                <Check className="w-3.5 h-3.5 text-emerald-100 stroke-[2.5]" />
                 <span>Accepted</span>
               </Badge>
             )}
             {reviewStatus === "rejected" && (
               <Badge variant="rejected" className="flex items-center gap-1">
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5 text-rose-100 stroke-[2.5]" />
                 <span>Rejected</span>
               </Badge>
             )}
@@ -110,36 +106,36 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
         </div>
 
         {/* Title */}
-        <h3 className="font-serif text-lg sm:text-xl font-bold leading-snug tracking-tight text-neutral-900 dark:text-neutral-50 mb-3">
+        <h3 className="font-sans text-lg sm:text-xl font-semibold leading-snug tracking-tight text-zinc-100 group-hover:text-white mb-3 transition-colors">
           {card.title}
         </h3>
 
-        {/* Summary */}
-        <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300 mb-4">
+        {/* Summary Description with Justified Alignment */}
+        <p className="text-sm text-justify leading-relaxed text-zinc-300 mb-4">
           {card.summary}
         </p>
 
         {/* Suggested Visual cue if present */}
         {card.suggested_visual && (
-          <div className="flex items-start gap-2 bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/70 dark:border-neutral-700/60 rounded-lg p-2.5 text-xs text-neutral-700 dark:text-neutral-300 mb-4">
-            <BarChart3 className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5 bg-zinc-950/60 border border-zinc-800/80 rounded-xl p-3 text-xs text-zinc-300 mb-4">
+            <BarChart3 className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
             <div>
-              <span className="font-semibold text-neutral-900 dark:text-neutral-100">
+              <span className="font-semibold text-zinc-200">
                 Suggested Visual:{" "}
               </span>
-              <span>{card.suggested_visual}</span>
+              <span className="text-zinc-400">{card.suggested_visual}</span>
             </div>
           </div>
         )}
 
         {/* Open Questions Callout if present */}
         {card.open_questions && card.open_questions.length > 0 && (
-          <div className="bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-lg p-3 text-xs mb-4">
-            <div className="flex items-center gap-1.5 font-semibold text-amber-900 dark:text-amber-200 mb-1.5">
-              <HelpCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-              <span>Reviewer Open Questions ({card.open_questions.length})</span>
+          <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-3.5 text-xs mb-4">
+            <div className="flex items-center gap-1.5 font-semibold text-amber-300 mb-2">
+              <HelpCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Review Questions ({card.open_questions.length})</span>
             </div>
-            <ul className="space-y-1 pl-4 list-disc text-amber-800 dark:text-amber-300/90">
+            <ul className="space-y-1.5 pl-4 list-disc text-amber-200/80 text-justify">
               {card.open_questions.map((q, idx) => (
                 <li key={idx}>{q}</li>
               ))}
@@ -151,18 +147,18 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="w-full flex items-center justify-between py-2 text-xs font-medium text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 border-t border-neutral-100 dark:border-neutral-800 transition-colors"
+          className="w-full flex items-center justify-between py-2.5 text-xs font-medium text-zinc-400 hover:text-zinc-200 border-t border-zinc-800/70 transition-colors cursor-pointer"
         >
           <span className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-neutral-400" />
+            <Sparkles className="w-3.5 h-3.5 text-zinc-500" />
             <span>
-              {expanded ? "Hide" : "Show"} Evidence Claims ({card.claims.length})
+              {expanded ? "Hide" : "Inspect"} Evidence Claims ({card.claims.length})
             </span>
           </span>
           {expanded ? (
-            <ChevronUp className="w-4 h-4" />
+            <ChevronUp className="w-4 h-4 text-zinc-400" />
           ) : (
-            <ChevronDown className="w-4 h-4" />
+            <ChevronDown className="w-4 h-4 text-zinc-400" />
           )}
         </button>
 
@@ -172,21 +168,21 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
             {card.claims.map((claim, idx) => (
               <div
                 key={claim.claim_id || idx}
-                className={`p-3 rounded-lg border text-xs leading-normal transition-colors ${
+                className={`p-3.5 rounded-xl border text-xs leading-relaxed transition-colors ${
                   claim.verified
-                    ? "bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-200/70 dark:border-emerald-900/40"
-                    : "bg-rose-50/40 dark:bg-rose-950/15 border-rose-200/70 dark:border-rose-900/40"
+                    ? "bg-emerald-950/20 border-emerald-500/20 text-zinc-200"
+                    : "bg-rose-950/20 border-rose-500/20 text-zinc-200"
                 }`}
               >
-                <div className="flex items-start justify-between gap-2 mb-1.5">
+                <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-1.5">
                     {claim.verified ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                         <CheckCircle2 className="w-3 h-3" />
                         Verified
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-rose-500/20 text-rose-300 border border-rose-500/30">
                         <AlertTriangle className="w-3 h-3" />
                         Unverified
                       </span>
@@ -194,19 +190,19 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
                   </div>
 
                   {claim.source_locator && (
-                    <span className="text-[11px] text-neutral-500 font-mono">
+                    <span className="text-[11px] text-zinc-400 font-mono bg-zinc-900/80 px-2 py-0.5 rounded border border-zinc-800">
                       {claim.source_locator}
                     </span>
                   )}
                 </div>
 
-                <p className="font-medium text-neutral-800 dark:text-neutral-200 mb-1.5">
+                <p className="text-zinc-200 text-justify mb-2">
                   &ldquo;{claim.text}&rdquo;
                 </p>
 
                 {claim.verification_method && (
-                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic mb-1.5">
-                    Note: {claim.verification_method}
+                  <p className="text-[11px] text-zinc-400 italic mb-2">
+                    Verification Note: {claim.verification_method}
                   </p>
                 )}
 
@@ -215,7 +211,7 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
                     href={claim.source_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
                   >
                     <span>View primary source citation</span>
                     <ExternalLink className="w-3 h-3" />
@@ -228,64 +224,42 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
       </div>
 
       {/* Footer: Human Review Actions */}
-      <div className="bg-neutral-50 dark:bg-neutral-800/40 p-4 border-t border-neutral-200/80 dark:border-neutral-800 flex flex-col gap-3">
-        {showNotesInput && (
-          <div className="space-y-2">
-            <textarea
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Optional reviewer notes / feedback for this card..."
-              rows={2}
-              className="w-full p-2.5 text-xs bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-md focus:outline-none focus:ring-1 focus:ring-neutral-800"
-            />
-          </div>
-        )}
+      <div className="bg-zinc-950/60 p-4 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant={reviewStatus === "accepted" ? "accept" : "outline"}
+            disabled={isSubmitting}
+            onClick={() => handleDecision("accepted")}
+            className={`text-xs h-8 ${
+              reviewStatus !== "accepted"
+                ? "hover:border-emerald-500/50 hover:bg-emerald-950/30"
+                : ""
+            }`}
+          >
+            <Check className="w-3.5 h-3.5 mr-1 text-emerald-400 stroke-[2.5]" />
+            Accept
+          </Button>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Button
-              size="sm"
-              variant={reviewStatus === "accepted" ? "accept" : "outline"}
-              disabled={isSubmitting}
-              onClick={() => handleDecision("accepted")}
-              className="text-xs h-8"
-            >
-              <Check className="w-3.5 h-3.5 mr-1" />
-              Accept
-            </Button>
-
-            <Button
-              size="sm"
-              variant={reviewStatus === "rejected" ? "reject" : "outline"}
-              disabled={isSubmitting}
-              onClick={() => handleDecision("rejected")}
-              className="text-xs h-8"
-            >
-              <X className="w-3.5 h-3.5 mr-1" />
-              Reject
-            </Button>
-
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setShowNotesInput(!showNotesInput)}
-              className="text-xs h-8 text-neutral-500"
-            >
-              <MessageSquare className="w-3.5 h-3.5 mr-1" />
-              {showNotesInput ? "Hide note" : "Add note"}
-            </Button>
-          </div>
-
-          <div className="text-[11px] text-neutral-400 font-mono">
-            ID: {card.id}
-          </div>
+          <Button
+            size="sm"
+            variant={reviewStatus === "rejected" ? "reject" : "outline"}
+            disabled={isSubmitting}
+            onClick={() => handleDecision("rejected")}
+            className={`text-xs h-8 ${
+              reviewStatus !== "rejected"
+                ? "hover:border-rose-500/50 hover:bg-rose-950/30"
+                : ""
+            }`}
+          >
+            <X className="w-3.5 h-3.5 mr-1 text-rose-400 stroke-[2.5]" />
+            Reject
+          </Button>
         </div>
 
-        {card.review?.notes && !showNotesInput && (
-          <div className="text-xs text-neutral-600 dark:text-neutral-400 italic bg-white dark:bg-neutral-900 p-2 rounded border border-neutral-200 dark:border-neutral-800">
-            Reviewer note: &ldquo;{card.review.notes}&rdquo;
-          </div>
-        )}
+        <div className="text-[11px] text-zinc-500 font-mono">
+          ID: {card.id}
+        </div>
       </div>
     </article>
   );
