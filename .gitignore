@@ -5,3 +5,4 @@
 .agents/
 .models/
 .qdrant/
+.pytest_cache

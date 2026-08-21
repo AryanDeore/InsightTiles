@@ -1,0 +1,1475 @@
+[
+  {
+    "insight_id": "ins_bd2c77f7",
+    "title": "Those in better health and with more education are more likely to be working (Figure 2).",
+    "summary": "Health Status and Outcomes Among People of Color Compared to White People Percent of Adults Reporting Fair or Poor Health Status by Race and Ethnicity, 2024 Percent of noninstitutionalized adults age 65 and older in fair or poor health: 24.3% (2024) Percent of noninstitutionalized adults age 65 and older who had any difficulty with self care: 9.4% (2024)",
+    "claims": [
+      {
+        "claim_id": "clm_0f47aa841409",
+        "text": "Those in better health and with more education are more likely to be working (Figure 2).",
+        "evidence_ids": [
+          "cdac224c711360d9"
+        ],
+        "values": [
+          {
+            "value": 44.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 48.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 56.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 72.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 58.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_a0ee89bd8e4a",
+        "text": "Health Status and Outcomes Among People of Color Compared to White People",
+        "evidence_ids": [
+          "d8030a78b098da68"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_58496d034f70",
+        "text": "Percent of Adults Reporting Fair or Poor Health Status by Race and Ethnicity, 2024",
+        "evidence_ids": [
+          "3ef693788290f5c6"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_7b8bbe9af93b",
+        "text": "Percent of noninstitutionalized adults age 65 and older in fair or poor health: 24.3% (2024)",
+        "evidence_ids": [
+          "47aca8e36566027e"
+        ],
+        "values": [
+          {
+            "value": 24.3,
+            "unit": "percent",
+            "year": 2024
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_151bf7cd2fc9",
+        "text": "Percent of noninstitutionalized adults age 65 and older who had any difficulty with self care: 9.4% (2024)",
+        "evidence_ids": [
+          "25000db4a57cd988"
+        ],
+        "values": [
+          {
+            "value": 9.4,
+            "unit": "percent",
+            "year": 2024
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "cdc-faststats-older-adult-health#Older Adult Health -> Difficulty with self care",
+      "cdc-faststats-older-adult-health#Older Adult Health -> Health status",
+      "kff#Figure 12",
+      "kff#Figure 14",
+      "kff#Introduction"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_2d0aa400",
+    "title": "Promoting evidence-based, measurable interventions to improve prevention and chronic disease management.",
+    "summary": "Promoting consumer-facing, technology-driven solutions for the prevention and management of chronic diseases. prevention (e.g., obesity, cancer); and Diabetes Obesity Diabetes is the most common cause of renal failure.",
+    "claims": [
+      {
+        "claim_id": "clm_3e8a84acf706",
+        "text": "Promoting evidence-based, measurable interventions to improve prevention and chronic disease management.",
+        "evidence_ids": [
+          "b356b1d45dd1976a"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_d5efb32b041f",
+        "text": "Promoting consumer-facing, technology-driven solutions for the prevention and management of chronic diseases.",
+        "evidence_ids": [
+          "817b2acc87112161"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_27fe8812d309",
+        "text": "prevention (e.g., obesity, cancer); and",
+        "evidence_ids": [
+          "f36b569254f07d90"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_81831ba66c9a",
+        "text": "Diabetes",
+        "evidence_ids": [
+          "73f5b2394cedc384"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_ad6539c16e28",
+        "text": "Obesity",
+        "evidence_ids": [
+          "42947bdfd4a50697"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_9b7154b3cd16",
+        "text": "Diabetes is the most common cause of renal failure.",
+        "evidence_ids": [
+          "9f5c1e9e6578a229"
+        ],
+        "values": [],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§States will have discretion in how they distribute funds among hospitals, and other providers, and may be able to steer some dollars to nonrural areas, subject to CMS approval",
+      "medpac-databook-2026#Chart 11-4"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_77473516",
+    "title": "There are three types of SNPs, and enrollment in each is restricted to specific groups of beneficiaries, all of which comprise some of the highest-need beneficiaries in the Medicare population.",
+    "summary": "In recent years, CMS has made several changes to requirements for Medicare Advantage plans generally available to the public and D-SNPs, but not C-SNPs, which may affect insurer decisions about what types of plans to offer. A smaller share of SNPs than individual plans offer a Part B rebate (19% vs 32%). Costly beneficiaries tend to be those who have multiple chronic conditions, are using inpatient hospital services, are eligible for Medicare due to disability or end-stage renal disease (as opposed to age), are dually eligible for Medicare and Medicaid, and are in the last year of life. In recent years, rebates grew particularly rapidly for SNPs, a subset of HMOs and PPOs that offer benefit packages tailored to specific populations (beneficiaries who are dually eligible for Medicare and Medicaid, are institutionalized, or have certain chronic conditions). Special-needs plans (SNPs) offer benefit packages that are tailored to specific populations.",
+    "claims": [
+      {
+        "claim_id": "clm_8c236ceb7d6f",
+        "text": "There are three types of SNPs, and enrollment in each is restricted to specific groups of beneficiaries, all of which comprise some of the highest-need beneficiaries in the Medicare population.",
+        "evidence_ids": [
+          "557eb7f1f16100f3"
+        ],
+        "values": [
+          {
+            "value": 82.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 16.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 2.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_ce89aee71236",
+        "text": "In recent years, CMS has made several changes to requirements for Medicare Advantage plans generally available to the public and D-SNPs, but not C-SNPs, which may affect insurer decisions about what types of plans to offer.",
+        "evidence_ids": [
+          "da484b717f57678f"
+        ],
+        "values": [
+          {
+            "value": 80.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 70.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 60.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_a07e08703423",
+        "text": "A smaller share of SNPs than individual plans offer a Part B rebate (19% vs 32%).",
+        "evidence_ids": [
+          "ecc6caef1271f6d7"
+        ],
+        "values": [
+          {
+            "value": 19.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 32.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 19.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 28.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 51.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 39.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 10.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f34048264b22",
+        "text": "Costly beneficiaries tend to be those who have multiple chronic conditions, are using inpatient hospital services, are eligible for Medicare due to disability or end-stage renal disease (as opposed to age), are dually eligible for Medicare and Medicaid, and are in the last year of life.",
+        "evidence_ids": [
+          "a4b519d1a44506cb"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_41862e341d01",
+        "text": "In recent years, rebates grew particularly rapidly for SNPs, a subset of HMOs and PPOs that offer benefit packages tailored to specific populations (beneficiaries who are dually eligible for Medicare and Medicaid, are institutionalized, or have certain chronic conditions).",
+        "evidence_ids": [
+          "41b4efeea5e72884"
+        ],
+        "values": [
+          {
+            "value": 274.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 170.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_3e26def2542d",
+        "text": "Special-needs plans (SNPs) offer benefit packages that are tailored to specific populations.",
+        "evidence_ids": [
+          "2398b6453e03a8e3"
+        ],
+        "values": [],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§Enrollment growth in SNPs from 2024-2025 was driven by an increase in enrollment in C-SNPs, plans for people with chronic conditions.",
+      "kff#§Extra Benefits",
+      "medpac-databook-2026#Chart 1-10",
+      "medpac-databook-2026#Chart 9-12",
+      "medpac-databook-2026#Chart 9-8"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_a4fde488",
+    "title": "Chronic condition special needs plans enroll individuals who have specific severe or chronic disabling conditions.",
+    "summary": "C-SNPs. More than three-quarters of SNP enrollment (78%) is in plans designed for people who are dually eligible for Medicare and Medicaid (D-SNPs), with plans for people with certain chronic conditions (C-SNPs) continuing to see a surge in enrollees in 2026 as in 2025. C-SNPs. Enrollment in chronic condition SNPs (C–SNPs) has grown at varying rates as plan requirements have changed, but it has generally risen annually since 2015. SNPs for individuals who are dually eligible for Medicare and Medicaid (D–SNPs) continue to have the greatest enrollment, though their share of SNP enrollees declined again as more enrollees chose a plan specifically designated for individuals with certain chronic conditions (C–SNPs).",
+    "claims": [
+      {
+        "claim_id": "clm_48a27b03774b",
+        "text": "Chronic condition special needs plans enroll individuals who have specific severe or chronic disabling conditions.",
+        "evidence_ids": [
+          "89307651ed35789a"
+        ],
+        "values": [
+          {
+            "value": 97.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_1806c8d764eb",
+        "text": "C-SNPs.",
+        "evidence_ids": [
+          "d86a4017b9ed3c35"
+        ],
+        "values": [
+          {
+            "value": 75.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 1.2,
+            "unit": "million",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_9c3ea16e61f5",
+        "text": "More than three-quarters of SNP enrollment (78%) is in plans designed for people who are dually eligible for Medicare and Medicaid (D-SNPs), with plans for people with certain chronic conditions (C-SNPs) continuing to see a surge in enrollees in 2026 as in 2025.",
+        "evidence_ids": [
+          "ef4cdc0dde0b0ec3"
+        ],
+        "values": [
+          {
+            "value": 78.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 45.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 20.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_c5b06dd8436f",
+        "text": "C-SNPs.",
+        "evidence_ids": [
+          "f49be0d5ad3baf31"
+        ],
+        "values": [
+          {
+            "value": 20.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 16.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 45.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 97.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 1.7,
+            "unit": "million",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_6e93edcbe77b",
+        "text": "Enrollment in chronic condition SNPs (C–SNPs) has grown at varying rates as plan requirements have changed, but it has generally risen annually since 2015.",
+        "evidence_ids": [
+          "06ac977f89693e1c"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_8dd4684a43e4",
+        "text": "SNPs for individuals who are dually eligible for Medicare and Medicaid (D–SNPs) continue to have the greatest enrollment, though their share of SNP enrollees declined again as more enrollees chose a plan specifically designated for individuals with certain chronic conditions (C–SNPs).",
+        "evidence_ids": [
+          "5addd597b5f4c71c"
+        ],
+        "values": [],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#§For dual-eligible individuals, D-SNPs offer more integration with Medicaid than C-SNPs.",
+      "kff#§Highlights for 2026:",
+      "kff#§Plan Offerings in 2026",
+      "kff#§Special needs plans (SNPs) comprise a growing share of Medicare Advantage enrollment.",
+      "medpac-databook-2026#Chart 10-15",
+      "medpac-databook-2026#Chart 9-12"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_ab12b176",
+    "title": "The prevalence of chronic disease varies across racial and ethnic groups and by type of disease.",
+    "summary": "Obesity rates vary across race and ethnicity groups. Obesity Rate Among Adults by Race and Ethnicity, 2024 Percent of noninstitutionalized adults with obesity (August 2021-August 2023) Percent of noninstitutionalized persons with hypertension (measured high blood pressure or taking high blood pressure medication) (August 2021-August 2023) Percent of noninstitutionalized adults age 65 and older with diagnosed arthritis: 47.8% (2024)",
+    "claims": [
+      {
+        "claim_id": "clm_1bed615e8abc",
+        "text": "The prevalence of chronic disease varies across racial and ethnic groups and by type of disease.",
+        "evidence_ids": [
+          "b69b0dbd2ffc20c6"
+        ],
+        "values": [
+          {
+            "value": 17.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 16.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 13.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 12.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 6.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 5.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 4.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 2.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 8.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 23.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 18.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 16.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 13.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 10.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 15.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 11.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 9.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 7.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f1b55a50411b",
+        "text": "Obesity rates vary across race and ethnicity groups.",
+        "evidence_ids": [
+          "c28222de6049d06f"
+        ],
+        "values": [
+          {
+            "value": 42.0,
+            "unit": "percent",
+            "year": 2024
+          },
+          {
+            "value": 41.0,
+            "unit": "percent",
+            "year": 2024
+          },
+          {
+            "value": 36.0,
+            "unit": "percent",
+            "year": 2024
+          },
+          {
+            "value": 32.0,
+            "unit": "percent",
+            "year": 2024
+          },
+          {
+            "value": 13.0,
+            "unit": "percent",
+            "year": 2024
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_a6edcc9826f8",
+        "text": "Obesity Rate Among Adults by Race and Ethnicity, 2024",
+        "evidence_ids": [
+          "095012ead33044d3"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_553a3773a657",
+        "text": "Percent of noninstitutionalized adults with obesity (August 2021-August 2023)",
+        "evidence_ids": [
+          "cdc25e052928e8c1"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f0500c0c1a8c",
+        "text": "Percent of noninstitutionalized persons with hypertension (measured high blood pressure or taking high blood pressure medication) (August 2021-August 2023)",
+        "evidence_ids": [
+          "213aec891cafaafa"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_4528ff19097a",
+        "text": "Percent of noninstitutionalized adults age 65 and older with diagnosed arthritis: 47.8% (2024)",
+        "evidence_ids": [
+          "893c90cfa5e925ff"
+        ],
+        "values": [
+          {
+            "value": 47.8,
+            "unit": "percent",
+            "year": 2024
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "cdc-faststats-older-adult-health#Older Adult Health -> Arthritis",
+      "cdc-faststats-older-adult-health#Older Adult Health -> Hypertension",
+      "cdc-faststats-older-adult-health#Older Adult Health -> Obesity",
+      "kff#Figure 25",
+      "kff#Introduction"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_8ddec3b0",
+    "title": "Reporting from KHN continues to show that vaccination is lagging for Black Americans and highlights the lack of data about who is being vaccinated.",
+    "summary": "Data for existing vaccinations show people of color are less likely to be vaccinated compared to their White counterparts. Historic and ongoing racism and discrimination also create barriers to vaccination among people of color. Receipt of Flu and Childhood Vaccinations by Race and Ethnicity Percent of adults age 65 and older who received an influenza vaccination during the past 12 months: 67.1% (2024) Percent of adults age 65 and older who ever received a pneumonia (pneumococcal) vaccination: 64.7% (2024)",
+    "claims": [
+      {
+        "claim_id": "clm_ea4dae0e5d77",
+        "text": "Reporting from KHN continues to show that vaccination is lagging for Black Americans and highlights the lack of data about who is being vaccinated.",
+        "evidence_ids": [
+          "1fd459d14f4b6a49"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f8566b00404c",
+        "text": "Data for existing vaccinations show people of color are less likely to be vaccinated compared to their White counterparts.",
+        "evidence_ids": [
+          "5529137c88cb11a6"
+        ],
+        "values": [
+          {
+            "value": 70.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_88b8c1bceed2",
+        "text": "Historic and ongoing racism and discrimination also create barriers to vaccination among people of color.",
+        "evidence_ids": [
+          "fb430a4402f403cb"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_37351e9709f5",
+        "text": "Receipt of Flu and Childhood Vaccinations by Race and Ethnicity",
+        "evidence_ids": [
+          "676db0a37a5869a9"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_ea33af724561",
+        "text": "Percent of adults age 65 and older who received an influenza vaccination during the past 12 months: 67.1% (2024)",
+        "evidence_ids": [
+          "5cbfbc2d1c318219"
+        ],
+        "values": [
+          {
+            "value": 67.1,
+            "unit": "percent",
+            "year": 2024
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_0958e1f10632",
+        "text": "Percent of adults age 65 and older who ever received a pneumonia (pneumococcal) vaccination: 64.7% (2024)",
+        "evidence_ids": [
+          "6ce89bc7b2fbc79f"
+        ],
+        "values": [
+          {
+            "value": 64.7,
+            "unit": "percent",
+            "year": 2024
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "cdc-faststats-older-adult-health#Older Adult Health -> Vaccination",
+      "kff#Figure 11",
+      "kff#Introduction",
+      "kff#§Barriers to Vaccination"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_f99fdf05",
+    "title": "The 2024 improper payment rate was the lowest rate since the COVID-19 pandemic began due, in part, to flexibilities granted during the public health emergency (e.g., suspended eligibility renewal determinations and reduced requirements for provider enrollment and revalidations) and to improved state compliance with program rules.",
+    "summary": "COVID-19 Public Health Emergency (PHE): Beginning in 2021, the overall improper payment rate decreased sharply. Between 2019 and 2025, the number of people experiencing homelessness rose by 31%. After dropping in 2020 amid the initial phase of the COVID-19 pandemic, prior authorization requests increased steadily between 2021 and 2024 (Figure 1). Before the coronavirus public health emergency (PHE), SNFs were the most common PAC destination after discharge from an acute care hospital, with 18.7 percent of hospital discharges in 2019. From January 2020 through May 2023, the application of site-neutral payment rates was waived due to the coronavirus public health emergency (PHE).",
+    "claims": [
+      {
+        "claim_id": "clm_d484e8abd2bd",
+        "text": "The 2024 improper payment rate was the lowest rate since the COVID-19 pandemic began due, in part, to flexibilities granted during the public health emergency (e.g., suspended eligibility renewal determinations and reduced requirements for provider enrollment and revalidations) and to improved state compliance with program rules.",
+        "evidence_ids": [
+          "b317bff893d42cd0"
+        ],
+        "values": [
+          {
+            "value": 21.7,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_27056ad064ae",
+        "text": "COVID-19 Public Health Emergency (PHE): Beginning in 2021, the overall improper payment rate decreased sharply.",
+        "evidence_ids": [
+          "feda6dddb8f89847"
+        ],
+        "values": [
+          {
+            "value": 5.1,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 21.7,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_54adced613af",
+        "text": "Between 2019 and 2025, the number of people experiencing homelessness rose by 31%.",
+        "evidence_ids": [
+          "cb659041715593de"
+        ],
+        "values": [
+          {
+            "value": 31.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 3.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 60.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_03edcc882c5c",
+        "text": "After dropping in 2020 amid the initial phase of the COVID-19 pandemic, prior authorization requests increased steadily between 2021 and 2024 (Figure 1).",
+        "evidence_ids": [
+          "f71f5bd5a7deffb3"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_0310dbb9fc1c",
+        "text": "Before the coronavirus public health emergency (PHE), SNFs were the most common PAC destination after discharge from an acute care hospital, with 18.7 percent of hospital discharges in 2019.",
+        "evidence_ids": [
+          "04e6e365d64bbd51"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_675e3a0d2ae5",
+        "text": "From January 2020 through May 2023, the application of site-neutral payment rates was waived due to the coronavirus public health emergency (PHE).",
+        "evidence_ids": [
+          "8a54b86c203d0f6d"
+        ],
+        "values": [],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§1. From 2019 to 2025, the number of people experiencing homelessness on a single night increased by over 30% to nearly 746,000 people, with nearly four in ten (36%) staying in unsheltered locations.",
+      "kff#§3. Improper payments are not a measure of fraud.",
+      "kff#§Key Takeaways",
+      "medpac-databook-2026#Chart 8-17",
+      "medpac-databook-2026#Chart 8-3"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_4053be4f",
+    "title": "Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2023",
+    "summary": "Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2024 Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2025 Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2022 In this chart, enrollees’ premium contributions are included in the spending category of their insurance type.",
+    "claims": [
+      {
+        "claim_id": "clm_8657125ce5e2",
+        "text": "Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2023",
+        "evidence_ids": [
+          "8931af882d046761"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_76c7ddc79c93",
+        "text": "Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2024",
+        "evidence_ids": [
+          "f0a692f03ab3dd42"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_9a33897f830b",
+        "text": "Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2025",
+        "evidence_ids": [
+          "d8d1714080dec0a0"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_64b42c70b621",
+        "text": "Figure 6.17: Average Annual Premium Contributions Paid by Covered Workers for Single and Family Coverage, by Firm Characteristics, 2022",
+        "evidence_ids": [
+          "4b7d7c8094ea2d10"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_017d163cec1b",
+        "text": "In this chart, enrollees’ premium contributions are included in the spending category of their insurance type.",
+        "evidence_ids": [
+          "bc8fd24a20dd5d79"
+        ],
+        "values": [],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§Contact Us",
+      "medpac-databook-2026#Chart 1-1"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_02c215c1",
+    "title": "Because the monthly amount that Part D enrollees pay for individual Part D plans is different from the base beneficiary premium, enrollees may see their premium increase by more or less than 6%, or even decrease, if they stay in the same plan for 2026.",
+    "summary": "Part D enrollees faced wide PDP premium changes and variation across plans for 2026, as in previous years, triggering shifts in PDP enrollment. The voluntary PDP Premium Stabilization Demonstration, established in 2024 under the federal government’s Section 402 demonstration authority and intended to run for three years, provides additional premium subsidies to sponsors of PDPs to prevent substantial premium increases associated with the Part D benefit redesign. The temporary Part D premium stabilization demonstration for stand-alone PDPs established by the Biden administration in 2024 and renewed for a second year by the Trump administration in 2025 continues to work as intended to help stabilize PDP premiums, with the average monthly PDP premium decreasing 7% between 2025 and 2026, from $39 to $36. Somewhat more unexpected than the reduction in plan availability for 2026 are the year-over-year premium changes for PDPs. CMS implemented the Part D Premium Stabilization Demonstration in 2025 in response to large increases and variation in PDP bids.",
+    "claims": [
+      {
+        "claim_id": "clm_1c346edb8828",
+        "text": "Because the monthly amount that Part D enrollees pay for individual Part D plans is different from the base beneficiary premium, enrollees may see their premium increase by more or less than 6%, or even decrease, if they stay in the same plan for 2026.",
+        "evidence_ids": [
+          "ff9b7a253a05289b"
+        ],
+        "values": [
+          {
+            "value": 6.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 15.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 35.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 15.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 10.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 50.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f4c7c010f577",
+        "text": "Part D enrollees faced wide PDP premium changes and variation across plans for 2026, as in previous years, triggering shifts in PDP enrollment.",
+        "evidence_ids": [
+          "e0842d419e738a01"
+        ],
+        "values": [
+          {
+            "value": 10.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 50.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 39.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 36.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_1602e2b4ce92",
+        "text": "The voluntary PDP Premium Stabilization Demonstration, established in 2024 under the federal government’s Section 402 demonstration authority and intended to run for three years, provides additional premium subsidies to sponsors of PDPs to prevent substantial premium increases associated with the Part D benefit redesign.",
+        "evidence_ids": [
+          "830c657951239738"
+        ],
+        "values": [
+          {
+            "value": 190.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 16.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 3.6,
+            "unit": "usd_billion",
+            "year": null
+          },
+          {
+            "value": 3.6,
+            "unit": "billion",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_a6438d4d0af3",
+        "text": "The temporary Part D premium stabilization demonstration for stand-alone PDPs established by the Biden administration in 2024 and renewed for a second year by the Trump administration in 2025 continues to work as intended to help stabilize PDP premiums, with the average monthly PDP premium decreasing 7% between 2025 and 2026, from $39 to $36.",
+        "evidence_ids": [
+          "d7f84e0279541995"
+        ],
+        "values": [
+          {
+            "value": 7.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 39.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 36.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 50.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_e70ce2188b98",
+        "text": "Somewhat more unexpected than the reduction in plan availability for 2026 are the year-over-year premium changes for PDPs.",
+        "evidence_ids": [
+          "5030517fa2dabc37"
+        ],
+        "values": [
+          {
+            "value": 10.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 15.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 50.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 35.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_bf580511d982",
+        "text": "CMS implemented the Part D Premium Stabilization Demonstration in 2025 in response to large increases and variation in PDP bids.",
+        "evidence_ids": [
+          "64cddd8f7760104e"
+        ],
+        "values": [
+          {
+            "value": 15.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 35.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 10.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 50.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 49.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 36.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§Growth in Non-Group MA-PDs Continues To Outpace Growth in Non-Group PDPs",
+      "kff#§PDP Sponsors Are Receiving Additional Temporary Premium Subsidies Through the PDP Premium Stabilization Demonstration",
+      "kff#§Part D Plan Premiums and Benefits in 2026",
+      "medpac-databook-2026#Chart 10-17"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_082d93fc",
+    "title": "Even as the COVID-19 vaccine roll-out is accelerating across the country, the public health and economic effects of the pandemic continue to put pressure on Medicaid spending and enrollment.",
+    "summary": "The contribution of hospital care to overall spending growth was larger than that of other major spending categories. The coronavirus pandemic has generated both a public health crisis and an economic crisis, with major implications for Medicaid, a countercyclical program. In March 2020, the COVID-19 pandemic generated both a public health crisis and an economic crisis, with major implications for Medicaid – a countercyclical program – and its beneficiaries. In 2020, two factors caused total health care spending as a share of GDP to sharply increase (reaching 19.7 percent of the country’s GDP, or $4.2 trillion). In 2024, Medicare and beneficiaries spent $2.7 billion on four Part B–covered preventive vaccines (COVID-19, influenza, pneumococcal, and hepatitis B) furnished by physicians, hospital outpatient departments, and pharmacy suppliers.",
+    "claims": [
+      {
+        "claim_id": "clm_2de776ba2cca",
+        "text": "Even as the COVID-19 vaccine roll-out is accelerating across the country, the public health and economic effects of the pandemic continue to put pressure on Medicaid spending and enrollment.",
+        "evidence_ids": [
+          "b0d6740213e92a14"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_e9ecf5c9550f",
+        "text": "The contribution of hospital care to overall spending growth was larger than that of other major spending categories.",
+        "evidence_ids": [
+          "40a063ab96d84021"
+        ],
+        "values": [
+          {
+            "value": 22.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 11.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 7.0,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 13.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_141d03e658cb",
+        "text": "The coronavirus pandemic has generated both a public health crisis and an economic crisis, with major implications for Medicaid, a countercyclical program.",
+        "evidence_ids": [
+          "df63bd1eccf10183"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f9eca1952339",
+        "text": "In March 2020, the COVID-19 pandemic generated both a public health crisis and an economic crisis, with major implications for Medicaid – a countercyclical program – and its beneficiaries.",
+        "evidence_ids": [
+          "6c6ca484b26f29e6"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_8851f4a6ddef",
+        "text": "In 2020, two factors caused total health care spending as a share of GDP to sharply increase (reaching 19.7 percent of the country’s GDP, or $4.2 trillion).",
+        "evidence_ids": [
+          "cfe5f69235deec82"
+        ],
+        "values": [
+          {
+            "value": 4.2,
+            "unit": "usd_trillion",
+            "year": 2020
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_2556b91327a3",
+        "text": "In 2024, Medicare and beneficiaries spent $2.7 billion on four Part B–covered preventive vaccines (COVID-19, influenza, pneumococcal, and hepatitis B) furnished by physicians, hospital outpatient departments, and pharmacy suppliers.",
+        "evidence_ids": [
+          "cb4dabed00ca77a5"
+        ],
+        "values": [
+          {
+            "value": 2.7,
+            "unit": "usd_billion",
+            "year": null
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§Hospital Spending Accounted for 40% of the Growth in National Health Spending Between 2022 and 2024, A Far Larger Share Than Any Other Health Spending Category",
+      "kff#§Summary",
+      "medpac-databook-2026#Chart 1-3",
+      "medpac-databook-2026#Chart 10-2"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_53690368",
+    "title": "US National Health Spending Growth by Type of Spending, 2022-2024",
+    "summary": "US National Health Spending Growth by Type of Spending, 2005-2024 This chart collection explores National Health Expenditure (NHE) data from the Centers for Medicare and Medicaid Services (CMS), including the latest data from 2024. Medicaid Enrollment and Spending Growth Amid the Unwinding of the Continuous Enrollment Provision: FY 2023 & 2024 Median Medicaid Enrollment and Spending Growth in FY 2022 and Projected FY 2023 The flattening of growth between 2023 and 2024 reflects divergent spending trends between LIS and non-LIS enrollees.",
+    "claims": [
+      {
+        "claim_id": "clm_a3fc6f6bed49",
+        "text": "US National Health Spending Growth by Type of Spending, 2022-2024",
+        "evidence_ids": [
+          "4846e1e3832bca56"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_500f1ffd01b1",
+        "text": "US National Health Spending Growth by Type of Spending, 2005-2024",
+        "evidence_ids": [
+          "15fa22f8fd61ac94"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_bae897c008f0",
+        "text": "This chart collection explores National Health Expenditure (NHE) data from the Centers for Medicare and Medicaid Services (CMS), including the latest data from 2024.",
+        "evidence_ids": [
+          "531940d43658ad2c"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_ae2fd4d8d1ee",
+        "text": "Medicaid Enrollment and Spending Growth Amid the Unwinding of the Continuous Enrollment Provision: FY 2023 & 2024",
+        "evidence_ids": [
+          "e782a1deee66b62d"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_06f282610cb8",
+        "text": "Median Medicaid Enrollment and Spending Growth in FY 2022 and Projected FY 2023",
+        "evidence_ids": [
+          "a73c56770aea6917"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_d8d2ecfeb053",
+        "text": "The flattening of growth between 2023 and 2024 reflects divergent spending trends between LIS and non-LIS enrollees.",
+        "evidence_ids": [
+          "8a28b1370c1881d1"
+        ],
+        "values": [
+          {
+            "value": 765.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 723.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 337.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#chart:7jhAq",
+      "kff#chart:l9Q3i",
+      "kff#chart:lK4uN",
+      "medpac-databook-2026#Chart 10-22"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  },
+  {
+    "insight_id": "ins_99a69536",
+    "title": "On June 9, 2026, the Medicare Trustees issued the annual report on the financial status of the Medicare program for 2026.",
+    "summary": "The Medicare Trustees currently project that Medicare Part D spending will nearly double from 2025 ($181 billion) to 2035 ($346 billion), representing an average annual growth rate of 6.7% compared to the 4.8% that was projected for a similar period last year (Figure 3). Between 2020 and 2030, Medicare’s actuaries project a higher per capita growth rate for each part of Medicare, compared to growth between 2010 and 2020: 4.5% for Part A (up from 0.5%), 7.2% for Part B (up from 3.2%), and 3.7% for Part D (up from 2.0%). Between 2015 and 2024, gross spending on drugs covered under the Part D program grew by an annual average rate of 8.6 percent on a nominal basis. The average price per 30-day prescription covered under Part D rose from $66 in 2015 to $92 in 2024. The average annual growth rate in overall spending per beneficiary reflects two distinct patterns of price and spending growth—one for high-cost beneficiaries and another for lower-cost beneficiaries.",
+    "claims": [
+      {
+        "claim_id": "clm_2b1b886e354a",
+        "text": "On June 9, 2026, the Medicare Trustees issued the annual report on the financial status of the Medicare program for 2026.",
+        "evidence_ids": [
+          "2c95f1f74f8327be"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_e76ad48ceb6d",
+        "text": "The Medicare Trustees currently project that Medicare Part D spending will nearly double from 2025 ($181 billion) to 2035 ($346 billion), representing an average annual growth rate of 6.7% compared to the 4.8% that was projected for a similar period last year (Figure 3).",
+        "evidence_ids": [
+          "a0d44bed7c3ab831"
+        ],
+        "values": [
+          {
+            "value": 6.7,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 4.8,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 181.0,
+            "unit": "usd_billion",
+            "year": null
+          },
+          {
+            "value": 346.0,
+            "unit": "usd_billion",
+            "year": null
+          },
+          {
+            "value": 181.0,
+            "unit": "billion",
+            "year": null
+          },
+          {
+            "value": 346.0,
+            "unit": "billion",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_f131d80c84c4",
+        "text": "Between 2020 and 2030, Medicare’s actuaries project a higher per capita growth rate for each part of Medicare, compared to growth between 2010 and 2020: 4.5% for Part A (up from 0.5%), 7.2% for Part B (up from 3.2%), and 3.7% for Part D (up from 2.0%).",
+        "evidence_ids": [
+          "e6397e267cc0db04"
+        ],
+        "values": [
+          {
+            "value": 4.5,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 0.5,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 7.2,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 3.2,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 3.7,
+            "unit": "percent",
+            "year": null
+          },
+          {
+            "value": 2.0,
+            "unit": "percent",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_2eaada1a09aa",
+        "text": "Between 2015 and 2024, gross spending on drugs covered under the Part D program grew by an annual average rate of 8.6 percent on a nominal basis.",
+        "evidence_ids": [
+          "af9947b8305e2687"
+        ],
+        "values": [],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_bd1020932974",
+        "text": "The average price per 30-day prescription covered under Part D rose from $66 in 2015 to $92 in 2024.",
+        "evidence_ids": [
+          "b5d9326f3b3326b2"
+        ],
+        "values": [
+          {
+            "value": 66.0,
+            "unit": "usd",
+            "year": null
+          },
+          {
+            "value": 92.0,
+            "unit": "usd",
+            "year": null
+          }
+        ],
+        "verified": true
+      },
+      {
+        "claim_id": "clm_c6cd42ff5557",
+        "text": "The average annual growth rate in overall spending per beneficiary reflects two distinct patterns of price and spending growth—one for high-cost beneficiaries and another for lower-cost beneficiaries.",
+        "evidence_ids": [
+          "8d3b36956a06540e"
+        ],
+        "values": [],
+        "verified": true
+      }
+    ],
+    "sources": [
+      "kff#Introduction",
+      "kff#§Historical and Projected Medicare Spending",
+      "kff#§Spending on the Medicare Part D Prescription Drug Benefit is Projected to be Significantly Higher Over the Coming Decade Compared to Last Year’s Projections",
+      "medpac-databook-2026#Chart 10-20"
+    ],
+    "suggested_visual": null,
+    "confidence": "high",
+    "open_questions": [],
+    "generated_at": "2026-08-21T20:43:17.870895+00:00",
+    "verification_state": "all_verified"
+  }
+]
