@@ -12,7 +12,7 @@ The system does not decide what is true. It proposes and a person disposes. A ru
 
 A card exists in two views. The queue view shows the image, title, summary and buttons. The detail view shows everything the card rests on.
 
-```jsonc
+```json
 {
   "insight_id": "ins_0142",
   "title":   "Medicare's share of GDP is projected to grow faster than its share of national health spending",
@@ -115,7 +115,6 @@ Three stores, three jobs.
 
 `insighttile.db` (SQLite) holds the query layer and all mutable state: insights, claims, claim-to-evidence links, and review decisions. Evidence can be rebuilt by re-running an adapter. A human's review decisions cannot, so they live somewhere durable.
 
-Retrieval runs over a numpy array of embeddings rebuilt from the JSONL on startup. The corpus is roughly 2,000 records, about 12 MB of vectors, so brute-force cosine similarity answers in milliseconds. We are not installing a vector database for 2,000 rows.
 
 ## Build order
 
@@ -127,7 +126,3 @@ Retrieval runs over a numpy array of embeddings rebuilt from the JSONL on startu
 6. Review UI.
 
 Step 1 is the milestone that matters. If the record shape is wrong we want to find out across 20 records, not 2,000.
-
-## Status
-
-Sources verified as of 2026-08-18. Nothing built yet.

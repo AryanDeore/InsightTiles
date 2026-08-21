@@ -1,4 +1,7 @@
 .env
 .DS_Store
 .venv
-.pi/todos
+.pi
+.agents/
+.models/
+.qdrant/
