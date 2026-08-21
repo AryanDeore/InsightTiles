@@ -61,10 +61,10 @@ Before calling the judge, the verifier runs a deterministic number-presence chec
 
 ## 7. Frontend Sorting
 
-- [ ] 7.1 Implement the card sort: all_verified first, mixed second, none_verified third, then confidence (high → medium → low) within tier, and verify the sort produces the expected ordering on a mixed-state test set
-- [ ] 7.2 Add a stable secondary key for ties within a tier and verify the ordering is deterministic across runs
+- [x] 7.1 Implement the card sort: all_verified first, mixed second, none_verified third, then confidence (high → medium → low) within tier, and verify the sort produces the expected ordering on a mixed-state test set
+- [x] 7.2 Add a stable secondary key for ties within a tier and verify the ordering is deterministic across runs
 
 ## 8. End-to-End Validation
 
-- [ ] 8.1 Run the full pipeline against the real evidence store (KFF + MedPAC + CDC) and verify it produces a candidate set with cards spanning all three verification states
-- [ ] 8.2 Spot-check 5 generated cards by hand to confirm the title/summary facts are supported by claims and claims point at real evidence records, and verify the spot-check finds zero fabricated citations
+- [x] 8.1 Run the full pipeline against the real evidence store (KFF + MedPAC + CDC) and verify it produces a candidate set with cards spanning all three verification states
+- [x] 8.2 Spot-check 5 generated cards by hand to confirm the title/summary facts are supported by claims and claims point at real evidence records, and verify the spot-check finds zero fabricated citations
