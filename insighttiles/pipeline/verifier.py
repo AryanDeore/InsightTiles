@@ -56,9 +56,14 @@ def _deterministic_prefilter(
     claim: Claim,
     evidence_records: list[dict[str, Any]],
 ) -> JudgeResult | None:
-    """Fast deterministic check before calling the LLM judge.
+    """Safe fast path before calling the LLM judge.
 
-    Returns JudgeResult if conclusive, or None if LLM judgment is needed.
+    Only short-circuits on 100% conclusive cases:
+      1. Missing or empty cited evidence -> unverified
+      2. Exact normalized verbatim substring match -> verified
+
+    All other cases (rephrasing, partial matches, numbers in prose, trends)
+    are delegated to the LLM judge for semantic evaluation.
     """
     if not evidence_records:
         return JudgeResult(
@@ -67,7 +72,7 @@ def _deterministic_prefilter(
             open_question=f"What evidence supports the claim: '{claim.text}'?",
         )
 
-    # Concatenate all exact_text from cited evidence
+    # Concatenate exact_text across all cited evidence records
     concat_evidence = " ".join(
         str(r.get("exact_text", "") or "") for r in evidence_records
     ).strip()
@@ -79,20 +84,7 @@ def _deterministic_prefilter(
             open_question=f"Where is the source text for: '{claim.text}'?",
         )
 
-    claim_numbers = _extract_numbers(claim.text)
-    evidence_numbers = _extract_numbers(concat_evidence)
-
-    # If claim text mentions numbers completely absent from cited evidence,
-    # it is unverified.
-    if claim_numbers and not claim_numbers.issubset(evidence_numbers):
-        missing_nums = claim_numbers - evidence_numbers
-        return JudgeResult(
-            verdict="unverified",
-            reasoning=f"Claim numbers {sorted(missing_nums)} do not appear in cited evidence.",
-            open_question=f"Confirm whether the figures {sorted(missing_nums)} appear in another source.",
-        )
-
-    # If claim text is an exact substring or near-verbatim match in evidence:
+    # Exact verbatim match (normalized whitespace and punctuation)
     norm_claim = re.sub(r"\s+", " ", claim.text.strip().lower()).rstrip(".!?")
     norm_evidence = re.sub(r"\s+", " ", concat_evidence.lower())
 
@@ -103,7 +95,7 @@ def _deterministic_prefilter(
             open_question=None,
         )
 
-    # Inconclusive - let the LLM judge decide (e.g. rephrased, trend, or synthesis)
+    # Inconclusive - delegate to LLM judge for reasoning and semantic verification
     return None
 
 

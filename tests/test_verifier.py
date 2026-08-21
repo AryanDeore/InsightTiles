@@ -71,20 +71,18 @@ class TestDeterministicPreFilter(unittest.TestCase):
         self.assertEqual(res.verdict, "unverified")
         self.assertIsNotNone(res.open_question)
 
-    def test_mismatched_number_unverified(self) -> None:
+    def test_rephrased_or_different_numbers_delegates_to_judge(self) -> None:
         claim = _make_claim(
             "c1",
             "Spending reached 25 percent in 2024.",
             evidence_ids=["e1"],
-            values=[ClaimValue(value=25.0, unit="percent", year=2024)],
         )
         records = [
             {"evidence_id": "e1", "exact_text": "Spending reached 19.7 percent in 2024."}
         ]
+        # Pre-filter should be None (inconclusive) so LLM judge gets to evaluate
         res = _deterministic_prefilter(claim, records)
-        self.assertIsNotNone(res)
-        self.assertEqual(res.verdict, "unverified")
-        self.assertIn("25", res.reasoning)
+        self.assertIsNone(res)
 
 
 class TestVerificationStateDerivation(unittest.TestCase):
