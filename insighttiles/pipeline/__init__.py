@@ -13,14 +13,20 @@ from insighttiles.pipeline import (
     card,
     claim_extractor,
     clusterer,
+    orchestrator,
+    prompts,
     title_summary_writer,
     verifier,
 )
+from insighttiles.pipeline.orchestrator import run_pipeline
 
 __all__ = [
     "card",
     "claim_extractor",
     "clusterer",
+    "orchestrator",
+    "prompts",
+    "run_pipeline",
     "title_summary_writer",
     "verifier",
 ]

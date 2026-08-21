@@ -55,9 +55,9 @@ Before calling the judge, the verifier runs a deterministic number-presence chec
 
 ## 6. Pipeline Integration
 
-- [ ] 6.1 Wire the four stages into a single `run_pipeline(evidence_records) -> List[Card]` function, and verify the pipeline produces 6-12 cards from a 200-record sample
-- [ ] 6.2 Add the immutability guarantee (frozen dataclass or equivalent) to the Card type, and verify attempting to mutate a card raises an error
-- [ ] 6.3 Add the cached `verification_state` computation at the end of the verifier stage, and verify the cached value is consistent with per-claim verdicts on 100 sample cards
+- [x] 6.1 Wire the four stages into a single `run_pipeline(evidence_records) -> List[Card]` function, and verify the pipeline produces 6-12 cards from a 200-record sample
+- [x] 6.2 Add the immutability guarantee (frozen dataclass or equivalent) to the Card type, and verify attempting to mutate a card raises an error
+- [x] 6.3 Add the cached `verification_state` computation at the end of the verifier stage, and verify the cached value is consistent with per-claim verdicts on 100 sample cards
 
 ## 7. Frontend Sorting
 

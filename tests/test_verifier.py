@@ -153,9 +153,9 @@ class TestJudgeOutcomesAndOpenQuestions(unittest.TestCase):
 
         verified_card = verify(card, records, judge_call=mock_judge)
 
-        self.assertTrue(c1.verified)
-        self.assertFalse(c2.verified)
-        self.assertFalse(c3.verified)
+        self.assertTrue(verified_card.claims[0].verified)
+        self.assertFalse(verified_card.claims[1].verified)
+        self.assertFalse(verified_card.claims[2].verified)
         self.assertEqual(verified_card.verification_state, "mixed")
 
         # Open questions populated:
@@ -226,11 +226,11 @@ class TestLiveLLMVerifierAndTrends(unittest.TestCase):
         verified_card = verify(card, evidence)
 
         # claim_good verified=True
-        self.assertTrue(claim_good.verified)
+        self.assertTrue(verified_card.claims[0].verified)
         # claim_bad verified=False
-        self.assertFalse(claim_bad.verified)
+        self.assertFalse(verified_card.claims[1].verified)
         # claim_trend verified=False
-        self.assertFalse(claim_trend.verified)
+        self.assertFalse(verified_card.claims[2].verified)
 
         # Verification state should be mixed
         self.assertEqual(verified_card.verification_state, "mixed")

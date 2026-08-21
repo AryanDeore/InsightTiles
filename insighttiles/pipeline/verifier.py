@@ -16,7 +16,7 @@ import json
 import logging
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Callable, Literal
 
 from insighttiles.pipeline.card import Card, Claim, VerificationState
@@ -245,10 +245,11 @@ def verify(
         use_llm: Whether to invoke the LLM judge when pre-filter is inconclusive.
 
     Returns:
-        The updated Card with verified booleans, derived verification_state,
+        A new immutable Card with verified booleans, derived verification_state,
         and populated open_questions.
     """
     questions: list[str] = list(card.open_questions)
+    verified_claims: list[Claim] = []
 
     for claim in card.claims:
         cited_records = [
@@ -264,11 +265,20 @@ def verify(
             use_llm=use_llm,
         )
 
-        claim.verified = (result.verdict == "verified")
+        is_verified = (result.verdict == "verified")
+        verified_claims.append(
+            replace(claim, verified=is_verified)
+        )
 
         if result.open_question and result.open_question not in questions:
             questions.append(result.open_question)
 
-    card.open_questions = questions
-    card.verification_state = derive_verification_state(card.claims)
-    return card
+    claims_tuple = tuple(verified_claims)
+    derived_state = derive_verification_state(claims_tuple)
+
+    return replace(
+        card,
+        claims=claims_tuple,
+        open_questions=tuple(questions),
+        verification_state=derived_state,
+    )
