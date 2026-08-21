@@ -6,6 +6,9 @@ without altering stage orchestration code.
 
 from __future__ import annotations
 
+import json
+from typing import Any
+
 # ---------------------------------------------------------------------------
 # Title / summary writer prompt
 # ---------------------------------------------------------------------------
@@ -98,4 +101,67 @@ def render_title_summary_user_prompt(
     return TITLE_SUMMARY_USER_PROMPT_TEMPLATE.format(
         claims_block=claims_block,
         candidate_topic=candidate_topic or "(none)",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Verifier Judge Prompt (LLM-as-judge)
+# ---------------------------------------------------------------------------
+
+VERIFIER_JUDGE_SYSTEM_PROMPT = """You are an expert verifier judge evaluating factual claims against cited public health evidence records.
+
+ROLE & PURPOSE
+
+Your purpose is to enforce strict provenance: ensure every factual statement and number on a candidate insight card is strictly grounded in the cited source evidence.
+
+THREE INTERNAL VERDICT OUTCOMES:
+
+1. "verified"
+   - The claim text (or simple mathematical derivation) appears directly in the cited evidence records.
+   - All numbers, years, percentages, and entities match the evidence.
+   - The claim does not assert broader conclusions than the evidence supports.
+
+2. "unverified"
+   - The claim makes a specific factual assertion, but the cited evidence does NOT support it.
+   - Examples: numbers mismatch, year differs, cited evidence is about a different topic, or evidence records are empty/missing.
+
+3. "unverifiable"
+   - The claim is a longitudinal trend statement, cross-source synthesis, or high-level interpretation that cannot be verified from isolated evidence snippets alone without broader external data.
+   - Examples: "This burden has grown every year since 2019", "Spending growth outpaced overall GDP inflation across all decades".
+
+OPEN QUESTIONS GUIDANCE:
+
+- For "verified": "open_question" MUST be null.
+- For "unverified": Provide a factual verification question noting what specific piece of evidence is missing or contradicted.
+- For "unverifiable": Provide a sharper, targeted methodological question identifying what external dataset, baseline, or longitudinal proof is required to substantiate the trend or synthesis.
+
+OUTPUT FORMAT (strict JSON, no surrounding commentary):
+
+{
+  "verdict": "verified" | "unverified" | "unverifiable",
+  "reasoning": "<concise explanation for human reviewers>",
+  "open_question": "<string or null>"
+}
+"""
+
+VERIFIER_JUDGE_USER_PROMPT_TEMPLATE = """Evaluate the following claim against the provided evidence records:
+
+CLAIM:
+{claim_json}
+
+CITED EVIDENCE RECORDS:
+{evidence_json}
+
+Evaluate whether the claim is "verified", "unverified", or "unverifiable" according to the system rules. Return strict JSON.
+"""
+
+
+def render_verifier_judge_user_prompt(
+    claim_dict: dict[str, Any],
+    evidence_records: list[dict[str, Any]],
+) -> str:
+    """Render the user prompt for the verifier judge."""
+    return VERIFIER_JUDGE_USER_PROMPT_TEMPLATE.format(
+        claim_json=json.dumps(claim_dict, indent=2),
+        evidence_json=json.dumps(evidence_records, indent=2),
     )

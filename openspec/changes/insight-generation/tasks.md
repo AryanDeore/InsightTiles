@@ -23,10 +23,10 @@
 
 The verifier uses Google ADK 2.0 as an LLM-as-judge to classify each claim, with a deterministic string-match pre-filter that short-circuits to `verified` when every number in the claim appears in the cited evidence (so the LLM is called only when string-match is inconclusive). This keeps the LLM call budget tight on a 200-record run and makes the unverifiable-claim tests (5.4) cheap to run.
 
-- [ ] 5.1 Implement the verifier with three internal outcomes (verified, unverified, unverifiable) per claim using the ADK LLM-as-judge pattern (sensible default agent: name `verifier_judge`, model `gemini-2.5-pro`), and verify the verifier produces the correct verdict for known-good and known-bad test claims
-- [ ] 5.2 Implement the verification_state derivation (all_verified / mixed / none_verified) from per-claim verdicts, and verify the derivation matches expected output across the three states
-- [ ] 5.3 Write the `open_questions` field with a sharper question for unverifiable claims than for unverified claims, sourced from the ADK judge's `reasoning` output (sharper for unverifiable, factual for unverified), and verify the question content differs between the two cases
-- [ ] 5.4 Write tests with model-output-style claims including trend statements and cross-source synthesis, and verify these are classified as unverifiable with `verified: false`
+- [x] 5.1 Implement the verifier with three internal outcomes (verified, unverified, unverifiable) per claim using the ADK LLM-as-judge pattern (sensible default agent: name `verifier_judge`, model `gemini-2.5-pro`), and verify the verifier produces the correct verdict for known-good and known-bad test claims
+- [x] 5.2 Implement the verification_state derivation (all_verified / mixed / none_verified) from per-claim verdicts, and verify the derivation matches expected output across the three states
+- [x] 5.3 Write the `open_questions` field with a sharper question for unverifiable claims than for unverified claims, sourced from the ADK judge's `reasoning` output (sharper for unverifiable, factual for unverified), and verify the question content differs between the two cases
+- [x] 5.4 Write tests with model-output-style claims including trend statements and cross-source synthesis, and verify these are classified as unverifiable with `verified: false`
 
 ### Judge input/output contract (5.1)
 
