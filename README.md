@@ -6,7 +6,7 @@ A source-citable pipeline that reads public health-policy documents and hands a 
 ## Data sources
 
 1. KDD: `robots.txt` indicate that the entire website is crawlable. So I used the `sitemap.xml` to crawl recent articles.
-2. CMS,
+2. CDC,
 3. MedPAC: Almost every page is an infographic, its title, and its description.
 
 ## Evidence
