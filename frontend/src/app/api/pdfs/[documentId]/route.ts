@@ -1,13 +1,15 @@
 import { NextRequest } from "next/server";
-import { createReadStream, statSync } from "node:fs";
-import path from "node:path";
-import { Readable } from "node:stream";
 import { getPdfDocumentById } from "@/lib/pdfAllowlist";
 
-// process.cwd() is the Next.js project root (frontend/) under `next dev`
-// and `next start`; the repo root, where Data/ lives, is one level up.
-const REPO_ROOT = path.join(process.cwd(), "..");
-const CACHE_CONTROL = "public, max-age=86400, immutable";
+// The backend owns the pinned PDF file (Data/) and streams it with Range
+// support; proxying here keeps the frontend image free of that ~15MB file
+// and the repo-root path assumptions a standalone Next.js container can't
+// satisfy (Railway builds the frontend from its own subtree, so it never
+// has Data/ in its build context). Same env var the client bundle already
+// uses to reach the backend (see lib/api.ts) — this route runs server-side,
+// so it isn't restricted to NEXT_PUBLIC_-only variables, but reusing it
+// avoids introducing a second backend-URL setting to keep in sync.
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 const rateWindowMs = 60_000;
 const maxRequestsPerWindow = 60;
@@ -60,36 +62,16 @@ function isRateLimited(clientKey: string): boolean {
   return false;
 }
 
-/** Parses a single-range `Range: bytes=start-end` header (the only form
- * pdf.js's range-transport sends). Returns null for anything else, callers
- * treat that as "serve the full file". */
-function parseRange(
-  rangeHeader: string | null,
-  size: number
-): { start: number; end: number } | null {
-  if (!rangeHeader) return null;
-  const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
-  if (!match) return null;
-
-  const [, startStr, endStr] = match;
-  if (!startStr && !endStr) return null;
-
-  let start: number;
-  let end: number;
-  if (!startStr) {
-    // Suffix range: last N bytes.
-    const suffixLength = Number(endStr);
-    start = Math.max(0, size - suffixLength);
-    end = size - 1;
-  } else {
-    start = Number(startStr);
-    end = endStr ? Number(endStr) : size - 1;
+function copyHeaderIfPresent(
+  src: Headers,
+  dest: Headers,
+  srcName: string,
+  destName?: string
+): void {
+  const value = src.get(srcName);
+  if (value) {
+    dest.set(destName || srcName, value);
   }
-
-  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start < 0 || end >= size) {
-    return null;
-  }
-  return { start, end };
 }
 
 export async function GET(
@@ -108,50 +90,40 @@ export async function GET(
     return jsonError(404, "Unknown document ID.");
   }
 
-  const filePath = path.join(REPO_ROOT, doc.localPath);
-
-  let stat;
-  try {
-    stat = statSync(filePath);
-  } catch {
-    return jsonError(404, "PDF is not available locally.");
+  const rangeHeader = request.headers.get("range");
+  const upstreamHeaders = new Headers();
+  if (rangeHeader) {
+    upstreamHeaders.set("Range", rangeHeader);
   }
 
-  const size = stat.size;
-  const rangeHeader = request.headers.get("range");
-  const range = parseRange(rangeHeader, size);
-
-  if (rangeHeader && !range) {
-    return new Response(null, {
-      status: 416,
-      headers: { "Content-Range": `bytes */${size}` },
+  let upstreamResponse: Response;
+  try {
+    upstreamResponse = await fetch(`${BACKEND_URL}/api/pdfs/${documentId}`, {
+      headers: upstreamHeaders,
+      cache: "no-store",
     });
+  } catch {
+    return jsonError(502, "Failed to reach the backend PDF service.");
+  }
+
+  if (!upstreamResponse.ok && upstreamResponse.status !== 206) {
+    if (upstreamResponse.status === 404) {
+      return jsonError(404, "PDF is unavailable.");
+    }
+    return jsonError(502, `Backend PDF service returned ${upstreamResponse.status}.`);
   }
 
   const responseHeaders = new Headers();
   responseHeaders.set("Content-Type", "application/pdf");
-  responseHeaders.set("Content-Disposition", `inline; filename="${doc.filename}"`);
-  responseHeaders.set("Cache-Control", CACHE_CONTROL);
-  responseHeaders.set("Accept-Ranges", "bytes");
+  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "content-disposition", "Content-Disposition");
+  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "cache-control", "Cache-Control");
+  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "accept-ranges", "Accept-Ranges");
+  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "content-length", "Content-Length");
+  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "content-range", "Content-Range");
   responseHeaders.set("X-Content-Type-Options", "nosniff");
-  responseHeaders.set("Last-Modified", stat.mtime.toUTCString());
-  responseHeaders.set("ETag", `"${doc.id}-${size}-${stat.mtimeMs}"`);
 
-  if (range) {
-    const { start, end } = range;
-    responseHeaders.set("Content-Range", `bytes ${start}-${end}/${size}`);
-    responseHeaders.set("Content-Length", String(end - start + 1));
-    const stream = createReadStream(filePath, { start, end });
-    return new Response(Readable.toWeb(stream) as ReadableStream, {
-      status: 206,
-      headers: responseHeaders,
-    });
-  }
-
-  responseHeaders.set("Content-Length", String(size));
-  const stream = createReadStream(filePath);
-  return new Response(Readable.toWeb(stream) as ReadableStream, {
-    status: 200,
+  return new Response(upstreamResponse.body, {
+    status: upstreamResponse.status,
     headers: responseHeaders,
   });
 }

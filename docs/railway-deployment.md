@@ -11,7 +11,7 @@ This project runs two containerized services inside a single Railway project fro
    - **Environment Variables:**
      - `PORT`: (Auto-provided by Railway)
      - `CORS_ORIGINS`: `https://<your-frontend-service>.up.railway.app,http://localhost:3000`
-     - `GEMINI_API_KEY`: (Optional, for dynamic LLM judge execution)
+     - `OPENAI_API_KEY`: (Only needed to run `scripts/regenerate_cards.py`; the deployed service just serves the pinned `Data/cards.json`, it doesn't call the LLM at request time)
 
 2. **Frontend Service (Next.js 15 & UI)**
    - **Root Directory:** `/frontend`

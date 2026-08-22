@@ -1,11 +1,15 @@
-FROM node:20-alpine AS base
+FROM node:22-alpine AS base
 
 FROM base AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
+# --ignore-scripts: postinstall runs `pdfjs:sync`, which needs scripts/ and
+# public/ from the full source tree — neither exists yet at this stage
+# (only the two manifest files are copied in). It runs for real in the
+# builder stage below, once COPY . . has brought the rest of the tree in.
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 FROM base AS builder
 WORKDIR /app
@@ -13,6 +17,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm run pdfjs:sync
 RUN npm run build
 
 FROM base AS runner

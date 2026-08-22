@@ -2,23 +2,18 @@ export interface PdfDocumentConfig {
   id: string;
   filename: string;
   upstreamUrl: string;
-  /** Path to the pinned copy under Data/, relative to the repo root. This is
-   * the exact file the evidence pipeline extracted claims and page numbers
-   * from, so it's served instead of re-fetching upstreamUrl live: a live
-   * fetch would (a) make every citation click depend on medpac.gov's
-   * uptime/latency, and (b) risk mismatching claims/pages against the
-   * source if MedPAC ever republishes the file.
-   */
-  localPath: string;
 }
 
+// The backend serves the actual bytes from its own pinned copy under Data/
+// (see insighttiles/api/pdfs.py) — this config just needs to agree with it
+// on document IDs so the frontend's proxy route (api/pdfs/[documentId]) can
+// validate a request before forwarding it.
 export const PDF_DOCUMENTS: Record<string, PdfDocumentConfig> = {
   "medpac-july-2026": {
     id: "medpac-july-2026",
     filename: "July2026_MedPAC_DataBook_SEC.pdf",
     upstreamUrl:
       "https://www.medpac.gov/wp-content/uploads/2026/07/July2026_MedPAC_DataBook_SEC.pdf",
-    localPath: "Data/MedPAC_DataBook_SEC.pdf",
   },
 };
 

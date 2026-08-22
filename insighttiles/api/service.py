@@ -29,7 +29,7 @@ class CardService:
 
     def __init__(
         self,
-        cards_file: Union[str, Path] = "data/cards.json",
+        cards_file: Union[str, Path] = "Data/cards.json",
         evidence_dir: Union[str, Path] = "evidence",
         review_store: Optional[ReviewStore] = None,
     ) -> None:

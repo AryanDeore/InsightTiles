@@ -14,6 +14,7 @@ from insighttiles.api.models import (
     ReviewDecision,
     ReviewRequest,
 )
+from insighttiles.api.pdfs import router as pdfs_router
 from insighttiles.api.reviews import ReviewStore
 from insighttiles.api.service import CardService
 
@@ -34,6 +35,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(pdfs_router)
 
 # Global service instance
 review_store = ReviewStore()

@@ -20,6 +20,7 @@ RUN uv pip install --system --no-cache -r pyproject.toml
 COPY insighttiles ./insighttiles
 COPY adapters ./adapters
 COPY evidence ./evidence
+COPY Data ./Data
 
 ENV PORT=8000
 EXPOSE 8000
