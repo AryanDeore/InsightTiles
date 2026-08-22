@@ -1,4 +1,8 @@
 import { Claim } from "@/types/card";
+import {
+  buildPdfDeepLinkFromSourceUrl,
+  extractPdfPageFromLocator,
+} from "@/lib/pdfDeepLink";
 
 const TEXT_FRAGMENT_WORDS = 8;
 const RANGE_START_WORDS = 13;
@@ -41,8 +45,10 @@ function extractPageNumber(locator?: string | null): string | null {
 }
 
 function buildPdfSearchQuery(text: string): string {
-  const words = wordsFrom(cleanClaimText(text));
-  return words.slice(0, 8).join(" ");
+  const cleaned = cleanClaimText(text);
+  const tokens = cleaned.split(" ").filter(Boolean);
+  const phrase = tokens.slice(0, 10).join(" ").trim();
+  return phrase.replace(/[.!?]+$/g, "");
 }
 
 function phraseFromTokens(tokens: string[], words: number): string {
@@ -135,6 +141,18 @@ export function buildPrimarySourceUrl(
   const fallbackText = cleanClaimText(claim.text);
 
   if (isPdfUrl(sourceUrl)) {
+    const pdfSearchPhrase =
+      buildPdfSearchQuery(citationText || fallbackText) || citationText || fallbackText;
+
+    const viewerUrl = buildPdfDeepLinkFromSourceUrl({
+      sourceUrl,
+      phrase: pdfSearchPhrase,
+      page: extractPdfPageFromLocator(claim.source_locator),
+    });
+    if (viewerUrl) {
+      return viewerUrl;
+    }
+
     const page = extractPageNumber(claim.source_locator);
     const search = buildPdfSearchQuery(citationText || fallbackText);
 

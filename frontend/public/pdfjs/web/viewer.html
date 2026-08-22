@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Viewer</title>
+    <link rel="stylesheet" href="/pdfjs/web/pdf_viewer.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #111827;
+        color: #e5e7eb;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      }
+      #toolbar {
+        height: 52px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 16px;
+        background: #1f2937;
+        border-bottom: 1px solid #374151;
+        box-sizing: border-box;
+      }
+      #toolbar .label {
+        font-size: 13px;
+        color: #9ca3af;
+      }
+      #status {
+        font-size: 13px;
+        color: #93c5fd;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #status.error {
+        color: #fca5a5;
+      }
+      #status.warn {
+        color: #fcd34d;
+      }
+      #viewerContainer {
+        position: absolute;
+        top: 53px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: auto;
+      }
+      #viewer {
+        position: relative;
+      }
+      .pdfViewer .page {
+        margin: 12px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="toolbar">
+      <span class="label">PDF.js viewer</span>
+      <span id="status">Loading PDF…</span>
+    </div>
+
+    <div id="viewerContainer">
+      <div id="viewer" class="pdfViewer"></div>
+    </div>
+
+    <script type="module">
+      import * as pdfjsLib from "/pdfjs/build/pdf.mjs";
+
+      window.pdfjsLib = pdfjsLib;
+
+      const {
+        EventBus,
+        FindState,
+        PDFLinkService,
+        PDFFindController,
+        PDFViewer,
+      } = await import("/pdfjs/web/pdf_viewer.mjs");
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdfjs/build/pdf.worker.mjs";
+
+      const statusEl = document.getElementById("status");
+      const container = document.getElementById("viewerContainer");
+      const viewerEl = document.getElementById("viewer");
+
+      function setStatus(text, kind = "info") {
+        statusEl.textContent = text;
+        statusEl.classList.remove("error", "warn");
+        if (kind === "error") statusEl.classList.add("error");
+        if (kind === "warn") statusEl.classList.add("warn");
+      }
+
+      function parseHashParams() {
+        const raw = window.location.hash.startsWith("#")
+          ? window.location.hash.slice(1)
+          : window.location.hash;
+        return new URLSearchParams(raw);
+      }
+
+      function getRequestedFile() {
+        const params = new URLSearchParams(window.location.search);
+        const file = params.get("file");
+        if (!file) return null;
+        return file;
+      }
+
+      function clampPage(value, pagesCount) {
+        if (!value) return null;
+        const page = Number(value);
+        if (!Number.isInteger(page) || page < 1) return null;
+        if (pagesCount && page > pagesCount) return pagesCount;
+        return page;
+      }
+
+      const eventBus = new EventBus();
+      const linkService = new PDFLinkService({ eventBus });
+      const findController = new PDFFindController({ eventBus, linkService });
+
+      const pdfViewer = new PDFViewer({
+        container,
+        viewer: viewerEl,
+        eventBus,
+        linkService,
+        findController,
+        textLayerMode: 1,
+      });
+
+      linkService.setViewer(pdfViewer);
+
+      eventBus.on("find", (evt) => {
+        if (evt?.query) {
+          setStatus(`Searching for: "${evt.query}"`);
+        }
+      });
+
+      eventBus.on("updatefindcontrolstate", (evt) => {
+        const state = evt?.state;
+        if (state === FindState.PENDING) {
+          setStatus("Searching for matches…");
+          return;
+        }
+        if (state === FindState.NOT_FOUND) {
+          setStatus("No matches found.", "warn");
+          return;
+        }
+      });
+
+      eventBus.on("updatefindmatchescount", (evt) => {
+        const total = evt?.matchesCount?.total ?? 0;
+        if (total === 0) {
+          setStatus("No matches found.", "warn");
+          return;
+        }
+        setStatus(`Found ${total} match${total === 1 ? "" : "es"}.`);
+      });
+
+      eventBus.on("findbarclose", () => {
+        setStatus("Find closed.");
+      });
+
+      const file = getRequestedFile();
+      if (!file || !file.startsWith("/api/pdfs/")) {
+        setStatus("Invalid file parameter. Use ?file=/api/pdfs/<documentId>", "error");
+        throw new Error("Invalid file parameter");
+      }
+
+      let loadingTask;
+      try {
+        loadingTask = pdfjsLib.getDocument({
+          url: file,
+          cMapUrl: "/pdfjs/cmaps/",
+          cMapPacked: true,
+          standardFontDataUrl: "/pdfjs/standard_fonts/",
+        });
+      } catch (err) {
+        setStatus("Failed to initialize PDF loader.", "error");
+        throw err;
+      }
+
+      let pdfDocument;
+      try {
+        pdfDocument = await loadingTask.promise;
+      } catch (err) {
+        setStatus(`Failed to load PDF: ${err?.message || "unknown error"}`, "error");
+        throw err;
+      }
+
+      linkService.setDocument(pdfDocument, null);
+      pdfViewer.setDocument(pdfDocument);
+      findController.setDocument(pdfDocument);
+
+      const hashParams = parseHashParams();
+      const page = clampPage(hashParams.get("page"), pdfDocument.numPages);
+      const search = hashParams.get("search");
+
+      pdfViewer.currentScaleValue = "page-width";
+
+      const runFind = () => {
+        if (!search || !search.trim()) {
+          setStatus(`Loaded ${pdfDocument.numPages} pages. No search query supplied.`);
+          return;
+        }
+
+        const sanitizedQuery = search
+          .replace(/[“”]/g, '"')
+          .replace(/[’]/g, "'")
+          .replace(/[–—]/g, "-")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        setStatus(`PDF loaded. Searching and jumping to first match for: "${sanitizedQuery}"`);
+
+        eventBus.dispatch("find", {
+          source: window,
+          type: "",
+          query: sanitizedQuery,
+          phraseSearch: true,
+          highlightAll: true,
+          findPrevious: false,
+          caseSensitive: false,
+          entireWord: false,
+          matchDiacritics: false,
+        });
+
+        window.setTimeout(() => {
+          eventBus.dispatch("find", {
+            source: window,
+            type: "again",
+            query: sanitizedQuery,
+            phraseSearch: true,
+            highlightAll: true,
+            findPrevious: false,
+            caseSensitive: false,
+            entireWord: false,
+            matchDiacritics: false,
+          });
+        }, 400);
+      };
+
+      eventBus.on("pagesinit", () => {
+        if (page) {
+          pdfViewer.currentPageNumber = page;
+        }
+        window.setTimeout(runFind, 250);
+      });
+
+      window.addEventListener("error", (event) => {
+        setStatus(`Viewer error: ${event.message}`, "error");
+      });
+
+      window.addEventListener("unhandledrejection", (event) => {
+        const message = event?.reason?.message || String(event?.reason || "unknown rejection");
+        setStatus(`Viewer failure: ${message}`, "error");
+      });
+    </script>
+  </body>
+</html>
