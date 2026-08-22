@@ -16,6 +16,13 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# NEXT_PUBLIC_* vars get inlined into the client bundle at build time, not
+# read at container start — Railway does inject service variables into the
+# build, but only ones a Dockerfile stage explicitly opts into via ARG, so
+# without this the build silently falls back to the localhost:8000 default
+# in lib/api.ts and every deployed client calls out to nothing.
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run pdfjs:sync
 RUN npm run build
