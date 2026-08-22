@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Any, Callable
 
@@ -30,6 +31,39 @@ def _stable_insight_id(topic: str, evidence_ids: tuple[str, ...]) -> str:
     """Generate deterministic insight_id from topic and evidence_ids."""
     raw = f"{topic}::{','.join(sorted(evidence_ids))}"
     return "ins_" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
+
+
+def _violation_feedback(violations: list[Any]) -> str:
+    """Render constraint violations as corrective instructions for the writer."""
+    lines = [
+        f"- {v.field}: {v.reason} (in: {v.sentence!r})"
+        for v in violations
+        if getattr(v, "sentence", "")
+    ] or [f"- {v.field}: {v.reason}" for v in violations]
+    return (
+        "\nYour previous attempt failed the grounding check:\n"
+        + "\n".join(lines)
+        + "\n\nRewrite the title and summary using only facts that appear in the "
+        "claims above. Do not introduce, round, or reword any number, year, or "
+        "named entity that is not present verbatim in a claim. Return strict JSON."
+    )
+
+
+def _derive_confidence(card: Card) -> str:
+    """Derive card confidence from verification state and source breadth.
+
+    Verification is the dominant term: a card carrying unverified claims
+    cannot be 'high' no matter how many sources back the verified ones.
+    Source breadth only distinguishes a fully verified card from a merely
+    adequate one.
+    """
+    if card.verification_state == "none_verified":
+        return "low"
+    if card.verification_state == "mixed":
+        return "medium"
+    if len(card.sources) > 1 and len(card.claims) >= 2:
+        return "high"
+    return "medium"
 
 
 def _rank_clusters(
@@ -77,6 +111,7 @@ def run_pipeline(
     llm_judge: Callable[[dict[str, Any], list[dict[str, Any]]], JudgeResult] | None = None,
     min_cards: int = 6,
     max_cards: int = 12,
+    min_claims_per_card: int = 2,
     use_llm: bool = True,
 ) -> list[Card]:
     """Run the complete four-stage insight generation pipeline.
@@ -88,6 +123,8 @@ def run_pipeline(
         llm_judge: Optional custom LLM judge caller for verifier.
         min_cards: Minimum target card count.
         max_cards: Maximum target card count.
+        min_claims_per_card: Usable claims a cluster must retain after the
+            extractor's quality gate for it to become a card.
         use_llm: Whether to invoke LLMs for writing and verification.
 
     Returns:
@@ -117,9 +154,19 @@ def run_pipeline(
         if len(cards) >= max_cards:
             break
 
-        # 2. Claim extraction stage
+        # 2. Claim extraction stage. The extractor drops unusable and
+        # near-duplicate claims, so a cluster can come back thinner than its
+        # evidence_ids suggest — or empty. An insight is a cross-claim
+        # observation, so a cluster that survives with a single claim has
+        # nothing to synthesize and is skipped.
         claims: list[Claim] = extract(candidate_cluster, evidence_lookup)
-        if not claims:
+        if len(claims) < min_claims_per_card:
+            logger.debug(
+                "skipping cluster '%s': %d usable claim(s) after filtering, need %d",
+                candidate_cluster.candidate_topic,
+                len(claims),
+                min_claims_per_card,
+            )
             continue
 
         # 3. Title / summary writer stage
@@ -137,8 +184,23 @@ def run_pipeline(
         # Constraint check (Task 4.2 enforcement)
         violations = check_title_summary_grounding(title, summary, claims)
         if violations:
-            # If constraint check failed on LLM output, retry once with stub fallback
-            title, summary = write(claims, use_llm=False)
+            # Retry the writer with the violations fed back, so it can correct
+            # the ungrounded tokens. Falling back to the stub here (the old
+            # behaviour) silently turned every grounding failure into a
+            # concatenated-claims card that passed the check trivially, because
+            # stub output *is* claim text — which is how chart-caption titles
+            # and restated-claim summaries reached the review queue.
+            try:
+                title, summary = write(
+                    claims,
+                    candidate_topic=candidate_cluster.candidate_topic,
+                    llm_call=llm_writer,
+                    use_llm=use_llm,
+                    feedback=_violation_feedback(violations),
+                )
+            except Exception as exc:
+                logger.warning("Writer retry failed for cluster %s: %s", candidate_cluster, exc)
+                continue
             violations = check_title_summary_grounding(title, summary, claims)
             if violations:
                 logger.info("Dropping card failing constraint check: %s", violations)
@@ -163,7 +225,6 @@ def run_pipeline(
             None,
         )
 
-        confidence = "high" if len(sources) > 1 and len(claims) >= 2 else "medium"
         insight_id = _stable_insight_id(candidate_cluster.candidate_topic, tuple(candidate_cluster.evidence_ids))
 
         initial_card = Card(
@@ -173,18 +234,24 @@ def run_pipeline(
             claims=tuple(claims),
             sources=tuple(sources),
             suggested_visual=suggested_visual,
-            confidence=confidence,
+            confidence="medium",  # provisional; derived after verification
             open_questions=(),
             generated_at=generated_timestamp,
             verification_state="none_verified",
         )
 
         # 4. Verifier stage
-        final_card = verify(
+        verified_card = verify(
             initial_card,
             evidence_lookup,
             judge_call=llm_judge,
             use_llm=use_llm,
+        )
+
+        # 5. Confidence is a function of verification, not just breadth.
+        final_card = replace(
+            verified_card,
+            confidence=_derive_confidence(verified_card),
         )
 
         cards.append(final_card)

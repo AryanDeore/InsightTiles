@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
+
+from dotenv import load_dotenv
 
 from insighttiles.api.models import CardResponse, ClaimModel, ClaimValueModel, EvidenceModel
 from insighttiles.api.reviews import ReviewStore
@@ -14,6 +17,11 @@ from insighttiles.pipeline.orchestrator import run_pipeline
 from insighttiles.pipeline.sorting import sort_cards
 
 logger = logging.getLogger(__name__)
+
+# The pipeline reads OPENAI_API_KEY straight from the environment, so the
+# .env file has to be loaded before any stage runs. Without this the writer
+# and the verifier judge both silently degrade to their offline fallbacks.
+load_dotenv()
 
 
 class CardService:
@@ -64,12 +72,31 @@ class CardService:
             except Exception as e:
                 logger.warning(f"Could not load cards from {self.cards_file}: {e}")
 
-        # If evidence exists, run pipeline to generate candidate cards
+        # If evidence exists, run pipeline to generate candidate cards.
+        # use_llm must stay True: with it off, the title/summary writer falls
+        # back to its stub, which sets title = first claim and summary =
+        # remaining claims concatenated. That produces chart-caption titles and
+        # summaries that merely restate the claims, with no synthesis anywhere
+        # in the card.
         if self.evidence_lookup:
             records = list(self.evidence_lookup.values())
+            has_llm = bool(os.getenv("OPENAI_API_KEY"))
+            if not has_llm:
+                logger.error(
+                    "OPENAI_API_KEY is not set: generating DEGRADED stub cards and "
+                    "NOT persisting them to %s. Set the key and restart to produce "
+                    "real cards.",
+                    self.cards_file,
+                )
             try:
-                self._cards = run_pipeline(records, min_cards=6, max_cards=12, use_llm=False)
-                self._save_cards()
+                self._cards = run_pipeline(
+                    records, min_cards=6, max_cards=12, use_llm=has_llm
+                )
+                # Never let stub output become the durable artifact — that is
+                # how a cards.json of concatenated claim text survives across
+                # restarts and looks like real pipeline output.
+                if has_llm:
+                    self._save_cards()
             except Exception as e:
                 logger.error(f"Pipeline card generation failed: {e}")
                 self._cards = []

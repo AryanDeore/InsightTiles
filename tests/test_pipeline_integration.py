@@ -27,57 +27,78 @@ from insighttiles.pipeline.verifier import derive_verification_state
 
 
 def _generate_200_sample_records() -> list[dict[str, Any]]:
-    """Build a 200-record synthetic sample with 6 topic clusters."""
+    """Build a 200-record synthetic sample with 6 topic clusters.
+
+    Each topic carries distinct statements rather than repeats of one
+    sentence. The extractor collapses near-duplicate claims by design (a
+    card must not restate itself), so a fixture built from repeated text
+    would collapse to one claim per cluster and stop exercising the
+    multi-claim path this test is about.
+    """
     records: list[dict[str, Any]] = []
 
     topics = [
         ("Health Status of Older Adults", [
             ("cdc", "Percent of adults age 65 and older in fair or poor health: 24.3 percent in 2024."),
             ("cdc", "Life expectancy at birth in the United States declined to 76.1 years."),
+            ("cdc", "One in four adults age 65 and older reported difficulty with self care last year."),
             ("medpac", "Health status of older adults varies significantly across geographic regions."),
+            ("medpac", "Beneficiaries in rural counties report worse functional status than urban peers."),
             ("kff", "Many older adults report fair or poor health status and difficulties with self care."),
         ]),
         ("Chronic Conditions", [
             ("cdc", "Percent of adults age 65 and older with obesity: 37.8 percent in 2023."),
             ("cdc", "Diabetes prevalence among adults age 65 and older reached 29.2 percent."),
+            ("cdc", "Measured high blood pressure affects nearly half of adults over age 60."),
             ("medpac", "Obesity remains a common chronic condition among Medicare beneficiaries."),
+            ("medpac", "Beneficiaries with four or more chronic conditions account for most program spending."),
             ("kff", "Chronic conditions such as diabetes and hypertension are widespread among seniors."),
         ]),
         ("Public Health", [
             ("cdc", "Vaccine coverage among older adults exceeded 70 percent during the season."),
+            ("cdc", "Pneumococcal vaccination rates trail influenza rates by roughly 15 points."),
             ("kff", "Public health initiatives focus on increasing vaccination coverage among older adults."),
+            ("kff", "Outreach campaigns target counties with the lowest recorded immunization uptake."),
             ("medpac", "Public health prevention measures reduce avoidable hospital admissions."),
+            ("medpac", "Preventive service use is lower among beneficiaries without supplemental coverage."),
         ]),
         ("Premium Burden", [
             ("kff", "More than 7 million Part B enrollees spent over 10% of per-capita income on premiums."),
             ("kff", "Average premium contribution amounts for Medicare Advantage enrollees increased."),
-            ("medpac", "Premium contribution amounts for Medicare Advantage enrollees have increased over time."),
+            ("kff", "The premium increase for stand-alone drug plans reached 6 percent this year."),
+            ("medpac", "Low-income enrollees receive a premium subsidy that offsets most of the monthly cost."),
+            ("medpac", "The premium share paid by employers fell for workers at small firms."),
+            ("cdc", "Premium payment difficulties led some older adults to delay filling a prescription."),
         ]),
         ("Spending Growth", [
             ("medpac", "Medicare spending growth is projected to accelerate over the next decade."),
             ("medpac", "Growth in spending per beneficiary averaged 5.2 percent annually."),
+            ("medpac", "Post-acute care accounted for a shrinking share of total program outlays."),
             ("kff", "Spending increase across Medicare programs reflects rising enrollment and service use."),
+            ("kff", "Hospital care contributed more to overall growth than any other category."),
+            ("cdc", "National health expenditures reached 19.7 percent of gross domestic product."),
         ]),
         ("Enrollment Trends", [
             ("kff", "Medicare Advantage enrollment grew by about 1 million people in 2024."),
             ("kff", "Rise in enrollment was driven primarily by Special Needs Plans."),
+            ("kff", "Roughly half of eligible beneficiaries now choose a private plan over traditional coverage."),
             ("medpac", "Enrollment has grown steadily in Medicare Advantage compared to traditional Medicare."),
+            ("medpac", "Plan availability per county reached a record high for the coming year."),
+            ("cdc", "Coverage rates among adults age 65 and older remained near universal."),
         ]),
     ]
 
-    # Generate multi-source seed records (around 50 records)
     rec_idx = 0
     for topic_name, text_list in topics:
-        for repeat in range(2):
-            for src, text in text_list:
-                records.append({
-                    "evidence_id": f"ev_{topic_name[:4]}_{rec_idx}",
-                    "source_id": src,
-                    "locator": f"doc-{rec_idx}",
-                    "locator_detail": {},
-                    "exact_text": text + (f" (variant {repeat})" if repeat > 0 else ""),
-                })
-                rec_idx += 1
+        for src, text in text_list:
+            records.append({
+                "evidence_id": f"ev_{topic_name[:4]}_{rec_idx}",
+                "source_id": src,
+                "locator": f"doc-{rec_idx}",
+                "locator_detail": {},
+                "exact_text": text,
+            })
+            rec_idx += 1
 
     # Fill remaining to reach 200 records with singletons
     noise_texts = [

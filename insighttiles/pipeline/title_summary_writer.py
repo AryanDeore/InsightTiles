@@ -113,6 +113,7 @@ def write(
     *,
     llm_call: Callable[[str, str], str] | None = None,
     use_llm: bool = True,
+    feedback: str = "",
 ) -> tuple[str, str]:
     """Produce a (title, summary) pair constrained to the claim set.
 
@@ -122,6 +123,9 @@ def write(
         llm_call: Optional callable `(system_prompt, user_prompt) -> json_string`.
         use_llm: If True and OPENAI_API_KEY is set (and no llm_call passed),
             uses the default OpenAI agent. If False, falls back to the stub.
+        feedback: Grounding violations from a previous attempt, fed back into
+            the prompt so the retry can correct itself instead of repeating
+            the same ungrounded output. Ignored on the stub path.
 
     Returns:
         A (title, summary) tuple.
@@ -139,12 +143,24 @@ def write(
         caller = openai_llm_call
 
     if caller is None:
+        # Degraded path: no synthesis happens here. The "title" is just the
+        # first claim and the "summary" is the remaining claims concatenated,
+        # which is why stub-generated cards read as chart captions followed by
+        # a wall of restated claims. Only acceptable for tests and offline
+        # smoke runs — never for cards a reviewer will see.
+        logger.warning(
+            "title/summary writer running in STUB mode (no LLM caller and no "
+            "OPENAI_API_KEY): output is concatenated claim text, not a synthesized "
+            "insight. Card will read as a summary, not an insight."
+        )
         title = claims[0].text
         summary = " ".join(c.text for c in claims[1:]) if len(claims) > 1 else ""
         return (title, summary)
 
     claims_block = _format_claims_block(claims)
     user_prompt = render_title_summary_user_prompt(claims_block, candidate_topic)
+    if feedback:
+        user_prompt = f"{user_prompt}\n{feedback}"
     raw_response = caller(TITLE_SUMMARY_SYSTEM_PROMPT, user_prompt)
 
     try:

@@ -19,6 +19,7 @@ from typing import Any
 from insighttiles.pipeline.card import Claim, Cluster
 from insighttiles.pipeline.claim_extractor import (
     _first_sentence,
+    claim_quality_issue,
     _stable_claim_id,
     _values_from_record,
     extract,
@@ -103,9 +104,9 @@ class TestExtract(unittest.TestCase):
             evidence_ids=["e1", "e2", "e3"],
         )
         records = {
-            "e1": _record("e1", "Obesity rate is 37.8 percent."),
+            "e1": _record("e1", "Obesity rate among adults is 37.8 percent."),
             "e2": _record("e2", "Hypertension affects 60 percent of seniors."),
-            "e3": _record("e3", "Diabetes prevalence rose 2 percent."),
+            "e3": _record("e3", "Diabetes prevalence rose 2 percent last year."),
         }
         claims = extract(cluster, records)
         self.assertEqual(len(claims), 3)
@@ -133,7 +134,7 @@ class TestExtract(unittest.TestCase):
 
     def test_claim_id_is_stable_across_runs(self) -> None:
         cluster = Cluster(candidate_topic="X", evidence_ids=["abc"])
-        records = {"abc": _record("abc", "Some text.")}
+        records = {"abc": _record("abc", "Medicare spending rose 5 percent in 2024.")}
         c1 = extract(cluster, records)[0]
         c2 = extract(cluster, records)[0]
         self.assertEqual(c1.claim_id, c2.claim_id)
@@ -153,7 +154,7 @@ class TestExtract(unittest.TestCase):
         records = {
             "e1": _record(
                 "e1",
-                "Medicare spent $1 trillion.",
+                "Medicare spent $1 trillion on hospital care.",
                 values=[{"value": 1.0, "unit": "usd_trillion", "year": 2024}],
             )
         }
@@ -167,7 +168,7 @@ class TestExtract(unittest.TestCase):
         # must be False so an unverified claim is never silently treated
         # as grounded.
         cluster = Cluster(candidate_topic="X", evidence_ids=["e1"])
-        records = {"e1": _record("e1", "Some claim.")}
+        records = {"e1": _record("e1", "Enrollment grew by 12 percent in 2024.")}
         self.assertFalse(extract(cluster, records)[0].verified)
 
 
@@ -177,7 +178,7 @@ class TestEveryClaimHasEvidenceId(unittest.TestCase):
     def test_every_claim_has_at_least_one_evidence_id(self) -> None:
         cluster = Cluster(candidate_topic="X", evidence_ids=["e1", "e2", "e3"])
         records = {
-            f"e{i}": _record(f"e{i}", f"Claim {i}.")
+            f"e{i}": _record(f"e{i}", f"Program {i} enrollment grew by {i} percent in 2024.")
             for i in range(1, 4)
         }
         claims = extract(cluster, records)
@@ -232,3 +233,118 @@ class TestEveryClaimHasEvidenceId(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestClaimQualityGate(unittest.TestCase):
+    """The extractor drops source text that cannot function as a claim.
+
+    Every string below was pulled from a card that actually shipped to the
+    review queue, which is how the gate's thresholds were chosen.
+    """
+
+    def test_drops_bare_terms(self) -> None:
+        self.assertEqual(claim_quality_issue("Diabetes"), "too_short")
+        self.assertEqual(claim_quality_issue("Obesity"), "too_short")
+        self.assertEqual(claim_quality_issue("C-SNPs."), "too_short")
+
+    def test_drops_numbered_figure_labels(self) -> None:
+        text = (
+            "Figure 6.17: Average Annual Premium Contributions Paid by Covered "
+            "Workers for Single and Family Coverage, by Firm Characteristics, 2023"
+        )
+        self.assertEqual(claim_quality_issue(text), "figure_label")
+
+    def test_drops_truncated_list_fragments(self) -> None:
+        self.assertEqual(
+            claim_quality_issue("prevention (e.g., obesity, cancer); and"),
+            "fragment",
+        )
+
+    def test_drops_section_headings(self) -> None:
+        self.assertEqual(
+            claim_quality_issue("US National Health Spending Growth by Type of Spending, 2022-2024"),
+            "heading",
+        )
+
+    def test_drops_document_self_reference(self) -> None:
+        text = (
+            "This chart collection explores National Health Expenditure (NHE) data "
+            "from the Centers for Medicare and Medicaid Services (CMS)."
+        )
+        self.assertEqual(claim_quality_issue(text), "meta_reference")
+
+    def test_keeps_short_but_checkable_statements(self) -> None:
+        self.assertIsNone(claim_quality_issue("Obesity rate is 37.8 percent."))
+        self.assertIsNone(
+            claim_quality_issue("Diabetes is the most common cause of renal failure.")
+        )
+
+    def test_keeps_sentences_starting_with_proper_nouns(self) -> None:
+        # The heading check must not fire on real sentences that happen to
+        # open with capitalized entities.
+        text = "Medicare and Medicaid spending grew faster than GDP in 2024."
+        self.assertIsNone(claim_quality_issue(text))
+
+    def test_unusable_records_produce_no_claim(self) -> None:
+        cluster = Cluster(candidate_topic="X", evidence_ids=["e1", "e2"])
+        records = {
+            "e1": _record("e1", "Diabetes"),
+            "e2": _record("e2", "Diabetes is the most common cause of renal failure."),
+        }
+        claims = extract(cluster, records)
+        self.assertEqual(len(claims), 1)
+        self.assertEqual(claims[0].evidence_ids[0], "e2")
+
+
+class TestNearDuplicateDedup(unittest.TestCase):
+    """The clusterer groups restatements of one figure by design; the
+    extractor collapses them so a card does not repeat itself."""
+
+    def test_collapses_restatements_keeping_the_richer_claim(self) -> None:
+        cluster = Cluster(candidate_topic="X", evidence_ids=["e1", "e2"])
+        records = {
+            "e1": _record(
+                "e1",
+                "The coronavirus pandemic generated both a public health crisis and "
+                "an economic crisis, with major implications for Medicaid.",
+            ),
+            "e2": _record(
+                "e2",
+                "In March 2020, the COVID-19 pandemic generated both a public health "
+                "crisis and an economic crisis, with major implications for Medicaid "
+                "and its beneficiaries.",
+            ),
+        }
+        claims = extract(cluster, records)
+        self.assertEqual(len(claims), 1)
+        self.assertIn("March 2020", claims[0].text)
+
+    def test_keeps_genuinely_different_claims(self) -> None:
+        cluster = Cluster(candidate_topic="X", evidence_ids=["e1", "e2"])
+        records = {
+            "e1": _record(
+                "e1",
+                "Promoting evidence-based, measurable interventions to improve "
+                "prevention and chronic disease management.",
+            ),
+            "e2": _record(
+                "e2",
+                "Promoting consumer-facing, technology-driven solutions for the "
+                "prevention and management of chronic diseases.",
+            ),
+        }
+        self.assertEqual(len(extract(cluster, records)), 2)
+
+    def test_prefers_the_claim_carrying_numbers(self) -> None:
+        cluster = Cluster(candidate_topic="X", evidence_ids=["e1", "e2"])
+        records = {
+            "e1": _record("e1", "Medicare spending on hospital care grew last year."),
+            "e2": _record(
+                "e2",
+                "Medicare spending on hospital care grew 5 percent last year.",
+                values=[{"value": 5.0, "unit": "percent", "year": 2024}],
+            ),
+        }
+        claims = extract(cluster, records)
+        self.assertEqual(len(claims), 1)
+        self.assertEqual(len(claims[0].values), 1)
