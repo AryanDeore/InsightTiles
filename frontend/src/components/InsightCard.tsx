@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { InsightCard as InsightCardType, ReviewStatus } from "@/types/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { buildPrimarySourceUrl } from "@/lib/citation";
 import {
   CheckCircle2,
   AlertTriangle,
@@ -206,17 +207,22 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
                   </p>
                 )}
 
-                {claim.source_url && (
-                  <a
-                    href={claim.source_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
-                  >
-                    <span>View primary source citation</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
+                {(() => {
+                  const primarySourceUrl = buildPrimarySourceUrl(claim);
+                  if (!primarySourceUrl) return null;
+
+                  return (
+                    <a
+                      href={primarySourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 hover:underline"
+                    >
+                      <span>View primary source citation</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  );
+                })()}
               </div>
             ))}
           </div>

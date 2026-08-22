@@ -140,10 +140,15 @@ def strip_chart_artifacts(text: str) -> str:
         if idx > 0:
             return text[:idx].rstrip(" .;") + "."
 
+    num_spill = re.search(r"\.\s+(?:\d{2,}\s*)+.*$", text)
+    if num_spill:
+        text = text[:num_spill.start() + 1].rstrip()
+
     for pattern in [
         r"\s+0%\s+5%\s+10%.*$",
         r"\s+0\.0%\s+1\.0%\s+2\.0%.*$",
         r"\s+0102030405\d+.*$",
+        r"\s+2006201020142018.*$",
     ]:
         cleaned = re.sub(pattern, "", text)
         if cleaned != text:
@@ -190,6 +195,7 @@ def extract_bullets_with_coordinates(pdfplumber_page: Any) -> list[str]:
 
         bullet = clean_text(" ".join(chunk_parts))
         if bullet and not bullet.lower().startswith("in chart "):
+            bullet = strip_chart_artifacts(bullet)
             bullets.append(bullet)
 
         i = j

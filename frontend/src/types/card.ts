@@ -11,6 +11,7 @@ export interface ClaimValue {
 export interface Claim {
   claim_id: string;
   text: string;
+  citation_text?: string | null;
   source_url?: string | null;
   source_locator?: string | null;
   verified: boolean;

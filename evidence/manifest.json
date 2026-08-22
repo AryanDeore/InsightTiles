@@ -33,7 +33,7 @@
     ],
     "chart_pages_total": 182,
     "chart_pages_in_scope": 182,
-    "chart_bullet_records": 536,
+    "chart_bullet_records": 521,
     "skips": {
       "non_chart_pages": 42,
       "out_of_scope_chart_pages": 0,
@@ -98,7 +98,7 @@
       "min_chart_bullet_records": 120,
       "passed": true
     },
-    "generated_at": "2026-08-20T07:24:18Z"
+    "generated_at": "2026-08-21T23:02:51Z"
   },
   "kff": {
     "adapter": "kff",

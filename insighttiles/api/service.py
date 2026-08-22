@@ -94,7 +94,7 @@ class CardService:
         return EvidenceModel(
             evidence_id=str(rec.get("evidence_id", evidence_id)),
             source_id=str(rec.get("source_id", "unknown")),
-            url=rec.get("url"),
+            url=rec.get("source_url") or rec.get("url"),
             locator=rec.get("locator"),
             exact_text=rec.get("exact_text", ""),
             topics=rec.get("topics", []),
@@ -106,12 +106,14 @@ class CardService:
         for c in card.claims:
             source_url = None
             source_locator = None
+            citation_text = None
             if c.evidence_ids:
                 first_eid = c.evidence_ids[0]
                 ev = self.evidence_lookup.get(first_eid)
                 if ev:
-                    source_url = ev.get("url")
+                    source_url = ev.get("source_url") or ev.get("url")
                     source_locator = ev.get("locator")
+                    citation_text = ev.get("exact_text")
 
             verification_method = (
                 "Verified against cited evidence source"
@@ -123,7 +125,19 @@ class CardService:
                 ClaimModel(
                     claim_id=c.claim_id,
                     text=c.text,
-                    source_url=source_url or (card.sources[0] if card.sources else None),
+                    citation_text=citation_text,
+                    source_url=(
+                        source_url
+                        or next(
+                            (
+                                src
+                                for src in card.sources
+                                if isinstance(src, str)
+                                and (src.startswith("http://") or src.startswith("https://"))
+                            ),
+                            None,
+                        )
+                    ),
                     source_locator=source_locator,
                     verified=c.verified,
                     verification_method=verification_method,

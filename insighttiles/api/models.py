@@ -19,6 +19,7 @@ class ClaimValueModel(BaseModel):
 class ClaimModel(BaseModel):
     claim_id: str
     text: str
+    citation_text: Optional[str] = None
     source_url: Optional[str] = None
     source_locator: Optional[str] = None
     verified: bool = False
