@@ -24,6 +24,19 @@ interface InsightCardProps {
   onReview: (cardId: string, status: ReviewStatus, notes?: string) => Promise<void>;
 }
 
+const SOURCE_LABELS: Record<string, string> = {
+  kff: "KFF",
+  cms: "CMS",
+  medpac: "MedPAC",
+  cdc: "CDC",
+};
+
+function getSourceLabel(sourceId?: string | null): string | null {
+  if (!sourceId) return null;
+  const prefix = sourceId.split(/[-_]/)[0].toLowerCase();
+  return SOURCE_LABELS[prefix] ?? sourceId;
+}
+
 export function InsightCard({ card, onReview }: InsightCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -187,6 +200,9 @@ export function InsightCard({ card, onReview }: InsightCardProps) {
                         <AlertTriangle className="w-3 h-3" />
                         Unverified
                       </span>
+                    )}
+                    {getSourceLabel(claim.source_id) && (
+                      <Badge variant="pill">{getSourceLabel(claim.source_id)}</Badge>
                     )}
                   </div>
 

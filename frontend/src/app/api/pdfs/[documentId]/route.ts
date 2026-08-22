@@ -1,12 +1,13 @@
 import { NextRequest } from "next/server";
-import {
-  ALLOWED_PDF_HOSTS,
-  getPdfDocumentById,
-} from "@/lib/pdfAllowlist";
+import { createReadStream, statSync } from "node:fs";
+import path from "node:path";
+import { Readable } from "node:stream";
+import { getPdfDocumentById } from "@/lib/pdfAllowlist";
 
-const FETCH_TIMEOUT_MS = 15_000;
-const MAX_CONTENT_LENGTH_BYTES = 40 * 1024 * 1024;
-const CACHE_CONTROL = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";
+// process.cwd() is the Next.js project root (frontend/) under `next dev`
+// and `next start`; the repo root, where Data/ lives, is one level up.
+const REPO_ROOT = path.join(process.cwd(), "..");
+const CACHE_CONTROL = "public, max-age=86400, immutable";
 
 const rateWindowMs = 60_000;
 const maxRequestsPerWindow = 60;
@@ -59,16 +60,36 @@ function isRateLimited(clientKey: string): boolean {
   return false;
 }
 
-function copyHeaderIfPresent(
-  src: Headers,
-  dest: Headers,
-  srcName: string,
-  destName?: string
-): void {
-  const value = src.get(srcName);
-  if (value) {
-    dest.set(destName || srcName, value);
+/** Parses a single-range `Range: bytes=start-end` header (the only form
+ * pdf.js's range-transport sends). Returns null for anything else, callers
+ * treat that as "serve the full file". */
+function parseRange(
+  rangeHeader: string | null,
+  size: number
+): { start: number; end: number } | null {
+  if (!rangeHeader) return null;
+  const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader.trim());
+  if (!match) return null;
+
+  const [, startStr, endStr] = match;
+  if (!startStr && !endStr) return null;
+
+  let start: number;
+  let end: number;
+  if (!startStr) {
+    // Suffix range: last N bytes.
+    const suffixLength = Number(endStr);
+    start = Math.max(0, size - suffixLength);
+    end = size - 1;
+  } else {
+    start = Number(startStr);
+    end = endStr ? Number(endStr) : size - 1;
   }
+
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start < 0 || end >= size) {
+    return null;
+  }
+  return { start, end };
 }
 
 export async function GET(
@@ -87,75 +108,24 @@ export async function GET(
     return jsonError(404, "Unknown document ID.");
   }
 
-  let upstream: URL;
+  const filePath = path.join(REPO_ROOT, doc.localPath);
+
+  let stat;
   try {
-    upstream = new URL(doc.upstreamUrl);
+    stat = statSync(filePath);
   } catch {
-    return jsonError(500, "Configured upstream URL is invalid.");
+    return jsonError(404, "PDF is not available locally.");
   }
 
-  if (upstream.protocol !== "https:" || !ALLOWED_PDF_HOSTS.has(upstream.hostname)) {
-    return jsonError(500, "Configured upstream URL is not allowlisted.");
-  }
-
+  const size = stat.size;
   const rangeHeader = request.headers.get("range");
+  const range = parseRange(rangeHeader, size);
 
-  const upstreamHeaders = new Headers();
-  if (rangeHeader) {
-    upstreamHeaders.set("Range", rangeHeader);
-  }
-  upstreamHeaders.set("Accept", "application/pdf");
-
-  const abort = new AbortController();
-  const timeout = setTimeout(() => abort.abort(), FETCH_TIMEOUT_MS);
-
-  let upstreamResponse: Response;
-  try {
-    upstreamResponse = await fetch(upstream.toString(), {
-      method: "GET",
-      headers: upstreamHeaders,
-      redirect: "error",
-      signal: abort.signal,
-      cache: "no-store",
+  if (rangeHeader && !range) {
+    return new Response(null, {
+      status: 416,
+      headers: { "Content-Range": `bytes */${size}` },
     });
-  } catch (error) {
-    clearTimeout(timeout);
-    if (error instanceof Error && error.name === "AbortError") {
-      return jsonError(504, "Upstream PDF request timed out.");
-    }
-    return jsonError(502, "Failed to fetch upstream PDF.");
-  }
-  clearTimeout(timeout);
-
-  if (!upstreamResponse.ok && upstreamResponse.status !== 206) {
-    if (upstreamResponse.status === 403 || upstreamResponse.status === 404) {
-      return jsonError(upstreamResponse.status, "PDF is unavailable upstream.");
-    }
-    return jsonError(502, `Upstream returned ${upstreamResponse.status}.`);
-  }
-
-  const contentType = upstreamResponse.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().includes("application/pdf")) {
-    return jsonError(502, "Upstream response is not a PDF.");
-  }
-
-  const contentLengthRaw = upstreamResponse.headers.get("content-length");
-  if (contentLengthRaw) {
-    const length = Number(contentLengthRaw);
-    if (Number.isFinite(length) && length > MAX_CONTENT_LENGTH_BYTES) {
-      return jsonError(413, "PDF exceeds configured size limit.");
-    }
-  }
-
-  const contentRangeRaw = upstreamResponse.headers.get("content-range");
-  if (contentRangeRaw) {
-    const match = contentRangeRaw.match(/\/(\d+)$/);
-    if (match) {
-      const totalLength = Number(match[1]);
-      if (Number.isFinite(totalLength) && totalLength > MAX_CONTENT_LENGTH_BYTES) {
-        return jsonError(413, "PDF exceeds configured size limit.");
-      }
-    }
   }
 
   const responseHeaders = new Headers();
@@ -164,14 +134,24 @@ export async function GET(
   responseHeaders.set("Cache-Control", CACHE_CONTROL);
   responseHeaders.set("Accept-Ranges", "bytes");
   responseHeaders.set("X-Content-Type-Options", "nosniff");
+  responseHeaders.set("Last-Modified", stat.mtime.toUTCString());
+  responseHeaders.set("ETag", `"${doc.id}-${size}-${stat.mtimeMs}"`);
 
-  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "content-length", "Content-Length");
-  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "content-range", "Content-Range");
-  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "etag", "ETag");
-  copyHeaderIfPresent(upstreamResponse.headers, responseHeaders, "last-modified", "Last-Modified");
+  if (range) {
+    const { start, end } = range;
+    responseHeaders.set("Content-Range", `bytes ${start}-${end}/${size}`);
+    responseHeaders.set("Content-Length", String(end - start + 1));
+    const stream = createReadStream(filePath, { start, end });
+    return new Response(Readable.toWeb(stream) as ReadableStream, {
+      status: 206,
+      headers: responseHeaders,
+    });
+  }
 
-  return new Response(upstreamResponse.body, {
-    status: upstreamResponse.status,
+  responseHeaders.set("Content-Length", String(size));
+  const stream = createReadStream(filePath);
+  return new Response(Readable.toWeb(stream) as ReadableStream, {
+    status: 200,
     headers: responseHeaders,
   });
 }

@@ -70,7 +70,13 @@ def _rank_clusters(
     clusters: list[Any],
     evidence_lookup: dict[str, dict[str, Any]],
 ) -> list[Any]:
-    """Rank clusters prioritizing source diversity and claim counts."""
+    """Rank clusters prioritizing source diversity.
+
+    Raw cluster/evidence size is deliberately not a scoring factor: it would
+    reward claim *count* rather than claim quality, and the extractor's
+    quality gate and near-duplicate dedup already determine how many usable
+    claims a cluster yields.
+    """
     scored: list[tuple[float, Any]] = []
 
     for c in clusters:
@@ -82,9 +88,7 @@ def _rank_clusters(
         }
         # Multi-source clusters score significantly higher (spine + flavoring)
         source_score = len(sources) * 10.0
-        size_score = min(len(eids), 5) * 1.0
-        total_score = source_score + size_score
-        scored.append((total_score, c))
+        scored.append((source_score, c))
 
     scored.sort(key=lambda item: -item[0])
 

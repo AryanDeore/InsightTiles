@@ -14,6 +14,7 @@ export interface Claim {
   citation_text?: string | null;
   source_url?: string | null;
   source_locator?: string | null;
+  source_id?: string | null;
   verified: boolean;
   verification_method?: string | null;
   evidence_ids: string[];

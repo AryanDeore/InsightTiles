@@ -149,13 +149,53 @@
         }
       });
 
+      // On a deep page (this document runs 200+ pages), the initial jump to
+      // a match is computed from *estimated* heights for every unrendered
+      // page above it — continuous scroll mode only knows real heights for
+      // pages it has actually laid out. Those estimates get corrected as
+      // more of the document renders, which shifts the match out from under
+      // the viewport right after landing. A plain DOM scrollIntoView on the
+      // highlight span sidesteps pdf.js's internal offset math entirely.
+      //
+      // The highlight span itself only exists once the matched page's text
+      // layer has rendered, which only starts once pdf.js's own coarse,
+      // page-level jump brings that page's container near the viewport —
+      // and for a page with a heavy layout (a large table renders far
+      // slower than plain text), that can trail the match by many seconds.
+      // A fixed polling timeout either wastes time or gives up too early
+      // depending on the page, so this reacts to the real completion
+      // signal (textlayerrendered) instead of guessing a duration.
+      let correctionDone = false;
+      let correctionAttempts = 0;
+      const MAX_CORRECTION_ATTEMPTS = 200;
+
+      function attemptCorrection() {
+        if (correctionDone) return;
+        const mark = viewerEl.querySelector(".highlight");
+        if (mark) {
+          mark.scrollIntoView({ block: "center" });
+          correctionDone = true;
+        }
+      }
+
+      eventBus.on("textlayerrendered", () => {
+        if (correctionDone) return;
+        correctionAttempts += 1;
+        attemptCorrection();
+        if (correctionAttempts >= MAX_CORRECTION_ATTEMPTS) {
+          correctionDone = true;
+        }
+      });
+
       eventBus.on("updatefindmatchescount", (evt) => {
         const total = evt?.matchesCount?.total ?? 0;
         if (total === 0) {
+          correctionDone = true;
           setStatus("No matches found.", "warn");
           return;
         }
         setStatus(`Found ${total} match${total === 1 ? "" : "es"}.`);
+        attemptCorrection();
       });
 
       eventBus.on("findbarclose", () => {
@@ -197,8 +237,6 @@
       const page = clampPage(hashParams.get("page"), pdfDocument.numPages);
       const search = hashParams.get("search");
 
-      pdfViewer.currentScaleValue = "page-width";
-
       const runFind = () => {
         if (!search || !search.trim()) {
           setStatus(`Loaded ${pdfDocument.numPages} pages. No search query supplied.`);
@@ -214,6 +252,31 @@
 
         setStatus(`PDF loaded. Searching and jumping to first match for: "${sanitizedQuery}"`);
 
+        // PDFFindController searches forward from whatever page is
+        // currently showing (this._linkService.page), not always page 1 —
+        // so it finds the *nearest* occurrence from there, not necessarily
+        // the first one in the document. On a repeat navigation to the same
+        // URL the browser can restore the previous scroll position before
+        // this script runs, leaving the viewer already partway through the
+        // document; without resetting, that made the same search land on a
+        // different (later, equally worded) occurrence from one load to the
+        // next in a document that repeats boilerplate phrasing across
+        // chapters. Force page 1 immediately before dispatching so the
+        // search always starts from the same place, unless the link asked
+        // for a specific page.
+        if (!page) {
+          pdfViewer.currentPageNumber = 1;
+        }
+
+        // A single dispatch is sufficient: PDFFindController incrementally
+        // searches page text (independent of rendering) and auto-scrolls to
+        // the first match once found, however long that takes on a large
+        // document. A second "find again" dispatch on a fixed timer used to
+        // fire here, but for a multi-hundred-page PDF the first search is
+        // often still resuming page-by-page when the timer fires, and a
+        // second dispatch while one is in flight corrupts the controller's
+        // resume state ("There can only be one pending page."), which is
+        // what made matches land inconsistently.
         eventBus.dispatch("find", {
           source: window,
           type: "",
@@ -225,28 +288,21 @@
           entireWord: false,
           matchDiacritics: false,
         });
-
-        window.setTimeout(() => {
-          eventBus.dispatch("find", {
-            source: window,
-            type: "again",
-            query: sanitizedQuery,
-            phraseSearch: true,
-            highlightAll: true,
-            findPrevious: false,
-            caseSensitive: false,
-            entireWord: false,
-            matchDiacritics: false,
-          });
-        }, 400);
       };
 
+      // currentScaleValue/currentPageNumber only need page views to exist,
+      // which pagesinit guarantees. runFind only needs text content, which
+      // findController already has as soon as the document loads — but we
+      // gate it on pagesloaded (every page view fully constructed) rather
+      // than pagesinit or a guessed timeout, so it never races page setup.
       eventBus.on("pagesinit", () => {
+        pdfViewer.currentScaleValue = "page-width";
         if (page) {
           pdfViewer.currentPageNumber = page;
         }
-        window.setTimeout(runFind, 250);
       });
+
+      eventBus.on("pagesloaded", () => runFind(), { once: true });
 
       window.addEventListener("error", (event) => {
         setStatus(`Viewer error: ${event.message}`, "error");

@@ -7,7 +7,11 @@ insights first:
     2. Confidence level within tier:
        high -> medium -> low
     3. Stable secondary keys for ties:
-       Source diversity (-len(sources)) -> claim count (-len(claims)) -> insight_id
+       Source diversity (-len(sources)) -> insight_id
+
+Claim count is deliberately not a sort key: the extractor's quality gate and
+near-duplicate dedup already determine how many usable claims a card has, so
+using raw count again here would just reward quantity over quality.
 """
 
 from __future__ import annotations
@@ -29,14 +33,13 @@ CONFIDENCE_ORDER: dict[Confidence, int] = {
 }
 
 
-def card_sort_key(card: Card) -> tuple[int, int, int, int, str]:
-    """Compute the deterministic 5-tuple sorting key for a card."""
+def card_sort_key(card: Card) -> tuple[int, int, int, str]:
+    """Compute the deterministic 4-tuple sorting key for a card."""
     tier = VERIFICATION_TIER_ORDER.get(card.verification_state, 99)
     conf = CONFIDENCE_ORDER.get(card.confidence, 99)
     source_count = -len(card.sources)
-    claim_count = -len(card.claims)
     stable_id = card.insight_id
-    return (tier, conf, source_count, claim_count, stable_id)
+    return (tier, conf, source_count, stable_id)
 
 
 def sort_cards(cards: Sequence[Card]) -> list[Card]:

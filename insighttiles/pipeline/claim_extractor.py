@@ -105,6 +105,18 @@ _META_REFERENCE = re.compile(
 _TERMINAL_PUNCT = re.compile(r"[.!?][\"')\]]?\s*$")
 _WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 _TOKEN = re.compile(r"[A-Za-z][A-Za-z'’-]*|\$?\d[\d,.]*%?")
+_NUMERIC_TOKEN = re.compile(r"^\$?\d[\d,.]*%?$")
+
+# PDF/chart table extraction sometimes glues an entire table's cells and
+# footnote into one "sentence" (e.g. a MedPAC databook row dump: "4.00
+# 18,311 25 29 0 40 0 6 Eligibility status Aged 49,550 15 23..."). These
+# pass every other check above (long enough, no dangling tail, not a
+# heading) but are unreadable as a claim because they're mostly bare
+# numbers. Tuned against the real corpus: every genuine claim tops out
+# around a 0.23 numeric-token ratio even at 50+ tokens; table dumps run
+# 0.55-0.76.
+_TABLE_DUMP_MIN_TOKENS = 20
+_TABLE_DUMP_NUMERIC_RATIO = 0.3
 
 # Function words are lowercase in headings too, so they are excluded from
 # the title-case ratio rather than counted as evidence against it.
@@ -146,6 +158,14 @@ def _looks_like_heading(text: str) -> bool:
     return (capitalized / len(content)) >= _TITLE_CASE_RATIO
 
 
+def _looks_like_table_dump(tokens: list[str]) -> bool:
+    """True when `tokens` reads as raw table cells rather than a sentence."""
+    if len(tokens) < _TABLE_DUMP_MIN_TOKENS:
+        return False
+    numeric = sum(1 for t in tokens if _NUMERIC_TOKEN.match(t))
+    return (numeric / len(tokens)) >= _TABLE_DUMP_NUMERIC_RATIO
+
+
 def claim_quality_issue(text: str) -> str | None:
     """Return a reason string if `text` is unusable as a claim, else None.
 
@@ -157,8 +177,11 @@ def claim_quality_issue(text: str) -> str | None:
         return "empty"
     if _FIGURE_LABEL.match(stripped):
         return "figure_label"
-    if len(_TOKEN.findall(stripped)) < MIN_CLAIM_TOKENS:
+    tokens = _TOKEN.findall(stripped)
+    if len(tokens) < MIN_CLAIM_TOKENS:
         return "too_short"
+    if _looks_like_table_dump(tokens):
+        return "table_dump"
     if _DANGLING_TAIL.search(stripped):
         return "fragment"
     if _looks_like_heading(stripped):

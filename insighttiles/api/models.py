@@ -22,6 +22,7 @@ class ClaimModel(BaseModel):
     citation_text: Optional[str] = None
     source_url: Optional[str] = None
     source_locator: Optional[str] = None
+    source_id: Optional[str] = None
     verified: bool = False
     verification_method: Optional[str] = None
     evidence_ids: List[str] = Field(default_factory=list)

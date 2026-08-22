@@ -3,8 +3,8 @@
 Covers:
     7.1 - Card sort by verification_state tier (all_verified -> mixed -> none_verified)
           and confidence (high -> medium -> low) within tier.
-    7.2 - Stable secondary keys for ties (-source_count, -claim_count, insight_id)
-          ensuring deterministic ordering across runs.
+    7.2 - Stable secondary keys for ties (-source_count, insight_id) ensuring
+          deterministic ordering across runs. Claim count is not a sort key.
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ class TestCardSortingTiers(unittest.TestCase):
 class TestStableSecondaryKey(unittest.TestCase):
     """Task 7.2: Deterministic secondary tie-breaking."""
 
-    def test_ties_broken_by_source_count_then_claim_count(self) -> None:
+    def test_ties_broken_by_source_count(self) -> None:
         # Same tier & confidence, different source counts
         c_2src = _card("c_2src", "all_verified", "high", num_sources=2, num_claims=2)
         c_1src = _card("c_1src", "all_verified", "high", num_sources=1, num_claims=2)
@@ -105,13 +105,15 @@ class TestStableSecondaryKey(unittest.TestCase):
         self.assertEqual(sorted_cards[0].insight_id, "c_2src")
         self.assertEqual(sorted_cards[1].insight_id, "c_1src")
 
-    def test_ties_broken_by_claim_count_if_sources_equal(self) -> None:
-        c_3clm = _card("c_3clm", "all_verified", "high", num_sources=2, num_claims=3)
-        c_1clm = _card("c_1clm", "all_verified", "high", num_sources=2, num_claims=1)
+    def test_claim_count_does_not_affect_order(self) -> None:
+        # Same tier, confidence, and source count but different claim counts:
+        # order must fall through to insight_id, not favor the larger card.
+        c_3clm = _card("ins_b", "all_verified", "high", num_sources=2, num_claims=3)
+        c_1clm = _card("ins_a", "all_verified", "high", num_sources=2, num_claims=1)
 
-        sorted_cards = sort_cards([c_1clm, c_3clm])
-        self.assertEqual(sorted_cards[0].insight_id, "c_3clm")
-        self.assertEqual(sorted_cards[1].insight_id, "c_1clm")
+        sorted_cards = sort_cards([c_3clm, c_1clm])
+        self.assertEqual(sorted_cards[0].insight_id, "ins_a")
+        self.assertEqual(sorted_cards[1].insight_id, "ins_b")
 
     def test_ties_broken_by_insight_id_if_all_else_equal(self) -> None:
         c_a = _card("ins_aaa", "all_verified", "high", num_sources=1, num_claims=1)

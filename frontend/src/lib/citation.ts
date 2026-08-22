@@ -56,6 +56,11 @@ function phraseFromTokens(tokens: string[], words: number): string {
   return tokens.slice(0, Math.min(words, tokens.length)).join(" ").trim();
 }
 
+function lastPhraseFromTokens(tokens: string[], words: number): string {
+  if (tokens.length === 0) return "";
+  return tokens.slice(Math.max(0, tokens.length - words)).join(" ").trim();
+}
+
 function stripTrailingSentencePunctuation(text: string): string {
   return text.trim().replace(/[.!?]+$/g, "");
 }
@@ -100,7 +105,7 @@ function buildRangeDirective(text: string): string | null {
 
   const endTokens = sentences[sentences.length - 1].split(" ").filter(Boolean);
   const end = stripTrailingSentencePunctuation(
-    phraseFromTokens(endTokens, RANGE_END_WORDS)
+    lastPhraseFromTokens(endTokens, RANGE_END_WORDS)
   );
 
   if (!end || end === start) {

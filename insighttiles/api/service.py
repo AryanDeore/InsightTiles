@@ -134,6 +134,7 @@ class CardService:
             source_url = None
             source_locator = None
             citation_text = None
+            source_id = None
             if c.evidence_ids:
                 first_eid = c.evidence_ids[0]
                 ev = self.evidence_lookup.get(first_eid)
@@ -141,6 +142,7 @@ class CardService:
                     source_url = ev.get("source_url") or ev.get("url")
                     source_locator = ev.get("locator")
                     citation_text = ev.get("exact_text")
+                    source_id = ev.get("source_id")
 
             verification_method = (
                 "Verified against cited evidence source"
@@ -166,6 +168,7 @@ class CardService:
                         )
                     ),
                     source_locator=source_locator,
+                    source_id=source_id,
                     verified=c.verified,
                     verification_method=verification_method,
                     evidence_ids=list(c.evidence_ids),
