@@ -26,6 +26,8 @@ And the lopsidedness: of every pairing the "same group, different measure" rule 
 
 There is also a structural fact worth stating plainly: **CDC and MedPAC never pair with each other.** After the quality gate, CDC×MedPAC yields **zero** usable pairings. KFF is the hub; "cross-source" in practice means "KFF plus one of those 30 records".
 
+**Is that enough?** For the current product target, yes. `docs/rough_PRD.md` asks for 6–12 cards per run, and the estimate in §5 puts distinct, defensible cross-source pairing shapes at roughly 40–60. So cross-source cards are viable *today* — the ceiling does not bite on shipping one batch. It bites on everything after: variety across batches, regeneration with fresh data, and any ambition to rank a large candidate pool rather than take nearly all of what exists.
+
 **The good news, and the actionable part:** the corpus is not the binding constraint. The six hand-curated seed topic lists are. Turning the pre-filter off roughly doubles the populations that two sources both talk about (7 → 14) and nearly quadruples the distinct pairing shapes (95 → 352). The redesign's cross-source ambition survives; the topic pre-filter should not.
 
 ---
