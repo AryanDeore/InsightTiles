@@ -51,7 +51,7 @@ And here is one the same rule also produces, which does not work:
 > **MedPAC** — "75 years 11.1 7.5 97 6.5 5.2 57 Spinal injection for low back pain 6.8 3.8 1,293 2.5 1.5 478 PTH testing in early CKD…"
 > **KFF** — "Medigap guaranteed issue rights are different for people under age 65 who qualify for Medicare due to long-term disability…"
 
-That first record is a PDF table dump. It matched "older adults" only because the phrase appears inside a table row. The counting below reports both kinds, which is why the error bars in §5 matter.
+That first record is a PDF table dump. It matched "older adults" only because the phrase appears inside a table row. This particular one is caught later — the existing claim quality gate drops it as a `table_dump`, so it is excluded from the post-gate counts in §4. But the gate only catches records that are *malformed*; it cannot catch a well-formed sentence that my keyword proxy simply labelled wrong. That residue is what the error bars in §5 measure.
 
 ---
 
@@ -137,6 +137,8 @@ Three of the six topics contain **zero** CDC records. The clusterer's own commen
 | health_status | 46 | 2 | 0 | 44 |
 | access_affordability | 35 | 0 | 0 | 35 |
 | utilization | 11 | 0 | 1 | 10 |
+
+(Three smaller categories omitted for space: `rate_share` 5, `quality_outcomes` 2, `duration` 1 — the last being MedPAC's single unit-derived label.)
 
 Read the two small columns. **CDC is pure health-side (7 records, zero cost).** **MedPAC is pure cost-side (29 of its 42 pool records are spending or premiums, zero health-status).** They are perfect complements on paper — and they never meet, because the populations they describe barely overlap and, as §4 shows, no CDC×MedPAC pairing survives the quality gate.
 
